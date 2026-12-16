@@ -1,34 +1,40 @@
-# 番剧早期热门识别与滚动预测
+# 番剧平台评分预测
 
-研究开播第几周可以较可靠地判断作品后续热度，并在每周获得真实记录后更新未来关注增长预测。
+用开播后的前3或4周评分历史，预测首播后第12周的Bangumi平台评分，并估计评分区间、高评分概率与口碑下滑风险。
 
-## 当前状态
+**当前主任务是评分预测。** 默认数据构造、实验命令、模型目标与报告均已切换到评分；条件DDPM直接生成第12周评分的分布。收藏与关注规模仅作为可选辅助输入，不作为当前预测目标。
 
-已补齐84份有效历史导出，覆盖81个日历周。849部候选中有**715部前12周数值记录完整**；其中616部还同时具备第3／4／12周有效评分。本轮固定时间划分实际使用446部，训练／验证／测试为184／120／142部，产生2676个关注增长预测起点。715是全库完整数，446是首轮实际使用数，两者不能混写。
+## 当前结果入口
 
-统计基线、Transformer和条件DDPM已运行，深度模型使用GTX1650及3个固定随机种子。当前评论与原作API数据因缺少可靠历史时间证据，未回填本轮预测特征。上述完整性不代表原作、评论等全部增强变量均已完整。
+- [评分专版实验报告](docs/experiments/002_rating/README.md)：评分MAE、RMSE、CRPS、区间覆盖及评分分类。
+- [评分预测方案](docs/评分预测方案.md)：目标、时间对齐、输入与评价。
+- [数据与模型说明](docs/数据与模型说明.md)：样本口径、实际模型及输出。
+- [复现命令](docs/实验运行说明.md)。
 
-数量、模型输入输出及结果的集中说明见[数据与模型说明](docs/数据与模型说明.md)，逐作品完整性见[全库核对表](docs/experiments/001/global_coverage.csv)。
+## 数据与实际使用范围
 
-先读[首轮主要发现](docs/experiments/001/主要发现.md)，完整指标、图与复现信息见[实验报告](docs/experiments/001/README.md)。复杂模型没有在所有任务上获胜，严格黑马突增定义在本队列中无正例。
+849部候选中，715部具备完整12周基础数值记录，616部还同时具有第3／4／12周有效评分。评分专版固定时间段共使用**383部不同作品**，训练／验证／测试为**154／105／124部**；每部在第3、4周分别预测，共**766个预测起点**。
+
+三个分组之间留出第12周标签成熟时间，作品ID不跨组。两个观察时点采用同一批作品。旧混合实验的446部、2676个关注增长起点，以及390部、773个评分起点，均不作为当前评分专版样本数。
+
+“完整”不表示原作和评论等所有增强信息完整。当前评论及原作API数据缺少可靠的历史版本证据，未回填本版回测输入。评论情绪分析固定为gpt-6.1-sol、low，它是文本标注工具，不替代数值预测模型。
+
+## 默认运行
+
+在WSL工程根目录运行，依赖见requirements-experiments.txt：
+
+    .venv-exp/bin/python scripts/build_experiment_data.py
+    .venv-exp/bin/python scripts/check_experiments.py
+    .venv-exp/bin/python scripts/run_experiments.py
+    .venv-exp/bin/python scripts/audit_results.py
+    .venv-exp/bin/python scripts/summarize_experiments.py
+
+默认实验包含评分统计基线、评分Transformer与评分DDPM，使用GTX1650和三个固定种子。配置明确声明task=rating_forecast、target=platform_score_at_week12。数据位于data/rating_experiments，权重和逐条预测位于results/rating_experiment，公开报告位于docs/experiments/002_rating。
 
 ## 文件位置
 
-- WSL工程根目录为 /home/hewenyi/projects/bangumi-popularity-forecast
-- 已有原始资料位于 /home/hewenyi/data_look/bangumi
-- PPT与讲稿输出到 F盘的时间序列分析结课汇报目录，WSL路径为 /mnt/f/时间序列分析结课汇报
-- src与scripts保存后续处理、训练、预测和核验代码，docs保存方法与来源
+代码与实验文件在WSL现有工程目录/home/hewenyi/projects/bangumi-popularity-forecast；该磁盘目录名是历史路径，代码不依赖它作为任务名称。公开仓库现名为[bangumi-rating-forecast](https://github.com/zhaorxiang/bangumi-rating-forecast)。已有原始资料位于/home/hewenyi/data_look/bangumi。PPT与讲稿输出目录为F盘的时间序列分析结课汇报，当前尚未生成新版PPT。
 
-## 当前设计
+## 历史归档
 
-每周读取开播以来全部已知历史。第2周给初步预测，重点比较第3、4周，较晚观察时点用于检查准确性与提前量的取舍。热门状态暂按第12周平台关注规模定义，阈值在允许的训练资料上拟合。作品和首播批次按时间划分，并为第12周标签保留成熟间隔。
-
-具体方案见 docs/早期热门识别与滚动预测方案.md。实现、训练及批量核验的工具协助按执行记录说明。
-
-## 2026-12-16补充设计
-
-每周预测未来两周，以一周、四周作对照；新增低关注作品的突增预警探索，传统统计模型列为必做baseline。见[预测跨度与突增预警补充方案](docs/预测跨度与突增预警补充方案.md)。首轮执行细节以[实验运行说明](docs/实验运行说明.md)为准，严格突增定义目前未获得足够事件支持。
-
-## 数据提升实施
-
-补采范围及评论规则见[实施说明](docs/数据提升与评论采集实施说明.md)。每部最多5条互动长评，回复数优先，短评可作明确标记的补充。情绪分析固定使用gpt-6.1-sol、low。数据和正文均在WSL，公开仓库只保存代码及配置。全量采集进度查看data/enrichment/collection_status.json和collection.log；历史评论无可靠时间证据时不进入回测。PPT尚未生成。
+[旧热度／混合实验](docs/archive/heat_experiment_001/README.md)保留原始证据，明确标为历史；旧方案位于docs/archive，旧代码位于scripts/archive，旧配置位于configs/archive。它们不是默认任务，不把旧增长预测数字重新标成评分成绩。

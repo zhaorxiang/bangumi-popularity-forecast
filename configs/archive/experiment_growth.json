@@ -1,0 +1,14 @@
+{
+  "train_premiere": ["2025-06-04","2025-09-30"],
+  "validation_premiere": ["2026-01-01","2026-03-31"],
+  "test_premiere": ["2026-07-01","2026-09-16"],
+  "origins": [3,4,5,6,7,8],
+  "horizons": [1,2,4],
+  "endpoint_week": 12,
+  "seeds": [17,42,101],
+  "transformer_epochs": 120,
+  "diffusion_epochs": 160,
+  "diffusion_steps": 50,
+  "diffusion_samples": 100,
+  "historical_availability_assumption": "Archive export timestamp approximates availability; original upload accessibility is not independently verified."
+}

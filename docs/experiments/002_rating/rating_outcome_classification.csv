@@ -1,0 +1,5 @@
+task,model,seed,origin,works,MAE,RMSE,positives,positive_rate,AP,Brier,CRPS,coverage90,width90
+high_rating,Logistic_rating,,3,124,,,2.0,0.0161290322580645,1.0,0.0069583376964865,,,
+high_rating,Logistic_rating,,4,124,,,2.0,0.0161290322580645,1.0,0.0071345645981815,,,
+rating_drop,Logistic_rating,,3,124,,,27.0,0.2177419354838709,0.2788087465210316,0.1748208731693091,,,
+rating_drop,Logistic_rating,,4,124,,,18.0,0.1451612903225806,0.2145893565140932,0.1260496714023443,,,

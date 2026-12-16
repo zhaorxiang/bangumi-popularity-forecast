@@ -1,8 +1,9 @@
+"""LEGACY: archived heat/growth benchmark; not the current rating task."""
 """Synthetic integration fixture only, not an experiment result."""
 import tempfile
 from pathlib import Path
 import numpy as np
-import run_experiments as m
+import legacy_run_experiments as m
 rng=np.random.default_rng(17)
 def data(n):
     x=rng.normal(size=(n,8,10));mask=np.zeros((n,8),bool);mask[:,4:]=True

@@ -1,0 +1,10 @@
+{
+  "task": "rating_forecast",
+  "prediction_rows_matched_to_dataset": 4464,
+  "point_metric_checks": 32,
+  "interval_checks": 12,
+  "DDPM_CRPS_checks": 6,
+  "classification_checks": 4,
+  "all_passed": true,
+  "dataset_sha256": "ed6508ac8a47d5a2afbcb478e005e1127ff6b4ad52044fd97d804f2a9c6d4328"
+}

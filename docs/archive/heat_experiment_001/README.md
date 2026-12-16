@@ -1,8 +1,10 @@
+> **历史归档：本文件记录评分转向之前的热度方案或混合实验，不代表当前评分预测任务。**
+
 # 首轮真实数据实验
 
 本报告由脚本生成。主要评价未来1／2／4周的关注净增；评分任务另列。没有将当前评论、当前原作评分或当前API统计回填历史输入。数据指纹与固定配置见reproducibility.json。
 
-全库完整性、实际使用范围及模型输入输出，先看[数据与模型说明](../../数据与模型说明.md)。逐作品完整性清单见global_coverage.csv，汇总口径见data_counts.json。“完整”仅指规定周记录与相应评分条件，不代表原作、评论等所有增强信息均已完整。
+全库完整性、实际使用范围及模型输入输出，先看[数据与模型说明](../旧版_数据与模型说明.md)。逐作品完整性清单见global_coverage.csv，汇总口径见data_counts.json。“完整”仅指规定周记录与相应评分条件，不代表原作、评论等所有增强信息均已完整。
 
 ## 样本与时间
 
@@ -72,6 +74,6 @@ audit_results.py从逐条保存的预测重算了42个增长MAE，均与汇总�
 
 ## 方法与复现
 
-见../../实验运行说明.md。模型训练和概率采样使用NVIDIA GeForce GTX 1650。ARIMA短历史回退、检查点与参数保存在本地settings.json；数据、权重和评论正文不上传。研究者应结合本报告的实际数值写结论，不能预设Transformer或DDPM获胜。
+见../旧版_实验运行说明.md。模型训练和概率采样使用NVIDIA GeForce GTX 1650。ARIMA短历史回退、检查点与参数保存在本地settings.json；数据、权重和评论正文不上传。研究者应结合本报告的实际数值写结论，不能预设Transformer或DDPM获胜。
 
 参考：[滚动回测与概率评分](https://otexts.com/fpp3/toolbox.html)、[TimeGrad](https://proceedings.mlr.press/v139/rasul21a.html)、[Improved DDPM](https://arxiv.org/abs/2102.09672)、[Bangumi归档](https://github.com/bangumi/Archive)。

@@ -1,0 +1,12 @@
+{
+  "task": "rating_forecast",
+  "global_candidates": 849,
+  "complete12": 715,
+  "rating_eligible": 616,
+  "works_per_split": {
+    "train": 154,
+    "validation": 105,
+    "test": 124
+  },
+  "prediction_origins": 766
+}

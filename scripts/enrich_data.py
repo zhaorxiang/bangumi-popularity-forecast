@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CFG=json.loads((ROOT/'configs/enrichment.json').read_text())
 OUT=ROOT/'data/enrichment'
 SESSION=requests.Session()
-SESSION.headers['User-Agent']='zhaorxiang/bangumi-popularity-forecast/0.1 (academic research; github.com/zhaorxiang/bangumi-popularity-forecast)'
+SESSION.headers['User-Agent']='zhaorxiang/bangumi-rating-forecast/0.1 (academic research; github.com/zhaorxiang/bangumi-rating-forecast)'
 def now():return datetime.now(timezone.utc).isoformat()
 def save(path,data):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -22,7 +22,7 @@ def fetch(url):
 
 def inventory():
     path=Path(CFG['source_root'])/'history_2026_06_12/data/subject_history.csv'
-    if not path.exists():path=ROOT/'docs/experiments/001/candidate_index.csv'
+    if not path.exists():path=ROOT/'benchmarks/source_index/candidate_index.csv'
     latest={}
     with path.open(encoding='utf-8-sig',newline='') as f:
         for r in csv.DictReader(f):
@@ -33,8 +33,8 @@ def inventory():
     if cache.exists():
         stored=json.loads(cache.read_text());release={'html_url':stored['url']}
         available=stored['assets'];retrieved_at=stored['retrieved_at']
-    elif (ROOT/'docs/experiments/001/source_manifest.csv').exists():
-        with (ROOT/'docs/experiments/001/source_manifest.csv').open(encoding='utf-8',newline='') as f:manifest=list(csv.DictReader(f))
+    elif (ROOT/'benchmarks/source_index/source_manifest.csv').exists():
+        with (ROOT/'benchmarks/source_index/source_manifest.csv').open(encoding='utf-8',newline='') as f:manifest=list(csv.DictReader(f))
         release={'html_url':'https://github.com/bangumi/Archive/releases/tag/archive'}
         available=[{'name':r['asset_name'],'size':int(r['size']),'browser_download_url':r['source_url'],'digest':'sha256:'+r['archive_sha256']} for r in manifest]
         retrieved_at=now()

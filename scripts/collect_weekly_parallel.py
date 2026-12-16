@@ -5,7 +5,7 @@ import enrich_data as e
 def collect(asset):
     import requests
     e.SESSION=requests.Session()
-    e.SESSION.headers['User-Agent']='zhaorxiang/bangumi-popularity-forecast/0.1 academic research'
+    e.SESSION.headers['User-Agent']='zhaorxiang/bangumi-rating-forecast/0.1 academic research'
     for attempt in range(3):
         try:e.snapshots(assets_override=[asset]);return {'asset':asset['name'],'ok':True}
         except Exception as exc:

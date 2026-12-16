@@ -1,3 +1,4 @@
+"""LEGACY: archived heat/growth benchmark; not the current rating task."""
 """Exploratory low-attention burst warning; fixed definitions, train-only thresholds."""
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score,brier_score_loss
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results/first_experiment';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'results/first_experiment';OUT.mkdir(parents=True,exist_ok=True)
 rows=[json.loads(s) for s in (ROOT/'data/experiments/panel.jsonl').open()]
 train=[r for r in rows if r['split']=='train']
 pairs={}

@@ -1,5 +1,5 @@
-# 数据位置
+# 评分预测数据位置
 
-已有数据位于 /home/hewenyi/data_look/bangumi。
+原始资料位于/home/hewenyi/data_look/bangumi。历史补采位于工程data/enrichment，当前评分面板位于data/rating_experiments，当前评分结果位于results/rating_experiment。
 
-当前资料表为2026-12-14/data/subjects.csv。历史表为history_2026_06_12/data/subject_history.csv。其中的原始文件、来源和数据字典用于追溯。补采数据按项目方法记录归档版本、准确时间与校验值。
+默认脚本预测第12周平台评分。data/experiments和results/first_experiment仅保留旧混合实验。公开来源索引在benchmarks/source_index。

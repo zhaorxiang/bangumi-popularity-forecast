@@ -1,5 +1,5 @@
-"""Publish aggregate experiment evidence, keeping raw data, weights and reviews local."""
-import hashlib,json,platform,shutil
+"""Default publication: early-rating -> week12-rating experiment."""
+import json,platform
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -7,130 +7,92 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import torch
-ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'results/first_experiment'
-DEST=ROOT/'docs/experiments/001';DEST.mkdir(parents=True,exist_ok=True)
-for filename in ['post_run_diagnostics.csv','rating_paired_bootstrap.csv','score_audit.json','burst_audit.json']:
-    if (SOURCE/filename).exists():shutil.copyfile(SOURCE/filename,DEST/filename)
-metrics=pd.read_csv(SOURCE/'metrics.csv');pred=pd.read_csv(SOURCE/'predictions.csv')
-audit=json.loads((ROOT/'data/experiments/audit.json').read_text())
-if 'global_counts' in audit:
-    (DEST/'data_counts.json').write_text(json.dumps({'global':audit['global_counts'],'rating_by_split':audit['rating_counts']},ensure_ascii=False,indent=2),encoding='utf-8')
-    pd.DataFrame(audit['global_coverage']).to_csv(DEST/'global_coverage.csv',index=False)
-panel=[json.loads(x) for x in (ROOT/'data/experiments/panel.jsonl').open()]
-metric_cols=['MAE_h1','MAE_h2','MAE_h4','CRPS_h2','coverage90_h2','width90_h2']
-aggregate=metrics[metrics.task.str.startswith('growth')].groupby('model')[metric_cols].mean()
-aggregate.to_csv(DEST/'growth_metrics.csv')
-metrics[~metrics.task.str.startswith('growth')].to_csv(DEST/'rating_classification_metrics.csv',index=False)
-config=json.loads((ROOT/'configs/experiment.json').read_text())
-fingerprint=hashlib.sha256((ROOT/'data/experiments/panel.jsonl').read_bytes()).hexdigest()
-environment={'python':platform.python_version(),'torch':torch.__version__,'cuda':torch.cuda.is_available(),
-    'device':torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU',
-    'dataset_sha256':fingerprint,'numpy':np.__version__,'pandas':pd.__version__,'config':config}
-(DEST/'reproducibility.json').write_text(json.dumps(environment,indent=2),encoding='utf-8')
-coverage=pd.DataFrame(audit['coverage'])
-coverage.groupby('split').agg(candidate_works=('subject_id','count'),week12_present=('has_week12','sum'),premiere_revision_seen=('premiere_revision_seen','sum')).to_csv(DEST/'coverage.csv')
-table=pd.DataFrame([{'split':s,'complete_works':audit['works_per_split'][s],
-    'rows':sum(r['split']==s for r in panel),
-    'earliest_input':min((r['input_latest'] for r in panel if r['split']==s),default=''),
-    'latest_week12_label':max((r['label_available'] for r in panel if r['split']==s),default='')} for s in ['train','validation','test']])
-table.to_csv(DEST/'cohorts.csv',index=False)
-# Paired work-block bootstrap: averaging model seeds first, not treating overlapping origins as independent.
-rng=np.random.default_rng(17);cis=[]
-growth=pred[(pred.task=='growth')&(pred.horizon==2)].copy()
-growth['error']=abs(growth.actual-growth.prediction)
-work_errors=growth.groupby(['model','subject_id']).error.mean().unstack(0)
-base='Mean_growth_ARIMA_010_drift'
-for name in work_errors:
-    aligned=work_errors[[base,name]].dropna() if name!=base else None
-    if aligned is None or len(aligned)<2:continue
-    diff=(aligned[name]-aligned[base]).to_numpy()
-    boot=diff[rng.integers(len(diff),size=(2000,len(diff)))].mean(1)
-    cis.append({'model':name,'baseline':base,'works':len(diff),'paired_MAE_difference':float(diff.mean()),'CI95_lower':float(np.quantile(boot,.025)),'CI95_upper':float(np.quantile(boot,.975))})
-pd.DataFrame(cis).to_csv(DEST/'paired_work_bootstrap.csv',index=False)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results/rating_experiment';DEST=ROOT/'docs/experiments/002_rating'
+DEST.mkdir(parents=True,exist_ok=True)
+data=json.loads((ROOT/'data/rating_experiments/audit.json').read_text())
+m=pd.read_csv(OUT/'metrics.csv');p=pd.read_csv(OUT/'predictions.csv')
+p.to_csv(DEST/'rating_predictions.csv',index=False)
+main=m[m.task=='rating_week12'].groupby(['model','origin'],as_index=False).agg(works=('works','first'),MAE=('MAE','mean'),RMSE=('RMSE','mean'),CRPS=('CRPS','mean'),coverage90=('coverage90','mean'),width90=('width90','mean'))
+main.to_csv(DEST/'rating_metrics.csv',index=False);m[m.task!='rating_week12'].to_csv(DEST/'rating_outcome_classification.csv',index=False)
+pd.DataFrame(data['coverage']).to_csv(DEST/'data_coverage.csv',index=False)
+rows=[json.loads(x) for x in (ROOT/'data/rating_experiments/panel.jsonl').open()]
+unique={r['subject_id']:r for r in rows}
+pd.DataFrame([{k:r[k] for k in ['subject_id','split','premiere']} for r in unique.values()]).to_csv(DEST/'cohort_ids.csv',index=False)
+counts={'task':'rating_forecast','global_candidates':data['global_candidates'],'complete12':data['complete12'],'rating_eligible':data['rating_eligible'],'works_per_split':data['works_per_split'],'prediction_origins':data['prediction_origins']}
+(DEST/'data_counts.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2),encoding='utf-8')
+for name in ['audit.json','settings.json']:
+    (DEST/name).write_text((OUT/name).read_text(),encoding='utf-8')
+(DEST/'paired_bootstrap.csv').write_text((OUT/'paired_bootstrap.csv').read_text(),encoding='utf-8')
+(DEST/'reproducibility.json').write_text(json.dumps({'task':'rating_forecast','dataset_sha256':data['dataset_sha256'],'config':data['config'],'python':platform.python_version(),'torch':torch.__version__,'device':torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'},indent=2),encoding='utf-8')
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':130})
-fig,ax=plt.subplots(figsize=(9,4.5))
-for name,row in aggregate.iterrows():
-    ax.plot([1,2,4],[row[f'MAE_h{h}'] for h in [1,2,4]],marker='o',label=name)
-ax.set(xlabel='Forecast horizon (weeks)',xticks=[1,2,4],ylabel='MAE of cumulative net growth (users)',title='Held-out premiere cohort: forecast horizon comparison')
-ax.legend(fontsize=7,loc='upper left',bbox_to_anchor=(1.02,1));fig.tight_layout();fig.savefig(DEST/'horizon_mae.png',bbox_inches='tight');plt.close(fig)
-rating=metrics[metrics.task=='rating_week12']
-if len(rating):
-    fig,ax=plt.subplots(figsize=(7,4))
-    for name,g in rating.groupby('model'):
-        g=g.groupby('origin',as_index=False).MAE.mean()
-        ax.plot(g.origin,g.MAE,marker='o',label=name)
-    ax.set(xlabel='Observed weeks since premiere',ylabel='MAE (rating points)',xticks=[3,4],title='Predicting week-12 platform rating')
-    ax.legend(fontsize=8);fig.tight_layout();fig.savefig(DEST/'rating_mae.png');plt.close(fig)
-test4=sorted([r for r in panel if r['split']=='test' and r['origin']==4],key=lambda r:(r['H'],r['subject_id']))
-cases=[test4[int((len(test4)-1)*q)]['subject_id'] for q in [.1,.5,.9]]
-fig,axes=plt.subplots(1,3,figsize=(13,3.8))
-for sid,ax in zip(cases,axes):
-    sub=growth[growth.subject_id==sid]
-    truth=sub.groupby('origin').actual.first()
-    ax.plot(truth.index,truth.values,'k-o',label='Actual next-2-week growth')
-    for name in [base,'Pooled_ARX','Transformer','Conditional_DDPM']:
-        g=sub[sub.model==name].groupby('origin').prediction.mean()
-        if len(g):ax.plot(g.index,g.values,marker='.',label=name)
-    ax.set(title=f'Subject {sid}',xlabel='Forecast origin (week)',ylabel='Net growth (users)')
-axes[-1].legend(fontsize=6);fig.tight_layout();fig.savefig(DEST/'prespecified_cases.png');plt.close(fig)
-def markdown(frame):
-    cols=list(frame.columns);lines=['| '+' | '.join(map(str,cols))+' |','| '+' | '.join(['---']*len(cols))+' |']
+fig,ax=plt.subplots(figsize=(8,4.5))
+for name in ['Current_rating','Rating_only_ridge','Shared_rating_ARX','Rating_Transformer','Rating_DDPM']:
+    g=main[main.model==name];ax.plot(g.origin,g.MAE,marker='o',label=name)
+ax.set(xlabel='Observed weeks',xticks=[3,4],ylabel='MAE (rating points)',title='Week-12 platform rating forecast')
+ax.legend(fontsize=8);fig.tight_layout();fig.savefig(DEST/'rating_mae.png');plt.close(fig)
+fig,axes=plt.subplots(1,2,figsize=(10,4))
+for name in ['Rating_ARX_residual_bootstrap','Rating_DDPM']:
+    g=main[main.model==name];axes[0].plot(g.origin,g.CRPS,marker='o',label=name);axes[1].plot(g.origin,g.coverage90,marker='o',label=name)
+axes[0].set(title='Rating distribution CRPS',ylabel='CRPS (rating points)',xticks=[3,4],xlabel='Observed weeks')
+axes[1].set(title='90% rating interval coverage',ylabel='Coverage',xticks=[3,4],xlabel='Observed weeks');axes[1].axhline(.9,color='gray',linestyle='--');axes[1].legend(fontsize=7)
+fig.tight_layout();fig.savefig(DEST/'rating_uncertainty.png');plt.close(fig)
+def md(frame):
+    lines=['| '+' | '.join(map(str,frame.columns))+' |','| '+' | '.join(['---']*len(frame.columns))+' |']
     for _,r in frame.iterrows():lines.append('| '+' | '.join('' if pd.isna(v) else f'{v:.4f}' if isinstance(v,(float,np.floating)) else str(v) for v in r)+' |')
     return '\n'.join(lines)
-report=f"""# 首轮真实数据实验
+cohorts=pd.DataFrame([{'split':s,'works':n,'prediction_origins':2*n} for s,n in data['works_per_split'].items()])
+base=main[main.model=='Current_rating'].set_index('origin')
+tf=main[main.model=='Rating_Transformer'].set_index('origin')
+ci=pd.read_csv(OUT/'paired_bootstrap.csv')
+tfci=ci[(ci.model=='Rating_Transformer')&(ci.baseline=='Current_rating')].set_index('origin')
+ddpmci=ci[(ci.model=='Rating_DDPM')&(ci.baseline=='Current_rating')]
+tf_values='／'.join(f'{tf.loc[t,"MAE"]:.4f}' for t in [3,4])
+gains='／'.join(f'{100*(1-tf.loc[t,"MAE"]/base.loc[t,"MAE"]):.1f}%' for t in [3,4])
+intervals='和'.join(f'[{tfci.loc[t,"CI95_lower"]:.4f},{tfci.loc[t,"CI95_upper"]:.4f}]' for t in [3,4])
+ddpm_note='DDPM点预测改善的区间包含0，不宣称其点预测显著优于基线。' if ((ddpmci.CI95_lower<=0)&(ddpmci.CI95_upper>=0)).any() else 'DDPM点预测相对基线的配对区间见paired_bootstrap.csv。'
+report=f"""# 评分专版实验：前3／4周预测第12周平台评分
 
-本报告由脚本生成。主要评价未来1／2／4周的关注净增；评分任务另列。没有将当前评论、当前原作评分或当前API统计回填历史输入。数据指纹与固定配置见reproducibility.json。
+当前默认任务只有评分预测。表中所有连续预测误差均以评分点计量；分类目标为高评分或评分下降。历史热度实验位于docs/archive，不作为本实验成绩。
 
-全库完整性、实际使用范围及模型输入输出，先看[数据与模型说明](../../数据与模型说明.md)。逐作品完整性清单见global_coverage.csv，汇总口径见data_counts.json。“完整”仅指规定周记录与相应评分条件，不代表原作、评论等所有增强信息均已完整。
+## 数据
 
-## 样本与时间
+{data['global_candidates']}部候选中{data['complete12']}部具备完整12周数值记录，{data['rating_eligible']}部同时在第3／4／12周有有效评分。本评分专版采用共同评分队列：
 
-已使用{audit['snapshots']}份有效历史导出（多份同周导出按决策时点取最近可用者，不当作额外独立周）。完整作品队列：
+{md(cohorts)}
 
-{markdown(table[['split','complete_works','rows']])}
+训练／验证／测试使用固定首播日期段，并留出第12周标签成熟间隔。同一作品第3周和第4周均可评分，比较对象一致。当前共{data['prediction_origins']}个预测起点；样本是作品×起点，不是同样数量的独立作品。旧混合实验的390部、773起点不再作为本版样本数。
 
-数据筛选前覆盖见coverage.csv。第1—12周完整队列存在缺失选择偏差。首播日期固定为首次有效历史记录，修订标记保留。原始候选来自后期月快照，未覆盖被删除或未保留的全部作品。历史公开时间近似为导出时间，未独立核实；这些限制影响现实部署解释。
+## 平台评分预测
 
-## 关注增长
+深度及抽样模型汇总种子17、42、101平均，参数与检查点只在验证数据选择。MAE、RMSE越小越好。
 
-单位为平台标记人数，不是播放量。深度模型汇总预定随机种子平均；不同预测起点的重叠窗口不当作独立作品。
-
-{markdown(aggregate.reset_index())}
-
-![不同预测跨度](horizon_mae.png)
-
-两周MAE相对平均增速的配对差及按作品重抽样的95%区间见paired_work_bootstrap.csv，负值表示该模型误差更小。区间只反映当前时间外队列的抽样波动，不能替代多个未来批次检验。概率预测同时查看CRPS、覆盖率、宽度，不能只用更宽区间证明更好。
-
-## 评分与热门识别
-
-详见rating_classification_metrics.csv。评分基线为当前分数直接延续；无评分记录不计分。热门门槛只在训练作品上拟合，按TV／WEB区分。not_yet_hot子组要求截至预测时点历史规模均未达到训练门槛，用于检查成绩是否主要来自已经热门的作品。原作消融仅使用历史归档的改编类型标签，不等于已经检验了原作粉丝人数。
+{md(main[['model','origin','works','MAE','RMSE']])}
 
 ![评分预测误差](rating_mae.png)
 
-{markdown(rating.groupby(['model','origin'],as_index=False).agg(n=('n','first'),MAE=('MAE','mean')))}
+ARIMA只在四个评分均有效且拟合通过时使用(1,0,0)，否则回退当前评分。三四周历史很短，回退比例与设置见settings.json；不能把回退版本称为充分估计的复杂ARIMA。
 
-评分配对区间见rating_paired_bootstrap.csv：深度模型先按作品平均三个种子的误差，再按作品重抽样；区间并不覆盖所有训练随机性或未来季度变化。
+## 评分概率分布
 
-## 结果核查与追加诊断
+DDPM直接生成第12周评分变化，再还原到1—10分；它不预测关注净增。统计对照用评分回归及训练期评分残差抽样，残差尺度只用验证CRPS选择。CRPS、覆盖和宽度同时报告。
 
-audit_results.py从逐条保存的预测重算了42个增长MAE，均与汇总一致。追加的最近增速、最近两周平均增速和按类型门槛归一化的当前规模模型见post_run_diagnostics.csv。这些诊断是在观察首轮结果后增加，超参数仍只用验证数据选择，但不是预注册主实验，不能隐去时间顺序。
+{md(main[main.CRPS.notna()][['model','origin','CRPS','coverage90','width90']])}
 
-核查动机：单一原始规模基线把TV／WEB混在一起，而热门阈值又按类型区分，容易夸大全特征模型相对它的增益。应优先对照类型归一化的当前规模诊断，不能仅根据最弱基线宣称增长轨迹或原作标签显著有效。
+![评分概率评价](rating_uncertainty.png)
 
-预定“当前低关注＋未来增长超过同类年龄q90＋至少2倍近期增长”的严格突增定义，在训练、验证和测试中均无正例。详见burst_audit.json。程序没有强行拟合单类分类器；这批数据不能支持该定义下的黑马预警成绩。需要更多真实事件或在独立开发数据中重新论证定义，不能在本测试集上调到有正例后宣称验证成功。
+## 评分相关分类
 
-## 预定案例
+高评分定义为第12周评分≥8.0；评分下降定义为相对当前下降≥0.5分。两个阈值在本评分专版配置中固定。概率成绩及正例数见rating_outcome_classification.csv。AP不等于分类准确率。
 
-按测试作品第4周关注规模的10%、50%、90%位置选例，未按预测误差挑选：{cases}。
+## 核验、解释与限制
 
-![预定案例](prespecified_cases.png)
+audit.json记录逐条预测与数据标签匹配、评分边界、分类指标、区间及独立CRPS检查。paired_bootstrap.csv按作品重抽样，深度模型先平均种子误差；置信区间不代表其他季度，也未覆盖全部训练随机性。该时间外测试组此前已在旧实验中查看；本版属于探索性回测，仍需未使用的新季度确认。
 
-## 方法与复现
+Transformer在本测试集的MAE为{tf_values}，相对当前评分基线降低约{gains}。按作品配对重抽样，相对该基线的MAE差95%区间分别为{intervals}。{ddpm_note}概率模型的CRPS、覆盖和宽度须一并解释；本轮DDPM覆盖不足，需要保留这一限制。
 
-见../../实验运行说明.md。模型训练和概率采样使用{environment['device']}。ARIMA短历史回退、检查点与参数保存在本地settings.json；数据、权重和评论正文不上传。研究者应结合本报告的实际数值写结论，不能预设Transformer或DDPM获胜。
+本任务预测平台口碑，不是客观作品质量。后续未播内容可能带来新信息，模型不能保证提前知道。第4周预测更准也会少一周提前量。完整队列筛选、后期候选ID发现、首次归档首播日期固定、以导出时间近似可用时间都是限制。原作类型标签可以作消融；开播前原作人气、当前评论情绪仍未进入历史特征。rating_predictions.csv发布逐条数值预测，便于复查，不含评论正文。
 
-参考：[滚动回测与概率评分](https://otexts.com/fpp3/toolbox.html)、[TimeGrad](https://proceedings.mlr.press/v139/rasul21a.html)、[Improved DDPM](https://arxiv.org/abs/2102.09672)、[Bangumi归档](https://github.com/bangumi/Archive)。
+默认命令及定义见[评分方案](../../评分预测方案.md)和[运行说明](../../实验运行说明.md)。方法参考：[时间序列预测工具](https://otexts.com/fpp3/toolbox.html)、[TimeGrad的条件扩散预测思想](https://proceedings.mlr.press/v139/rasul21a.html)、[DDPM](https://arxiv.org/abs/2006.11239)、[Improved DDPM的余弦调度](https://arxiv.org/abs/2102.09672)。本项目预测一个终点的标量评分，未复现完整TimeGrad。
 """
 (DEST/'README.md').write_text(report,encoding='utf-8')
-print('Published aggregate evidence to',DEST)
+print('Published rating-only report:',DEST)

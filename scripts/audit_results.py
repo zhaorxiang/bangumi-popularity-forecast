@@ -1,79 +1,81 @@
-"""Recompute saved scores and add explicitly post-run diagnostic baselines."""
-import json
+"""Audit only rating results; publish no attention-growth metrics."""
+import json,hashlib
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score,brier_score_loss
-from run_experiments import project,mae,crps
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results/first_experiment'
-rows=[json.loads(x) for x in (ROOT/'data/experiments/panel.jsonl').open()]
-train=[r for r in rows if r['split']=='train'];val=[r for r in rows if r['split']=='validation'];test=[r for r in rows if r['split']=='test']
-pred=pd.read_csv(OUT/'predictions.csv');metrics=pd.read_csv(OUT/'metrics.csv')
-checks=[]
-for _,r in metrics[metrics.task.isin(['growth','growth_probability'])].iterrows():
-    for h in [1,2,4]:
-        part=pred[(pred.task=='growth')&(pred.model==r['model'])&(pred.horizon==h)]
-        if not pd.isna(r.get('seed')):part=part[part.seed==r['seed']]
-        assert len(part)==len(test),(r['model'],h,len(part))
-        recalculated=mae(part.actual,part.prediction)
-        assert abs(recalculated-r[f'MAE_h{h}'])<1e-7,(r['model'],h)
-        checks.append((r['model'],h))
-interval_checks=0
-for _,r in metrics[metrics.task=='growth_probability'].iterrows():
-    for h in [1,2,4]:
-        part=pred[(pred.task=='growth')&(pred.model==r['model'])&(pred.horizon==h)&(pred.seed==r['seed'])]
-        coverage=((part.actual>=part.lo90)&(part.actual<=part.hi90)).mean()
-        assert abs(coverage-r[f'coverage90_h{h}'])<1e-10
-        assert abs((part.hi90-part.lo90).mean()-r[f'width90_h{h}'])<1e-7
+from rating_models import crps
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results/rating_experiment'
+rows=[json.loads(x) for x in (ROOT/'data/rating_experiments/panel.jsonl').open()]
+test=[r for r in rows if r['split']=='test']
+metrics=pd.read_csv(OUT/'metrics.csv');pred=pd.read_csv(OUT/'predictions.csv')
+cfg=json.loads((ROOT/'configs/experiment.json').read_text())
+assert set(metrics.task)=={'rating_week12','high_rating','rating_drop'}
+lookup={(r['subject_id'],r['origin']):r for r in test}
+assert len(lookup)==len(test)
+for (task,model,seed),group in pred.groupby(['task','model','seed'],dropna=False):
+    assert not group.duplicated(['subject_id','origin']).any()
+    assert set(zip(group.subject_id,group.origin))==set(lookup)
+    for _,p in group.iterrows():
+        r=lookup[p.subject_id,p.origin]
+        expected=r['target_score'] if task=='rating_week12' else int(r['target_score']>=cfg['high_rating_threshold']) if task=='high_rating' else int(r['target_delta']<=-cfg['rating_drop_threshold'])
+        assert abs(p.actual-expected)<1e-10
+        if task=='rating_week12':
+            assert abs(p.current_score-r['current_score'])<1e-10
+            if model=='Current_rating':assert p.prediction==p.current_score
+        else:assert 0<=p.prediction<=1
+point_checks=0;interval_checks=0;crps_checks=0
+for _,r in metrics[metrics.task=='rating_week12'].iterrows():
+    p=pred[(pred.task=='rating_week12')&(pred.model==r['model'])&(pred.origin==r['origin'])]
+    if not pd.isna(r['seed']):p=p[p.seed==r['seed']]
+    assert len(p)==r['works']
+    assert p.prediction.between(1,10).all()
+    assert abs(abs(p.actual-p.prediction).mean()-r['MAE'])<1e-10
+    assert abs(np.sqrt(((p.actual-p.prediction)**2).mean())-r['RMSE'])<1e-10
+    point_checks+=1
+    if not pd.isna(r.get('coverage90')):
+        assert abs(((p.actual>=p.lo90)&(p.actual<=p.hi90)).mean()-r['coverage90'])<1e-10
+        assert abs((p.hi90-p.lo90).mean()-r['width90'])<1e-10
         interval_checks+=1
-crps_checks=0
-for path in OUT.glob('ddpm_paths_*.npz'):
-    samples=np.load(path)['paths'][:5,:,:2].sum(2)
-    y=np.array([sum(r['future_g'][:2]) for r in test[:5]])
-    direct=np.mean(np.abs(samples-y[:,None]))-.5*np.mean(np.abs(samples[:,:,None]-samples[:,None,:]))
-    assert abs(direct-crps(y,samples))<1e-8
-    crps_checks+=1
-diagnostics=[];diagnostic_preds=[]
-for name in ['Last_growth','Recent2_mean_growth']:
-    g=np.array([np.diff(r['history_H'])[-1] if name=='Last_growth' else np.diff(r['history_H'])[-2:].mean() for r in test])
-    paths=project(np.repeat(g[:,None],4,1),np.array([r['H'] for r in test]))
-    record={'task':'post_run_growth_diagnostic','model':name}
-    for h in [1,2,4]:
-        y=np.array([sum(r['future_g'][:h]) for r in test]);p=paths[:,:h].sum(1);record[f'MAE_h{h}']=mae(y,p)
-        for i,r in enumerate(test):diagnostic_preds.append({'task':'growth','model':name,'subject_id':r['subject_id'],'origin':r['origin'],'horizon':h,'actual':y[i],'prediction':p[i]})
-    diagnostics.append(record)
-# A single raw-scale baseline mixes different TV/WEB hot thresholds. Diagnose that explicitly.
-settings=json.loads((OUT/'settings.json').read_text());u={int(k):v for k,v in settings['hot_thresholds'].items()}
-def label(rs):return np.array([int(r['endpoint_H']>=u[int(r['x'][-1])]) for r in rs])
-def x(rs):return np.array([[np.log1p(r['H'])-np.log1p(u[int(r['x'][-1])]),r['origin'],r['x'][-1]] for r in rs])
-best=None
-for c in [.01,.1,1,10]:
-    m=make_pipeline(StandardScaler(),LogisticRegression(C=c,max_iter=1000)).fit(x(train),label(train))
-    loss=brier_score_loss(label(val),m.predict_proba(x(val))[:,1])
-    if best is None or loss<best[0]:best=(loss,m,c)
-pp=best[1].predict_proba(x(test))[:,1];yy=label(test)
-for origin in [3,4,6,8]:
-    for subgroup in ['all','not_yet_hot']:
-        idx=np.array([i for i,r in enumerate(test) if r['origin']==origin and (subgroup=='all' or max(r['history_H'])<u[int(r['x'][-1])])])
-        if not len(idx):continue
-        diagnostics.append({'task':'post_run_hot_diagnostic','model':'Type_normalized_current_scale','origin':origin,'subgroup':subgroup,'n':len(idx),
-            'positive_rate':float(yy[idx].mean()),'AP':float(average_precision_score(yy[idx],pp[idx])) if yy[idx].sum() else None,'Brier':float(brier_score_loss(yy[idx],pp[idx]))})
-pd.DataFrame(diagnostics).to_csv(OUT/'post_run_diagnostics.csv',index=False)
-pd.DataFrame(diagnostic_preds).to_csv(OUT/'diagnostic_predictions.csv',index=False)
-rng=np.random.default_rng(17);rating=pred[pred.task=='rating_week12'].copy();rating['error']=abs(rating.actual-rating.prediction)
-cis=[]
+assert {int(p.stem.split('_')[-1]) for p in OUT.glob('rating_ddpm_samples_*.npz')}==set(cfg['seeds'])
+for model in ['Rating_Transformer','Rating_DDPM']:
+    assert set(metrics[metrics.model==model].seed.astype(int))==set(cfg['seeds'])
+for path in OUT.glob('rating_ddpm_samples_*.npz'):
+    seed=int(path.stem.split('_')[-1]);samples=np.load(path)['scores']
+    assert samples.shape==(len(test),100) and np.isfinite(samples).all()
+    assert samples.min()>=1 and samples.max()<=10
+    saved=pred[(pred.model=='Rating_DDPM')&(pred.seed==seed)].set_index(['subject_id','origin'])
+    for i,r in enumerate(test):
+        p=saved.loc[(r['subject_id'],r['origin'])]
+        assert abs(p.prediction-np.median(samples[i]))<1e-10
+        assert abs(p.lo90-np.quantile(samples[i],.05))<1e-10
+        assert abs(p.hi90-np.quantile(samples[i],.95))<1e-10
+    y=np.array([r['target_score'] for r in test])
+    small=samples[:5];direct=np.abs(small-y[:5,None]).mean()-.5*np.abs(small[:,:,None]-small[:,None,:]).mean()
+    assert abs(direct-crps(y[:5],small))<1e-10
+    for origin in [3,4]:
+        ix=np.array([i for i,r in enumerate(test) if r['origin']==origin])
+        row=metrics[(metrics.model=='Rating_DDPM')&(metrics.seed==seed)&(metrics.origin==origin)].iloc[0]
+        assert abs(crps(y[ix],samples[ix])-row.CRPS)<1e-10
+        crps_checks+=1
+classification_checks=0
+for _,r in metrics[metrics.task!='rating_week12'].iterrows():
+    p=pred[(pred.task==r['task'])&(pred.model==r['model'])&(pred.origin==r['origin'])]
+    assert len(p)==r['works'] and int(p.actual.sum())==r['positives']
+    assert abs(brier_score_loss(p.actual,p.prediction)-r.Brier)<1e-10
+    if p.actual.sum():assert abs(average_precision_score(p.actual,p.prediction)-r.AP)<1e-10
+    classification_checks+=1
+rating=pred[pred.task=='rating_week12'].copy();rating['error']=abs(rating.actual-rating.prediction);rng=np.random.default_rng(17);ci=[]
 for origin in [3,4]:
-    table=rating[rating.origin==origin].groupby(['subject_id','model']).error.mean().unstack()
-    for name in table:
-        if name=='Current_rating':continue
-        diff=(table[name]-table.Current_rating).dropna().to_numpy()
-        samples=diff[rng.integers(len(diff),size=(2000,len(diff)))].mean(1)
-        cis.append({'model':name,'origin':origin,'works':len(diff),'paired_MAE_difference':float(diff.mean()),'CI95_lower':float(np.quantile(samples,.025)),'CI95_upper':float(np.quantile(samples,.975))})
-pd.DataFrame(cis).to_csv(OUT/'rating_paired_bootstrap.csv',index=False)
-(OUT/'score_audit.json').write_text(json.dumps({'saved_growth_score_checks':len(checks),'interval_coverage_width_checks':interval_checks,'independent_pairwise_CRPS_checks':crps_checks,'all_passed':True,
-    'post_run_diagnostics':'Additional recent-growth and type-normalized scale baselines added after observing primary results. Hyperparameters still selected only on validation. These do not replace the frozen primary results.',
-    'cold_burst_events':json.loads((OUT/'burst_audit.json').read_text())['counts']},indent=2),encoding='utf-8')
-print('Verified',len(checks),'saved growth scores');print(pd.DataFrame(diagnostics).to_string(index=False));print(pd.DataFrame(cis).to_string(index=False))
+    tab=rating[rating.origin==origin].groupby(['subject_id','model']).error.mean().unstack()
+    for baseline in ['Current_rating','Rating_only_ridge']:
+        for model in tab:
+            if model==baseline:continue
+            d=(tab[model]-tab[baseline]).dropna().to_numpy()
+            boot=d[rng.integers(len(d),size=(2000,len(d)))].mean(1)
+            ci.append({'origin':origin,'model':model,'baseline':baseline,'works':len(d),'MAE_difference':float(d.mean()),'CI95_lower':float(np.quantile(boot,.025)),'CI95_upper':float(np.quantile(boot,.975))})
+pd.DataFrame(ci).to_csv(OUT/'paired_bootstrap.csv',index=False)
+audit={'task':'rating_forecast','prediction_rows_matched_to_dataset':len(pred),'point_metric_checks':point_checks,'interval_checks':interval_checks,'DDPM_CRPS_checks':crps_checks,'classification_checks':classification_checks,'all_passed':True,
+    'dataset_sha256':hashlib.sha256((ROOT/'data/rating_experiments/panel.jsonl').read_bytes()).hexdigest()}
+(OUT/'audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
+print(json.dumps(audit))

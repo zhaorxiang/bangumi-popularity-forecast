@@ -1,0 +1,99 @@
+{
+  "task": "rating_forecast",
+  "target": "platform_score_at_week12",
+  "dataset_sha256": "ed6508ac8a47d5a2afbcb478e005e1127ff6b4ad52044fd97d804f2a9c6d4328",
+  "config": {
+    "task": "rating_forecast",
+    "target": "platform_score_at_week12",
+    "train_premiere": [
+      "2025-06-04",
+      "2025-09-30"
+    ],
+    "validation_premiere": [
+      "2026-01-01",
+      "2026-03-31"
+    ],
+    "test_premiere": [
+      "2026-07-01",
+      "2026-09-16"
+    ],
+    "observation_weeks": [
+      3,
+      4
+    ],
+    "endpoint_week": 12,
+    "require_common_scored_cohort": true,
+    "high_rating_threshold": 8.0,
+    "rating_drop_threshold": 0.5,
+    "seeds": [
+      17,
+      42,
+      101
+    ],
+    "transformer_epochs": 120,
+    "diffusion_epochs": 160,
+    "diffusion_steps": 50,
+    "diffusion_samples": 100,
+    "historical_availability_assumption": "Archive export timestamp approximates availability; actual historical publication time is unverified."
+  },
+  "ARIMA": {
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "minimum_states": 4,
+    "fallback": 156,
+    "total": 248
+  },
+  "Rating_only_ridge": {
+    "alpha": 0.1
+  },
+  "Shared_rating_ARX": {
+    "alpha": 10
+  },
+  "Shared_rating_ARX_plus_source": {
+    "alpha": 10
+  },
+  "high_rating": {
+    "C": 1,
+    "training_positive_count": 10
+  },
+  "rating_drop": {
+    "C": 0.1,
+    "training_positive_count": 49
+  },
+  "bootstrap_17": {
+    "validation_scale": 1
+  },
+  "bootstrap_42": {
+    "validation_scale": 1
+  },
+  "bootstrap_101": {
+    "validation_scale": 1
+  },
+  "neural_17": {
+    "seed": 17,
+    "device": "cuda",
+    "transformer_best_epoch": 7,
+    "transformer_val_MAE": 0.30795030387091143,
+    "ddpm_best_epoch": 30,
+    "ddpm_val_CRPS": 0.23743494912222027
+  },
+  "neural_42": {
+    "seed": 42,
+    "device": "cuda",
+    "transformer_best_epoch": 9,
+    "transformer_val_MAE": 0.3051562806306382,
+    "ddpm_best_epoch": 30,
+    "ddpm_val_CRPS": 0.24496576635697345
+  },
+  "neural_101": {
+    "seed": 101,
+    "device": "cuda",
+    "transformer_best_epoch": 12,
+    "transformer_val_MAE": 0.3036240063285358,
+    "ddpm_best_epoch": 20,
+    "ddpm_val_CRPS": 0.2309803060663286
+  }
+}
