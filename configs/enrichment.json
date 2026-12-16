@@ -1,0 +1,11 @@
+{
+  "source_root": "/home/hewenyi/data_look/bangumi",
+  "candidate_start": "2025-06-04",
+  "candidate_end": "2026-09-16",
+  "top_k": 5,
+  "request_interval_seconds": 1.0,
+  "sentiment_model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "review_ranking": "reply_count_desc_then_publication_desc_then_id",
+  "historical_comments_require_observed_versions": true
+}

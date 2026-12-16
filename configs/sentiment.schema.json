@@ -1,0 +1,17 @@
+{
+  "type":"object",
+  "properties":{"comments":{"type":"array","items":{
+    "type":"object",
+    "properties":{
+      "comment_id":{"type":"string"},
+      "sentiment":{"type":"string","enum":["positive","negative","mixed","neutral","uncertain"]},
+      "relevance":{"type":"string","enum":["on_topic","partial","off_topic"]},
+      "confidence":{"type":"number","minimum":0,"maximum":1},
+      "story":{"type":"string"},"animation":{"type":"string"},
+      "characters":{"type":"string"},"adaptation":{"type":"string"},"reason":{"type":"string"}
+    },
+    "required":["comment_id","sentiment","relevance","confidence","story","animation","characters","adaptation","reason"],
+    "additionalProperties":false
+  }}},
+  "required":["comments"],"additionalProperties":false
+}
