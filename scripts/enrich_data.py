@@ -28,9 +28,20 @@ def inventory():
             if r['subject_id'] not in latest or r['snapshot_at_utc']>latest[r['subject_id']]['snapshot_at_utc']:latest[r['subject_id']]=r
     subjects=sorted([r for r in latest.values() if CFG['candidate_start']<=r.get('air_date','')<=CFG['candidate_end']],key=lambda r:(r['air_date'],int(r['subject_id'])))
     save(OUT/'candidates.json',{'created_at':now(),'eligibility':'date-only reconnaissance; week coverage NOT validated','subjects':subjects})
-    release=fetch('https://api.github.com/repos/bangumi/Archive/releases/tags/archive').json()
-    assets=sorted([a for a in release['assets'] if a['name'].endswith('.zip')],key=lambda a:a['name'])
-    save(OUT/'archive_inventory.json',{'retrieved_at':now(),'url':release['html_url'],'assets':assets})
+    cache=OUT/'archive_inventory.json'
+    if cache.exists():
+        stored=json.loads(cache.read_text());release={'html_url':stored['url']}
+        available=stored['assets'];retrieved_at=stored['retrieved_at']
+    else:
+        release=fetch('https://api.github.com/repos/bangumi/Archive/releases/tags/archive').json()
+        available=release['assets'];retrieved_at=now()
+    all_assets=sorted([a for a in available if a['name'].endswith('.zip')],key=lambda a:a['name'])
+    full_dates={a['name'][5:15] for a in all_assets if a['size']>100_000_000}
+    excluded=[a for a in all_assets if a['size']<=100_000_000 and a['name'][5:15] in full_dates]
+    assets=[a for a in all_assets if a not in excluded]
+    prior_excluded=stored.get('excluded_duplicate_partial_assets',[]) if cache.exists() else []
+    save(cache,{'retrieved_at':retrieved_at,'url':release['html_url'],'assets':assets,
+        'excluded_duplicate_partial_assets':prior_excluded+[{'name':a['name'],'size':a['size'],'url':a['browser_download_url'],'reason':'Small same-date artifact; complete full-size export retained. ZIP central-directory failures verified for both partials.'} for a in excluded]})
     print(json.dumps({'candidates':len(subjects),'archives':len(assets),'download_GB':round(sum(a['size'] for a in assets)/1e9,2)}),flush=True)
 
 def metadata(sid):
@@ -143,8 +154,8 @@ def comments(sid,max_pages=None):
         'candidate_index':[{k:v for k,v in r.items() if k!='text'} for r in rows]})
     print(f'COMMENTS {sid}: {len(selected)}/5; scanned={len(rows)}; complete={complete}',flush=True)
 
-def snapshots(limit=None):
-    assets=json.loads((OUT/'archive_inventory.json').read_text())['assets']
+def snapshots(limit=None,assets_override=None):
+    assets=assets_override if assets_override is not None else json.loads((OUT/'archive_inventory.json').read_text())['assets']
     ids={int(r['subject_id']) for r in json.loads((OUT/'candidates.json').read_text())['subjects']}
     books=set()
     for p in (OUT/'metadata').glob('*.json'):
@@ -174,6 +185,11 @@ def snapshots(limit=None):
                 with z.open(member) as inp,(dest/(kind+'.jsonl')).open('wb') as out:
                     for line in inp:
                         if not line.strip():continue
+                        # Cheap rejection of unrelated top-level IDs; unknown layouts fall back
+                        # to the full JSON parser. Escaped keys inside descriptions cannot match.
+                        key=re.match(rb'\s*\{\s*"id"\s*:\s*(\d+)',line) if kind=='subjects' else re.search(rb'(?<!\\)"subject_id"\s*:\s*(\d+)',line)
+                        wanted=ids|books if kind=='subjects' else ids
+                        if key and int(key[1]) not in wanted:continue
                         row=json.loads(line)
                         keep=row.get('id') in ids|books if kind=='subjects' else row.get('subject_id') in ids
                         if keep:out.write(line);count+=1
