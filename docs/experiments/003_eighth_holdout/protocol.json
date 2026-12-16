@@ -1,0 +1,54 @@
+{
+  "source_works": 383,
+  "divisor": 8,
+  "heldout_works": 48,
+  "actual_holdout_fraction": 0.12532637075718014,
+  "works_per_split": {
+    "train": 154,
+    "validation": 48,
+    "test": 48
+  },
+  "excluded_works": 133,
+  "test_first_forecast": "2026-08-02T00:00:00+08:00",
+  "validation_first_forecast": "2026-02-01T00:00:00+08:00",
+  "selection": "last ceil(N/8) works ordered by premiere and subject_id; validation is last equally-sized mature group; purge training labels not available before validation",
+  "test_premiere_range": [
+    "2026-07-12",
+    "2026-09-16"
+  ],
+  "source_hashes": {
+    "/home/hewenyi/projects/bangumi-popularity-forecast/data/rating_experiments/panel.jsonl": "ed6508ac8a47d5a2afbcb478e005e1127ff6b4ad52044fd97d804f2a9c6d4328",
+    "/home/hewenyi/projects/bangumi-popularity-forecast/data/rating_experiments/audit.json": "34600b02122d4d23df16e8054f4e5cd661fb9a8f6264ba769c902b001b012e5d",
+    "/home/hewenyi/projects/bangumi-popularity-forecast/configs/experiment.json": "03dc210bc5e0080ff16a65b8acb3f62f8a3f016438c3bab9a9c1145f3100e55a"
+  },
+  "source_dataset_sha256": "ed6508ac8a47d5a2afbcb478e005e1127ff6b4ad52044fd97d804f2a9c6d4328",
+  "dataset_sha256": "2aac172d6ef5563f6a7b98544424a6d3f4b1f91a63563af7d9e2b4aab49ad5c4",
+  "config_sha256": "6ddf60a3b996739011583e33640d6b241c8d73cd50bd2e0c2fc0eb1109623c3b",
+  "config": {
+    "task": "rating_forecast",
+    "target": "platform_score_at_week12",
+    "split_protocol": "chronological_eighth_with_label_maturity_purge",
+    "observation_weeks": [
+      3,
+      4
+    ],
+    "endpoint_week": 12,
+    "require_common_scored_cohort": true,
+    "high_rating_threshold": 8.0,
+    "rating_drop_threshold": 0.5,
+    "hit_tolerance": 0.5,
+    "seeds": [
+      17,
+      42,
+      101
+    ],
+    "transformer_epochs": 120,
+    "diffusion_epochs": 160,
+    "diffusion_steps": 50,
+    "diffusion_samples": 100,
+    "historical_availability_assumption": "Archive export timestamp approximates availability; actual historical publication time is unverified."
+  },
+  "prediction_origins": 500,
+  "prior_test_overlap": 48,
+  "interpretation": "exploratory chronological holdout sensitivity test; all works have appeared in prior experiments; not untouched confirmation and not eight-fold CV"
+}

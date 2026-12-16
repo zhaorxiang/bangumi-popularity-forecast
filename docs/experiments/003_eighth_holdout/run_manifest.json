@@ -1,0 +1,11 @@
+{
+  "base_commit": "9af8761",
+  "branch": "experiment/rating-eighth-temporal-holdout",
+  "started_at_utc": "2026-12-16T13:15:18.957967+00:00",
+  "files": {
+    "scripts\\run_experiments.py": "7ad10fa03226c8abd46ebebff874d31c4b45522c5eba4da5bcf9a21111cfff10",
+    "scripts\\rating_models.py": "e30e8966b6314ee544a39b363e2899c80b67caa4e7512e8efac77db62ca40112",
+    "scripts\\prepare_eighth_holdout.py": "404b536966a34d2d2cdfcd427705c2cfcd560a00d57169754f395f6d1ae0dac1",
+    "configs\\eighth_holdout.json": "6ddf60a3b996739011583e33640d6b241c8d73cd50bd2e0c2fc0eb1109623c3b"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "all_passed": true,
+  "test_works": 48,
+  "test_origins": 96,
+  "point_metric_checks": 32,
+  "interval_checks": 12,
+  "independent_pairwise_CRPS_checks": 12,
+  "source_hashes_unchanged": true,
+  "frozen_code_hashes_unchanged": true,
+  "dataset_sha256": "2aac172d6ef5563f6a7b98544424a6d3f4b1f91a63563af7d9e2b4aab49ad5c4",
+  "predictions_sha256": "692a3c3f950d4ac4d6a29c439be68a78d5822d777260cfe391e631e0963b582c"
+}

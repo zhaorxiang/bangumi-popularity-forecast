@@ -1,0 +1,89 @@
+{
+  "task": "rating_forecast",
+  "target": "platform_score_at_week12",
+  "dataset_sha256": "2aac172d6ef5563f6a7b98544424a6d3f4b1f91a63563af7d9e2b4aab49ad5c4",
+  "config": {
+    "task": "rating_forecast",
+    "target": "platform_score_at_week12",
+    "split_protocol": "chronological_eighth_with_label_maturity_purge",
+    "observation_weeks": [
+      3,
+      4
+    ],
+    "endpoint_week": 12,
+    "require_common_scored_cohort": true,
+    "high_rating_threshold": 8.0,
+    "rating_drop_threshold": 0.5,
+    "hit_tolerance": 0.5,
+    "seeds": [
+      17,
+      42,
+      101
+    ],
+    "transformer_epochs": 120,
+    "diffusion_epochs": 160,
+    "diffusion_steps": 50,
+    "diffusion_samples": 100,
+    "historical_availability_assumption": "Archive export timestamp approximates availability; actual historical publication time is unverified."
+  },
+  "ARIMA": {
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "minimum_states": 4,
+    "fallback": 63,
+    "total": 96
+  },
+  "Rating_only_ridge": {
+    "alpha": 0.1
+  },
+  "Shared_rating_ARX": {
+    "alpha": 0.1
+  },
+  "Shared_rating_ARX_plus_source": {
+    "alpha": 1
+  },
+  "high_rating": {
+    "C": 1,
+    "training_positive_count": 10
+  },
+  "rating_drop": {
+    "C": 0.1,
+    "training_positive_count": 49
+  },
+  "bootstrap_17": {
+    "validation_scale": 1
+  },
+  "bootstrap_42": {
+    "validation_scale": 1
+  },
+  "bootstrap_101": {
+    "validation_scale": 1
+  },
+  "neural_17": {
+    "seed": 17,
+    "device": "cuda",
+    "transformer_best_epoch": 4,
+    "transformer_val_MAE": 0.36393489017577724,
+    "ddpm_best_epoch": 60,
+    "ddpm_val_CRPS": 0.29917693387543165
+  },
+  "neural_42": {
+    "seed": 42,
+    "device": "cuda",
+    "transformer_best_epoch": 17,
+    "transformer_val_MAE": 0.3636314028564702,
+    "ddpm_best_epoch": 30,
+    "ddpm_val_CRPS": 0.2865417570428923
+  },
+  "neural_101": {
+    "seed": 101,
+    "device": "cuda",
+    "transformer_best_epoch": 13,
+    "transformer_val_MAE": 0.3631148997279305,
+    "ddpm_best_epoch": 20,
+    "ddpm_val_CRPS": 0.27887375092685224
+  }
+}

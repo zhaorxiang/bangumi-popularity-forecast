@@ -1,0 +1,17 @@
+{
+  "task": "rating_forecast",
+  "target": "platform_score_at_week12",
+  "split_protocol": "chronological_eighth_with_label_maturity_purge",
+  "observation_weeks": [3, 4],
+  "endpoint_week": 12,
+  "require_common_scored_cohort": true,
+  "high_rating_threshold": 8.0,
+  "rating_drop_threshold": 0.5,
+  "hit_tolerance": 0.5,
+  "seeds": [17, 42, 101],
+  "transformer_epochs": 120,
+  "diffusion_epochs": 160,
+  "diffusion_steps": 50,
+  "diffusion_samples": 100,
+  "historical_availability_assumption": "Archive export timestamp approximates availability; actual historical publication time is unverified."
+}

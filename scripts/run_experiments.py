@@ -11,7 +11,7 @@ from statsmodels.tsa.arima.model import ARIMA
 from rating_models import prepare,crps,fit_neural
 ROOT=Path(__file__).resolve().parents[1]
 CFG=json.loads((ROOT/'configs/experiment.json').read_text())
-OUT=ROOT/'results/rating_experiment';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'results/rating_experiment'
 def choose_ridge(train,val,key):
     best=None
     for alpha in [.1,1,10,100,1000]:
@@ -20,15 +20,18 @@ def choose_ridge(train,val,key):
         score=np.abs(val['y']-p).mean()
         if best is None or score<best[0]:best=(score,m,alpha)
     return best[1],best[2]
-def run(statistical_only=False):
-    panel=ROOT/'data/rating_experiments/panel.jsonl'
+def run(statistical_only=False, panel_path=None, output_dir=None, config_path=None):
+    cfg=json.loads(Path(config_path).read_text()) if config_path else CFG
+    out=Path(output_dir) if output_dir else OUT
+    out.mkdir(parents=True,exist_ok=True)
+    panel=Path(panel_path) if panel_path else ROOT/'data/rating_experiments/panel.jsonl'
     rows=[json.loads(x) for x in panel.open()]
-    audit=json.loads((ROOT/'data/rating_experiments/audit.json').read_text())
+    audit=json.loads((panel.parent/'audit.json').read_text())
     assert audit['task']=='rating_forecast' and audit['dataset_sha256']==hashlib.sha256(panel.read_bytes()).hexdigest()
     groups=[prepare([r for r in rows if r['split']==s]) for s in ['train','validation','test']]
     train,val,test=groups
     assert all(len(g['rows'])>=10 for g in groups)
-    metrics=[];predictions=[];settings={'task':'rating_forecast','target':'platform_score_at_week12','dataset_sha256':audit['dataset_sha256'],'config':CFG}
+    metrics=[];predictions=[];settings={'task':'rating_forecast','target':'platform_score_at_week12','dataset_sha256':audit['dataset_sha256'],'config':cfg}
     def record(name,p,seed=None,samples=None):
         p=np.clip(np.asarray(p),1,10)
         for t in [3,4]:
@@ -43,9 +46,9 @@ def run(statistical_only=False):
             if samples is not None:row.update(lo90=float(np.quantile(samples[i],.05)),hi90=float(np.quantile(samples[i],.95)))
             predictions.append(row)
     def persist():
-        pd.DataFrame(metrics).to_csv(OUT/'metrics.csv',index=False)
-        pd.DataFrame(predictions).to_csv(OUT/'predictions.csv',index=False)
-        (OUT/'settings.json').write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding='utf-8')
+        pd.DataFrame(metrics).to_csv(out/'metrics.csv',index=False)
+        pd.DataFrame(predictions).to_csv(out/'predictions.csv',index=False)
+        (out/'settings.json').write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding='utf-8')
     record('Current_rating',test['current'])
     drift=[];arma=[];fallback=0
     for r in test['rows']:
@@ -77,7 +80,7 @@ def run(statistical_only=False):
         if key=='x_full':ridge=model
     # Discrete outcomes are high rating / rating decline, never popularity.
     for outcome in ['high_rating','rating_drop']:
-        yy=[(g['y']>=CFG['high_rating_threshold']).astype(int) if outcome=='high_rating' else ((g['y']-g['current'])<=-CFG['rating_drop_threshold']).astype(int) for g in groups]
+        yy=[(g['y']>=cfg['high_rating_threshold']).astype(int) if outcome=='high_rating' else ((g['y']-g['current'])<=-cfg['rating_drop_threshold']).astype(int) for g in groups]
         if len(np.unique(yy[0]))<2:
             settings[outcome]={'not_fitted':'single training class'};continue
         best=None
@@ -91,24 +94,31 @@ def run(statistical_only=False):
             metrics.append({'task':outcome,'model':'Logistic_rating','origin':t,'works':len(ix),'positives':int(y.sum()),'positive_rate':float(y.mean()),'AP':float(average_precision_score(y,pp[ix])) if y.sum() else None,'Brier':float(brier_score_loss(y,pp[ix]))})
         for i,r in enumerate(test['rows']):predictions.append({'task':outcome,'model':'Logistic_rating','subject_id':r['subject_id'],'origin':r['origin'],'actual':int(yy[2][i]),'prediction':pp[i]})
     residual=train['delta']-ridge.predict(train['x_full'])
-    for seed in CFG['seeds']:
+    for seed in cfg['seeds']:
         rng=np.random.default_rng(seed)
-        calibration=residual[rng.integers(len(residual),size=(len(val['rows']),CFG['diffusion_samples']))]
+        calibration=residual[rng.integers(len(residual),size=(len(val['rows']),cfg['diffusion_samples']))]
         best=None
         for factor in [.5,1,1.5,2]:
             draws=np.clip(val['current'][:,None]+ridge.predict(val['x_full'])[:,None]+factor*calibration,1,10)
             score=crps(val['y'],draws)
             if best is None or score<best[0]:best=(score,factor)
-        draws=np.clip(test['current'][:,None]+ridge.predict(test['x_full'])[:,None]+best[1]*residual[rng.integers(len(residual),size=(len(test['rows']),CFG['diffusion_samples']))],1,10)
+        draws=np.clip(test['current'][:,None]+ridge.predict(test['x_full'])[:,None]+best[1]*residual[rng.integers(len(residual),size=(len(test['rows']),cfg['diffusion_samples']))],1,10)
         record('Rating_ARX_residual_bootstrap',np.median(draws,1),seed,draws)
+        np.savez_compressed(out/f'rating_bootstrap_samples_{seed}.npz',scores=draws)
         settings[f'bootstrap_{seed}']={'validation_scale':best[1]}
     persist()
     if not statistical_only:
-        for seed in CFG['seeds']:
-            point,draws,detail=fit_neural(groups,CFG,seed,OUT)
+        for seed in cfg['seeds']:
+            point,draws,detail=fit_neural(groups,cfg,seed,out)
             record('Rating_Transformer',point,seed);record('Rating_DDPM',np.median(draws,1),seed,draws)
-            np.savez_compressed(OUT/f'rating_ddpm_samples_{seed}.npz',scores=draws)
+            np.savez_compressed(out/f'rating_ddpm_samples_{seed}.npz',scores=draws)
             settings[f'neural_{seed}']=detail;persist();print('RATING_SEED_COMPLETE',seed,flush=True)
     print(pd.DataFrame(metrics).to_string(index=False),flush=True)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--statistical-only',action='store_true');a=p.parse_args();run(a.statistical_only)
+    p=argparse.ArgumentParser()
+    p.add_argument('--statistical-only',action='store_true')
+    p.add_argument('--panel',type=Path)
+    p.add_argument('--output-dir',type=Path)
+    p.add_argument('--config',type=Path)
+    a=p.parse_args()
+    run(a.statistical_only,a.panel,a.output_dir,a.config)
