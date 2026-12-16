@@ -60,7 +60,9 @@ def build():
                     math.log1p(r['wish']),math.log1p(r['doing'])])
             static=[math.log1p(cur['H']),slog(deltas[-1]),slog(sum(deltas)/len(deltas)),
                 slog(deltas[-1]-deltas[-2]) if len(deltas)>1 else 0,
-                cur['score'] if cur['score'] is not None else 0,math.log1p(cur['N']),cur['std'],cur['high'],cur['low'],t,int(cur['platform'] in [5,'WEB'])]
+                cur['score'] if cur['score'] is not None else 0,math.log1p(cur['N']),cur['std'],cur['high'],cur['low'],
+                cur['score']-history[-2]['score'] if cur['score'] is not None and history[-2]['score'] is not None else 0,
+                slog(cur['N']-history[-2]['N']),t,int(cur['platform'] in [5,'WEB'])]
             tags=cur['tags']
             extra=[int(tag in tags) for tag in ['原创','漫画改','小说改','游戏改']]
             future=[weeks[k]['H']-weeks[k-1]['H'] for k in range(t+1,t+5)]

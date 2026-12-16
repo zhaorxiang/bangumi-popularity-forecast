@@ -48,7 +48,7 @@ class Encoder(nn.Module):
         last=(~mask).sum(1)-1
         return h[torch.arange(len(x),device=x.device),last]
 class Forecast(nn.Module):
-    def __init__(self):super().__init__();self.enc=Encoder();self.head=nn.Linear(32,4)
+    def __init__(self,outputs=4):super().__init__();self.enc=Encoder();self.head=nn.Linear(32,outputs)
     def forward(self,x,mask):return self.head(self.enc(x,mask))
 class Denoiser(nn.Module):
     def __init__(self):super().__init__();self.enc=Encoder();self.net=nn.Sequential(nn.Linear(40,64),nn.SiLU(),nn.Linear(64,64),nn.SiLU(),nn.Linear(64,4))
@@ -135,6 +135,33 @@ def train_deep(train,val,test,seed,do_diffusion=True,epochs=None):
 def crps(y,samples):
     s=np.sort(samples,axis=1);n=s.shape[1];weights=(2*np.arange(1,n+1)-n-1)
     return float(np.mean(np.mean(np.abs(s-y[:,None]),1)-np.sum(s*weights,1)/(n*n)))
+def train_rating(groups,seed,epochs=None):
+    torch.manual_seed(seed);device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    subset=[arrays(g[3]) for g in groups]
+    scale=StandardScaler().fit(subset[0]['seq'][~subset[0]['mask']])
+    tensors=[]
+    for data,g in zip(subset,groups):
+        x=scale.transform(data['seq'].reshape(-1,10)).reshape(-1,8,10);x[data['mask']]=0
+        tensors.append((torch.tensor(x,dtype=torch.float32,device=device),torch.tensor(data['mask'],device=device)))
+    delta=groups[0][2]-groups[0][1];mean=delta.mean();std=max(delta.std(),.1)
+    target=torch.tensor((delta-mean)/std,dtype=torch.float32,device=device)
+    model=Forecast(1).to(device);opt=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.01)
+    best=(float('inf'),None,0);wait=0
+    for epoch in range(epochs or CFG['transformer_epochs']):
+        model.train()
+        for idx in torch.randperm(len(target),device=device).split(128):
+            loss=nn.functional.smooth_l1_loss(model(tensors[0][0][idx],tensors[0][1][idx])[:,0],target[idx])
+            opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1);opt.step()
+        model.eval()
+        with torch.no_grad():p=np.clip(groups[1][1]+model(*tensors[1])[:,0].cpu().numpy()*std+mean,1,10)
+        error=mae(groups[1][2],p)
+        if error<best[0]:best=(error,copy.deepcopy(model.state_dict()),epoch);wait=0
+        else:wait+=1
+        if wait>=20:break
+    model.load_state_dict(best[1]);model.eval()
+    with torch.no_grad():p=np.clip(groups[2][1]+model(*tensors[2])[:,0].cpu().numpy()*std+mean,1,10)
+    torch.save({'state':model.state_dict(),'input_mean':scale.mean_,'input_scale':scale.scale_,'target_mean':mean,'target_scale':std,'seed':seed},RESULT/f'rating_transformer_{seed}.pt')
+    return p,{'best_epoch':best[2],'validation_MAE':best[0]}
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--deep',action='store_true');parser.add_argument('--seed',type=int,action='append');parser.add_argument('--epochs',type=int)
     a=parser.parse_args()
@@ -181,15 +208,19 @@ def main():
     rg=[]
     for group in groups:
         keep=[i for i,r in enumerate(group['rows']) if r['score'] is not None and r['endpoint_score'] is not None and r['origin'] in [3,4]]
-        rg.append((group['X'][keep],np.array([group['rows'][i]['score'] for i in keep]),np.array([group['rows'][i]['endpoint_score'] for i in keep]),[group['rows'][i] for i in keep]))
+        rg.append((group['X'][keep],np.array([group['rows'][i]['score'] for i in keep]),np.array([group['rows'][i]['endpoint_score'] for i in keep]),[group['rows'][i] for i in keep],group['XB'][keep]))
     if all(len(g[0])>=10 for g in rg):
-        rt,rv,re=rg;model,alpha=ridge_fit(rt[0],rv[0],rt[2]-rt[1],lambda p:mae(rv[2],np.clip(rv[1]+p,1,10)))
-        for name,p in [('Current_rating',re[1]),('Rating_ridge',np.clip(re[1]+model.predict(re[0]),1,10))]:
+        rt,rv,re=rg
+        rating_preds={'Current_rating':re[1]}
+        for name,key,cols in [('Rating_history_ridge',0,[4,5,9,10,11,12]),('Rating_full_ridge',0,list(range(rt[0].shape[1]))),('Rating_plus_source_tags',4,list(range(rt[4].shape[1])))]:
+            model,alpha=ridge_fit(rt[key][:,cols],rv[key][:,cols],rt[2]-rt[1],lambda p:mae(rv[2],np.clip(rv[1]+p,1,10)))
+            rating_preds[name]=np.clip(re[1]+model.predict(re[key][:,cols]),1,10)
+            settings[name]={'alpha':alpha}
+        for name,p in rating_preds.items():
             for origin in [3,4]:
                 idx=[i for i,r in enumerate(re[3]) if r['origin']==origin]
                 scores.append({'task':'rating_week12','model':name,'origin':origin,'n':len(idx),'MAE':mae(re[2][idx],p[idx])})
             for i,r in enumerate(re[3]):predictions.append({'task':'rating_week12','model':name,'subject_id':r['subject_id'],'origin':r['origin'],'actual':re[2][i],'prediction':p[i]})
-        settings['rating_alpha']=alpha
     # Thresholds use unique training works, separately for TV/WEB.
     unique={r['subject_id']:r for r in train['rows']};thresholds={}
     for platform in [0,1]:
@@ -197,18 +228,23 @@ def main():
         thresholds[platform]=float(np.quantile(hh,.8))
     def labels(group):return np.array([int(r['endpoint_H']>=thresholds[int(r['x'][-1])]) for r in group['rows']])
     yt,yv,ye=map(labels,groups)
-    for name,cols in [('Current_scale_logistic',[0]),('Logistic_full',list(range(train['X'].shape[1])))]:
+    for name,key,cols in [('Current_scale_logistic','X',[0]),('Logistic_full','X',list(range(train['X'].shape[1]))),('Logistic_plus_source_tags','XB',list(range(train['XB'].shape[1])))]:
         best=None
         for c in [.01,.1,1,10]:
             m=make_pipeline(StandardScaler(),LogisticRegression(C=c,max_iter=1000))
-            m.fit(train['X'][:,cols],yt)
-            b=brier_score_loss(yv,m.predict_proba(val['X'][:,cols])[:,1])
+            m.fit(train[key][:,cols],yt)
+            b=brier_score_loss(yv,m.predict_proba(val[key][:,cols])[:,1])
             if best is None or b<best[0]:best=(b,m,c)
-        p=best[1].predict_proba(test['X'][:,cols])[:,1];settings[name]={'C':best[2]}
+        p=best[1].predict_proba(test[key][:,cols])[:,1];settings[name]={'C':best[2]}
         for origin in [3,4,6,8]:
-            idx=np.array([i for i,r in enumerate(test['rows']) if r['origin']==origin]);y=ye[idx];pp=p[idx]
-            scores.append({'task':'hot_week12','model':name,'origin':origin,'n':len(idx),'positive_rate':float(y.mean()),'AP':float(average_precision_score(y,pp)) if y.sum() else None,'Brier':float(brier_score_loss(y,pp)),
-                'precision_at_05':float(precision_score(y,pp>=.5,zero_division=0)),'recall_at_05':float(recall_score(y,pp>=.5,zero_division=0))})
+            for subgroup in ['all','not_yet_hot']:
+                idx=np.array([i for i,r in enumerate(test['rows']) if r['origin']==origin and (subgroup=='all' or max(r['history_H'])<thresholds[int(r['x'][-1])])],dtype=int)
+                if not len(idx):continue
+                y=ye[idx];pp=p[idx]
+                scores.append({'task':'hot_week12','model':name,'origin':origin,'subgroup':subgroup,'n':len(idx),'positive_rate':float(y.mean()),'AP':float(average_precision_score(y,pp)) if y.sum() else None,'Brier':float(brier_score_loss(y,pp)),
+                    'precision_at_05':float(precision_score(y,pp>=.5,zero_division=0)),'recall_at_05':float(recall_score(y,pp>=.5,zero_division=0))})
+        for i,r in enumerate(test['rows']):
+            predictions.append({'task':'hot_week12','model':name,'subject_id':r['subject_id'],'origin':r['origin'],'actual':int(ye[i]),'prediction':p[i],'not_yet_hot':max(r['history_H'])<thresholds[int(r['x'][-1])]})
     settings['hot_thresholds']=thresholds
     if a.deep:
         for seed in a.seed or CFG['seeds']:
@@ -230,6 +266,13 @@ def main():
                     for i,r in enumerate(test['rows']):predictions.append({'task':'growth','model':name,'seed':seed,'subject_id':r['subject_id'],'origin':r['origin'],'horizon':h,'actual':y[i],'prediction':np.median(agg[i]),'lo90':lo[i],'hi90':hi[i]})
                 scores.append(sc)
             settings[f'deep_{seed}']=details
+            if all(len(g[0])>=10 for g in rg):
+                pp,rr=train_rating(rg,seed,epochs=a.epochs)
+                settings[f'rating_transformer_{seed}']=rr
+                for origin in [3,4]:
+                    idx=[i for i,r in enumerate(rg[2][3]) if r['origin']==origin]
+                    scores.append({'task':'rating_week12','model':'Rating_Transformer','seed':seed,'origin':origin,'n':len(idx),'MAE':mae(rg[2][2][idx],pp[idx])})
+                for i,r in enumerate(rg[2][3]):predictions.append({'task':'rating_week12','model':'Rating_Transformer','seed':seed,'subject_id':r['subject_id'],'origin':r['origin'],'actual':rg[2][2][i],'prediction':pp[i]})
             np.savez_compressed(RESULT/f'ddpm_paths_{seed}.npz',paths=samples)
             pd.DataFrame(scores).to_csv(RESULT/'metrics.csv',index=False)
             pd.DataFrame(predictions).to_csv(RESULT/'predictions.csv',index=False)

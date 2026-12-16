@@ -1,0 +1,11 @@
+task,model,MAE_h1,MAE_h2,MAE_h4,origin,subgroup,n,positive_rate,AP,Brier
+post_run_growth_diagnostic,Last_growth,25.31338028169014,54.47769953051643,132.07159624413146,,,,,,
+post_run_growth_diagnostic,Recent2_mean_growth,41.809859154929576,87.71713615023474,197.7218309859155,,,,,,
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,3.0,all,142.0,0.21830985915492956,0.9810416028239752,0.025506108626145184
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,3.0,not_yet_hot,120.0,0.075,0.8070004070004071,0.03015182726004936
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,4.0,all,142.0,0.21830985915492956,0.9921096191535568,0.01912150590090972
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,4.0,not_yet_hot,119.0,0.06722689075630252,0.8918650793650793,0.02278397237885075
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,6.0,all,142.0,0.21830985915492956,0.9961131174634265,0.012075661148915832
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,6.0,not_yet_hot,117.0,0.05128205128205128,0.9166666666666665,0.014415879838919366
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,8.0,all,142.0,0.21830985915492956,0.9970043830605745,0.01132661725332084
+post_run_hot_diagnostic,Type_normalized_current_scale,,,,8.0,not_yet_hot,114.0,0.02631578947368421,0.7555555555555555,0.01190101732696835

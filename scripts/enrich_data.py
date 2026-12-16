@@ -22,16 +22,22 @@ def fetch(url):
 
 def inventory():
     path=Path(CFG['source_root'])/'history_2026_06_12/data/subject_history.csv'
+    if not path.exists():path=ROOT/'docs/experiments/001/candidate_index.csv'
     latest={}
     with path.open(encoding='utf-8-sig',newline='') as f:
         for r in csv.DictReader(f):
-            if r['subject_id'] not in latest or r['snapshot_at_utc']>latest[r['subject_id']]['snapshot_at_utc']:latest[r['subject_id']]=r
+            if r['subject_id'] not in latest or r.get('snapshot_at_utc','')>latest[r['subject_id']].get('snapshot_at_utc',''):latest[r['subject_id']]=r
     subjects=sorted([r for r in latest.values() if CFG['candidate_start']<=r.get('air_date','')<=CFG['candidate_end']],key=lambda r:(r['air_date'],int(r['subject_id'])))
     save(OUT/'candidates.json',{'created_at':now(),'eligibility':'date-only reconnaissance; week coverage NOT validated','subjects':subjects})
-    cache=OUT/'archive_inventory.json'
+    cache=OUT/'archive_inventory.json';stored={}
     if cache.exists():
         stored=json.loads(cache.read_text());release={'html_url':stored['url']}
         available=stored['assets'];retrieved_at=stored['retrieved_at']
+    elif (ROOT/'docs/experiments/001/source_manifest.csv').exists():
+        with (ROOT/'docs/experiments/001/source_manifest.csv').open(encoding='utf-8',newline='') as f:manifest=list(csv.DictReader(f))
+        release={'html_url':'https://github.com/bangumi/Archive/releases/tag/archive'}
+        available=[{'name':r['asset_name'],'size':int(r['size']),'browser_download_url':r['source_url'],'digest':'sha256:'+r['archive_sha256']} for r in manifest]
+        retrieved_at=now()
     else:
         release=fetch('https://api.github.com/repos/bangumi/Archive/releases/tags/archive').json()
         available=release['assets'];retrieved_at=now()

@@ -1,0 +1,27 @@
+{
+  "saved_growth_score_checks": 42,
+  "interval_coverage_width_checks": 18,
+  "independent_pairwise_CRPS_checks": 3,
+  "all_passed": true,
+  "post_run_diagnostics": "Additional recent-growth and type-normalized scale baselines added after observing primary results. Hyperparameters still selected only on validation. These do not replace the frozen primary results.",
+  "cold_burst_events": {
+    "train": {
+      "windows": 554,
+      "works": 97,
+      "positive_windows": 0,
+      "independent_events": 0
+    },
+    "validation": {
+      "windows": 325,
+      "works": 56,
+      "positive_windows": 0,
+      "independent_events": 0
+    },
+    "test": {
+      "windows": 390,
+      "works": 67,
+      "positive_windows": 0,
+      "independent_events": 0
+    }
+  }
+}

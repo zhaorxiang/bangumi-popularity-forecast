@@ -16,3 +16,4 @@ __pycache__/
 *.7z
 *.tar
 *.tar.gz
+*.log
