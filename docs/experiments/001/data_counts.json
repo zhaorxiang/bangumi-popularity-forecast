@@ -1,0 +1,30 @@
+{
+  "global": {
+    "candidate_ids_observed": 849,
+    "with_valid_archived_premiere": 849,
+    "complete_week1_to12": 715,
+    "complete_week1_to12_and_ratings_at3_4_12": 616,
+    "used_in_first_experiment": 446,
+    "complete_outside_fixed_splits": 269
+  },
+  "rating_by_split": {
+    "train": {
+      "distinct_works": 158,
+      "windows": 312,
+      "week3_works": 154,
+      "week4_works": 158
+    },
+    "validation": {
+      "distinct_works": 108,
+      "windows": 213,
+      "week3_works": 105,
+      "week4_works": 108
+    },
+    "test": {
+      "distinct_works": 124,
+      "windows": 248,
+      "week3_works": 124,
+      "week4_works": 124
+    }
+  }
+}

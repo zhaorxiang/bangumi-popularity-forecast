@@ -40,13 +40,18 @@ def build():
             sid=s['id'];histories.setdefault(sid,[]).append(extract(s,stamp))
             d=valid_date(s.get('date'))
             if d and sid not in premieres:premieres[sid]=d
-    rows=[];coverage=[];names={}
+    rows=[];coverage=[];global_coverage=[]
     for sid,records in histories.items():
         if sid not in premieres:continue
         d=premieres[sid];split=split_for(d)
-        if not split:continue
         weeks={k:at_week(records,d,k) for k in range(1,13)}
         endpoint=weeks[12]
+        complete=all(weeks.values())
+        rated=complete and all(weeks[k]['score'] is not None for k in [3,4,12])
+        global_coverage.append({'subject_id':sid,'premiere_as_first_archived':d.isoformat(),
+            'fixed_split':split or 'outside_fixed_splits','available_week_count':sum(v is not None for v in weeks.values()),
+            'complete_week1_to12':complete,'rating_at3_4_12_complete':rated})
+        if not split:continue
         coverage.append({'subject_id':sid,'split':split,'premiere':d.isoformat(),'available_weeks':[k for k,v in weeks.items() if v],
             'has_week12':bool(endpoint),'premiere_revision_seen':any(r['date'] and r['date']!=d.isoformat() for r in records)})
         if any(weeks[k] is None for k in range(1,13)):continue
@@ -82,7 +87,20 @@ def build():
     assert not(ids['train']&ids['validation'] or ids['train']&ids['test'] or ids['validation']&ids['test'])
     with (OUT/'panel.jsonl').open('w',encoding='utf-8') as f:
         for r in rows:f.write(json.dumps(r,ensure_ascii=False)+'\n')
+    used=set().union(*ids.values())
+    for g in global_coverage:g['included_in_first_experiment']=g['subject_id'] in used
+    global_counts={'candidate_ids_observed':len(histories),'with_valid_archived_premiere':len(premieres),
+        'complete_week1_to12':sum(g['complete_week1_to12'] for g in global_coverage),
+        'complete_week1_to12_and_ratings_at3_4_12':sum(g['rating_at3_4_12_complete'] for g in global_coverage),
+        'used_in_first_experiment':len(used),
+        'complete_outside_fixed_splits':sum(g['complete_week1_to12'] and not g['included_in_first_experiment'] for g in global_coverage)}
+    rating_counts={}
+    for split in ids:
+        selected=[r for r in rows if r['split']==split and r['origin'] in [3,4] and r['score'] is not None and r['endpoint_score'] is not None]
+        rating_counts[split]={'distinct_works':len({r['subject_id'] for r in selected}),'windows':len(selected),
+            'week3_works':sum(r['origin']==3 for r in selected),'week4_works':sum(r['origin']==4 for r in selected)}
     audit={'snapshots':snapshot_count,'rows':len(rows),'works_per_split':{k:len(v) for k,v in ids.items()},'config':CFG,'coverage':coverage,
+        'global_counts':global_counts,'global_coverage':global_coverage,'rating_counts':rating_counts,
         'limitations':['Export-time availability is assumed, not proven.','Cohort IDs were discovered from later monthly snapshots; deleted/unlisted works may be missing.','First valid archived premiere is fixed; revised dates flagged, not silently replaced.','No current comments or current IP statistics used.','Four-step-complete and week12-complete panel; missingness and coverage reported.']}
     (OUT/'audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({k:audit[k] for k in ['snapshots','rows','works_per_split']},ensure_ascii=False))

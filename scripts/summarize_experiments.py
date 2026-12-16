@@ -14,6 +14,9 @@ for filename in ['post_run_diagnostics.csv','rating_paired_bootstrap.csv','score
     if (SOURCE/filename).exists():shutil.copyfile(SOURCE/filename,DEST/filename)
 metrics=pd.read_csv(SOURCE/'metrics.csv');pred=pd.read_csv(SOURCE/'predictions.csv')
 audit=json.loads((ROOT/'data/experiments/audit.json').read_text())
+if 'global_counts' in audit:
+    (DEST/'data_counts.json').write_text(json.dumps({'global':audit['global_counts'],'rating_by_split':audit['rating_counts']},ensure_ascii=False,indent=2),encoding='utf-8')
+    pd.DataFrame(audit['global_coverage']).to_csv(DEST/'global_coverage.csv',index=False)
 panel=[json.loads(x) for x in (ROOT/'data/experiments/panel.jsonl').open()]
 metric_cols=['MAE_h1','MAE_h2','MAE_h4','CRPS_h2','coverage90_h2','width90_h2']
 aggregate=metrics[metrics.task.str.startswith('growth')].groupby('model')[metric_cols].mean()
@@ -78,6 +81,8 @@ def markdown(frame):
 report=f"""# 首轮真实数据实验
 
 本报告由脚本生成。主要评价未来1／2／4周的关注净增；评分任务另列。没有将当前评论、当前原作评分或当前API统计回填历史输入。数据指纹与固定配置见reproducibility.json。
+
+全库完整性、实际使用范围及模型输入输出，先看[数据与模型说明](../../数据与模型说明.md)。逐作品完整性清单见global_coverage.csv，汇总口径见data_counts.json。“完整”仅指规定周记录与相应评分条件，不代表原作、评论等所有增强信息均已完整。
 
 ## 样本与时间
 
