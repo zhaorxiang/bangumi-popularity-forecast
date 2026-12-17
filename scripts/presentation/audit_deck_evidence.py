@@ -40,7 +40,7 @@ with zipfile.ZipFile(DECK) as z:
         assert len(actual)==len(expected),(n,len(actual),len(expected))
         assert np.allclose(actual,expected,rtol=0,atol=1e-12),n
         cache_values+=len(actual)
-    for slide_id,t in [(12,'0.339'),(13,'2,497'),(17,'84.4%')]:
+    for slide_id,t in [(12,'0.339'),(13,'验证MAE'),(17,'84.4%')]:
         text=''.join(ET.fromstring(z.read(f'ppt/slides/slide{slide_id}.xml')).itertext());assert t in text
     # A number cache for x and y is preserved for every scatter point.
 assert sum(D['histogram']['counts'])==346

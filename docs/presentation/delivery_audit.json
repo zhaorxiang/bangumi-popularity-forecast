@@ -7,7 +7,7 @@
   "speaker_notes": 20,
   "main_slides": 14,
   "talk_seconds": 555,
-  "deck_sha256": "1c2795dd263f4cff9630acbe4628a21df9ee9a4af3e5cd92a75c98bfe27c970e",
+  "deck_sha256": "f70470a767d016f120b778f508eee453191bdb08045fe2965505ce46a87eb673",
   "source_experiment_audit": {
     "all_passed": true,
     "folds": [
@@ -25,7 +25,7 @@
     "protocol_sha256": "69a526f7ce46dc5185f9f5018366afd9a6960ae7cdc4a8429e622979c87ff120",
     "source_hashes_unchanged": true
   },
-  "template_style": "University seminar frame, navy headers, semantic blue/teal/gold/red palette; native diagrams redrawn",
+  "template_style": "White academic layout; concise on-screen Chinese; full explanations retained in notes",
   "design_references": [
     "https://dmqa.korea.ac.kr/uploads/seminar/Applications%20of%20Diffusion%20Models.pdf",
     "https://www.qcshub.org/branding.html"
