@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "unchanged_rating_origins": 766,
+  "prior_contributor_checks": 557,
+  "point_metric_checks": 16,
+  "DDPM_distribution_checks": 6,
+  "checkpoint_prediction_checks": 3,
+  "original_default_model_regression_checks": 3,
+  "panel_sha256": "dd65b92575b5cb07d08b10897b5a748d6bf88b5f7bc1622c5b43477019847140"
+}

@@ -1,0 +1,137 @@
+{
+  "config": {
+    "task": "rating_forecast",
+    "target": "platform_score_at_week12",
+    "train_premiere": [
+      "2025-06-04",
+      "2025-09-30"
+    ],
+    "validation_premiere": [
+      "2026-01-01",
+      "2026-03-31"
+    ],
+    "test_premiere": [
+      "2026-07-01",
+      "2026-09-16"
+    ],
+    "observation_weeks": [
+      3,
+      4
+    ],
+    "endpoint_week": 12,
+    "require_common_scored_cohort": true,
+    "high_rating_threshold": 8.0,
+    "rating_drop_threshold": 0.5,
+    "seeds": [
+      17,
+      42,
+      101
+    ],
+    "transformer_epochs": 120,
+    "diffusion_epochs": 160,
+    "diffusion_steps": 50,
+    "diffusion_samples": 100,
+    "historical_availability_assumption": "Archive export timestamp approximates availability; actual historical publication time is unverified."
+  },
+  "data": {
+    "task": "rating_forecast",
+    "works": 383,
+    "origins": 766,
+    "company_names": 357,
+    "studio_vocabulary": [
+      "cloverworks",
+      "olm",
+      "studio五組",
+      "トムス・エンタテインメント",
+      "ライデンフィルム",
+      "万维猫动画",
+      "動画工房",
+      "索以文化",
+      "若鸿文化"
+    ],
+    "feature_names": [
+      "studio_known",
+      "log_prior_works",
+      "prior_mean_rating",
+      "prior_missing",
+      "director_known",
+      "studio:cloverworks",
+      "studio:olm",
+      "studio:studio五組",
+      "studio:トムス・エンタテインメント",
+      "studio:ライデンフィルム",
+      "studio:万维猫动画",
+      "studio:動画工房",
+      "studio:索以文化",
+      "studio:若鸿文化",
+      "unseen_studio"
+    ],
+    "coverage": {
+      "train": {
+        "origins": 308,
+        "studio_known": 236,
+        "credit_studio_known": 102,
+        "tag_proxy_known": 196,
+        "prior_reputation_known": 4
+      },
+      "validation": {
+        "origins": 210,
+        "studio_known": 187,
+        "credit_studio_known": 91,
+        "tag_proxy_known": 147,
+        "prior_reputation_known": 100
+      },
+      "test": {
+        "origins": 248,
+        "studio_known": 198,
+        "credit_studio_known": 122,
+        "tag_proxy_known": 162,
+        "prior_reputation_known": 142
+      }
+    },
+    "deepseek_annotations_present": true,
+    "annotation_sha256": "eedf357a560f9653ce5e7e67799c7725b4fd3f8d403c19dac6a4c23d4081e70e",
+    "base_dataset_sha256": "ed6508ac8a47d5a2afbcb478e005e1127ff6b4ad52044fd97d804f2a9c6d4328",
+    "panel_sha256": "dd65b92575b5cb07d08b10897b5a748d6bf88b5f7bc1622c5b43477019847140",
+    "limitations": [
+      "Prior reputation covers collected candidate works only, not all studio history.",
+      "12 weeks since premiere is a maturity proxy, not verified completion.",
+      "AI-recognized studio tags are unverified credit proxies; infobox credits are recorded separately.",
+      "Studio aliases are model-assisted metadata, not a quality judgement.",
+      "Missing studio/reputation is explicitly marked, not imputed with current web reputation."
+    ]
+  },
+  "ridge_alpha": 1000,
+  "17": {
+    "seed": 17,
+    "device": "cuda",
+    "transformer_best_epoch": 4,
+    "transformer_val_MAE": 0.35415581955686326,
+    "ddpm_best_epoch": 10,
+    "ddpm_val_CRPS": 0.2990638328743194
+  },
+  "42": {
+    "seed": 42,
+    "device": "cuda",
+    "transformer_best_epoch": 1,
+    "transformer_val_MAE": 0.46075144910826704,
+    "ddpm_best_epoch": 10,
+    "ddpm_val_CRPS": 0.28295698798845925
+  },
+  "101": {
+    "seed": 101,
+    "device": "cuda",
+    "transformer_best_epoch": 3,
+    "transformer_val_MAE": 0.32414124449941795,
+    "ddpm_best_epoch": 10,
+    "ddpm_val_CRPS": 0.29702889724368425
+  },
+  "company_identity_only": {
+    "alpha": 100,
+    "excluded": [
+      "log_prior_works",
+      "prior_mean_rating",
+      "prior_missing"
+    ]
+  }
+}

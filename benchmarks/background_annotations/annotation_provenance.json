@@ -1,0 +1,14 @@
+{
+  "provider": "DeepSeek Harness desktop existing official route",
+  "model": "deepseek-flash",
+  "reasoning_effort": "low",
+  "input_sha256": "36498ce70c017e3c4bd73d9b0ec3a50a6403e6618254d2d50b2ec1a20775a804",
+  "prompt_sha256": "f8b542e060c04252d0cad9e83918e2ee8278af4cae3ed721a569615366ec89ec",
+  "output_sha256": "5e5b7dbec933ce8baa0607c4edca32d1ba21bdfc7b81088b78624ce10b80077c",
+  "workspace": "/mnt/f/DeepSeekWorkspaces/bangumi-background",
+  "source_scope": "archived metadata entity strings only; no anime names or scores",
+  "validated_input_keys": true,
+  "published_prompt_sha256": "317cb48691e1fa973e6e62df2dc34786a49368e8c84bcf2ad8895c4b568a944a",
+  "accepted_output_sha256": "eedf357a560f9653ce5e7e67799c7725b4fd3f8d403c19dac6a4c23d4081e70e",
+  "prompt_representation": "Execution prompt hash refers to original Windows UTF-8 BOM/CRLF file kept in F workspace; public prompt normalized to UTF-8 LF."
+}
