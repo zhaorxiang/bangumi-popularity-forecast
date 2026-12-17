@@ -8,24 +8,30 @@ const ROOT=process.env.BANGUMI_PRESENTATION_ROOT||path.resolve(__dirname,'..');
 const D=JSON.parse(fs.readFileSync(path.join(ROOT,'data/briefing.json'),'utf8'));
 const OUT=path.join(ROOT,'slides/Bangumi_时间序列结课汇报_学术简洁版.pptx');
 const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.lang='zh-CN';p.author='时间序列分析课程项目';p.title='早期评分能看准后续口碑吗？';p.subject='Bangumi评分预测与模型稳定性分析';p.company='课程项目';
-const T={name:'Bangumi Academic Minimal',headFontFace:'Microsoft YaHei',bodyFontFace:'Microsoft YaHei',colors:{dk1:'272B30',lt1:'FFFFFF',dk2:'626970',lt2:'F4F6F7',accent1:'1A6875',accent2:'B87828',accent3:'718096',accent4:'886B9C',accent5:'AA5454',accent6:'9EBDBF',hlink:'1A6875',folHlink:'886B9C'}};
+const T={name:'Bangumi University Seminar',headFontFace:'Microsoft YaHei',bodyFontFace:'Microsoft YaHei',colors:{dk1:'193650',lt1:'FFFFFF',dk2:'52677A',lt2:'F0F4F8',accent1:'087F86',accent2:'B88229',accent3:'52769D',accent4:'6D628F',accent5:'A14C55',accent6:'CBD9E6',hlink:'087F86',folHlink:'6D628F'}};
 p.theme={headFontFace:T.headFontFace,bodyFontFace:T.bodyFontFace};const C=p.SchemeColor;
-for(const dark of [false,true])p.defineSlideMaster({title:dark?'DARK':'LIGHT',background:{color:dark?C.text1:C.background1},objects:[
- {placeholder:{options:{name:'title',type:'title',x:.8,y:.42,w:11.85,h:.72,fontSize:36,bold:true,align:'left',color:dark?C.background1:C.text1,margin:0}}},
- {placeholder:{options:{name:'body',type:'body',x:.8,y:6.98,w:11.1,h:.32,fontSize:10,color:dark?C.accent6:C.text2,margin:0}}}
-],slideNumber:{x:12.2,y:7.14,w:.4,h:.22,fontSize:10,color:dark?C.accent6:C.text2,margin:0}});
+for(const dark of [false,true])p.defineSlideMaster({title:dark?'DARK':'LIGHT',background:{color:C.background2},objects:[
+ {rect:{x:.25,y:.2,w:12.83,h:7.1,fill:{color:C.background1},line:{color:C.accent6,width:1.1}}},
+ {rect:{x:.25,y:.2,w:12.83,h:1.06,fill:{color:C.text1},line:{color:C.text1}}},
+ {text:{text:'时间序列分析  /  课程研究汇报',options:{x:.65,y:.24,w:7.8,h:.2,fontSize:10,color:C.accent6,margin:0,isTextBox:true}}},
+ {placeholder:{options:{name:'title',type:'title',x:.65,y:.58,w:12.0,h:.57,fontSize:31,bold:true,align:'left',color:C.background1,margin:0}}},
+ {line:{x:.48,y:6.85,w:12.37,h:0,line:{color:C.accent6,width:.8}}},
+ {placeholder:{options:{name:'body',type:'body',x:.65,y:6.97,w:11.38,h:.3,fontSize:10,color:C.text2,margin:0}}}
+],slideNumber:{x:12.35,y:7.06,w:.35,h:.23,fontSize:11,bold:true,color:C.text1,margin:0}});
 let section='问题与数据';p.addSection({title:section});
-const notes=[],manifest={main_slides:14,backup_slides:6,source_sha256:D.source_sha256,charts:[],tables:[],example_selection:D.example_selection};
+const notes=[],manifest={design_revision:'University seminar frame, navy headers, semantic blue/teal/gold/red palette; native diagrams redrawn',design_references:['https://dmqa.korea.ac.kr/uploads/seminar/Applications%20of%20Diffusion%20Models.pdf','https://www.qcshub.org/branding.html'],main_slides:14,backup_slides:6,source_sha256:D.source_sha256,charts:[],tables:[],example_selection:D.example_selection};
 function tx(s,text,x,y,w,h,size=22,opt={}){s.addText(text,{x,y,w,h,fontSize:size,color:C.text1,margin:0,isTextBox:true,valign:'top',...opt});}
-function slide(title,source,dark=false){const s=p.addSlide({masterName:dark?'DARK':'LIGHT',sectionTitle:section});s.hidden=section.startsWith('备份');s.addText(title,{placeholder:'title'});s.addText(source,{placeholder:'body'});return s;}
+function slide(title,source,dark=false){const s=p.addSlide({masterName:dark?'DARK':'LIGHT',sectionTitle:section});s.hidden=section.startsWith('备份');s._number=notes.length+1;s.addText(title,{placeholder:'title'});s.addText(source,{placeholder:'body'});const stage=s._number<=1?'01  研究问题':s._number<=3?'02  数据与统计':s._number<=9?'03  模型与输入输出':s._number<=14?'04  评价、证据与判断':'附录  数据与文献';tx(s,stage,9.4,.25,3.25,.2,10,{color:C.accent6,align:'right'});return s;}
 function next(title){section=title;p.addSection({title});}
-function note(s,title,text,seconds,refs=[],cue=''){notes.push({slide:notes.length+1,title,text,seconds,cue,refs});s.addNotes(`【${seconds?seconds+'秒主讲':'备份页，不计入主讲'}】\n${text}\n\n指图：${cue}\n\n参考文献：\n${refs.map(id=>{const r=D.references.find(r=>r.id===id);return `[${id}] ${r.short}. ${r.title}. ${r.url}`}).join('\n')}\n\n实证数字：004_capacity_robustness/report及statistics；幻灯片数据摘录和源文件SHA256见bangumi_presentation/data/briefing.json。本图若标示教学示意，则不表示真实网络内部轨迹。\n版式参考：Pascal Michaillat, Minimalist LaTeX Template for Academic Presentations (MIT), https://pascalmichaillat.org/c/ 。本文件使用原生PowerPoint元素重新排版，非将LaTeX模板直接转换为PPT。`);}
-function box(s,title,body,x,y,w,h,{color=C.text1,dark=false,size=20}={}){s.addShape(p.ShapeType.rect,{x,y,w,h,fill:{color:C.background1},line:{color:'DCE2E5',width:.65}});tx(s,title,x+.22,y+.22,w-.44,.42,22,{bold:true,color});if(body)tx(s,body,x+.22,y+.78,w-.44,h-.88,size,{color:C.text1});}
-function arr(s,x,y,w=.5,dark=false){if(w<.4){line(s,x+.015,y+.19,w-.03,0,C.accent3);return;}tx(s,'→',x,y,w,.54,28,{align:'center',color:C.accent1});}
+function note(s,title,text,seconds,refs=[],cue=''){notes.push({slide:notes.length+1,title,text,seconds,cue,refs});s.addNotes(`【${seconds?seconds+'秒主讲':'备份页，不计入主讲'}】\n${text}\n\n指图：${cue}\n\n参考文献：\n${refs.map(id=>{const r=D.references.find(r=>r.id===id);return `[${id}] ${r.short}. ${r.title}. ${r.url}`}).join('\n')}\n\n实证数字：004_capacity_robustness/report及statistics；幻灯片数据摘录和源文件SHA256见bangumi_presentation/data/briefing.json。本图若标示教学示意，则不表示真实网络内部轨迹。\n版式资料：高丽大学DMQA公开研讨汇报 https://dmqa.korea.ac.kr/uploads/seminar/Applications%20of%20Diffusion%20Models.pdf ；另查看牛津物理QCS Hub公开模板 https://www.qcshub.org/branding.html 。本版根据用户要求自行绘制页框、页眉与模型分区，不包含这些高校标识，未直接套用机构模板。详见docs/模板与版式参考.md。`);}
+function tone(s){return [6,7].includes(s._number)?C.accent1:[8,9].includes(s._number)?C.accent2:C.accent3;}
+function tint(color){return color===C.accent1?'EDF7F6':color===C.accent2?'FCF5E8':color===C.accent5?'F9F0F2':'F0F5FA';}
+function box(s,title,body,x,y,w,h,{color=tone(s),dark=false,size=20}={}){s.addShape(p.ShapeType.rect,{x,y,w,h,fill:{color:tint(color)},line:{color,width:1.1}});s.addShape(p.ShapeType.rect,{x,y,w,h:.63,fill:{color},line:{color,width:.5}});tx(s,title,x+.18,y+.12,w-.36,.4,22,{bold:true,color:C.background1});if(body)tx(s,body,x+.2,y+.78,w-.4,h-.87,size,{color:C.text1});}
+function arr(s,x,y,w=.5,dark=false){if(w<.4){s.addShape(p.ShapeType.line,{x:x+.015,y:y+.19,w:w-.03,h:0,line:{color:C.accent3,width:1.4,endArrowType:'triangle'}});return;}tx(s,'→',x,y,w,.54,w<.5?25:28,{align:'center',color:C.accent1});}
 function line(s,x,y,w,h=0,color=C.accent3){s.addShape(p.ShapeType.line,{x,y,w,h,line:{color,width:1.6}});}
-function takeaway(s,text,y=6.0){tx(s,text,.8,y,11.85,.54,22,{bold:true,color:C.accent1});}
-function table(s,rows,x,y,w,colW,size=18,opt={}){manifest.tables.push({slide:notes.length+1,rows:JSON.parse(JSON.stringify(rows))});const cells=rows.map((r,i)=>r.map(text=>({text:String(text),options:i?{}:{bold:true,fill:C.background2}})));s.addTable(cells,{x,y,w,colW,fontSize:size,color:C.text1,margin:.13,border:{type:'solid',pt:.4,color:'DCE5E7'},fill:C.background1,autoPage:false,rowH:.5,...opt});}
-function chart(s,type,series,x,y,w,h,opt={}){manifest.charts.push({slide:notes.length+1,series:JSON.parse(JSON.stringify(series)),kind:type});s.addChart(type,series,{x,y,w,h,showTitle:false,showLegend:series.length>1,legendPos:'b',legendFontSize:12,legendFontFace:'+mn-lt',chartColors:['718096','087F8C','CB7D29','886B9C'],showBorder:false,showShadow:false,catAxisLabelFontFace:'+mn-lt',valAxisLabelFontFace:'+mn-lt',catAxisTitleFontFace:'+mn-lt',valAxisTitleFontFace:'+mn-lt',catAxisLabelFontSize:12,valAxisLabelFontSize:12,catAxisLabelColor:T.colors.dk2,valAxisLabelColor:T.colors.dk2,catGridLine:{style:'none'},valGridLine:{color:'DCE5E7',size:.5},showValue:false,showMarker:false,lineSize:2,showCatName:false,...opt});}
+function takeaway(s,text,y=6.0){y=Math.min(y,6.23);s.addShape(p.ShapeType.rect,{x:.65,y:y-.12,w:12.03,h:.69,fill:{color:'EDF5F6'},line:{color:C.accent1,width:.7}});tx(s,text,.82,y,11.67,.48,21,{bold:true,color:C.accent1});}
+function table(s,rows,x,y,w,colW,size=18,opt={}){manifest.tables.push({slide:notes.length+1,rows:JSON.parse(JSON.stringify(rows))});const cells=rows.map((r,i)=>r.map(text=>({text:String(text),options:i?{fill:i%2?'FFFFFF':'F0F5FA'}:{bold:true,fill:tone(s),color:C.background1}})));s.addTable(cells,{x,y,w,colW,fontSize:size,color:C.text1,margin:.13,border:{type:'solid',pt:.7,color:'BCCDDC'},fill:C.background1,autoPage:false,rowH:.5,...opt});}
+function chart(s,type,series,x,y,w,h,opt={}){manifest.charts.push({slide:notes.length+1,series:JSON.parse(JSON.stringify(series)),kind:type});s.addShape(p.ShapeType.rect,{x:x-.04,y:y-.04,w:w+.08,h:h+.08,fill:{color:C.background1},line:{color:C.accent6,width:.8}});s.addChart(type,series,{x,y,w,h,showTitle:false,showLegend:series.length>1,legendPos:'b',legendFontSize:12,legendFontFace:'+mn-lt',chartColors:['52769D','087F86','B88229','6D628F'],showBorder:false,showShadow:false,catAxisLabelFontFace:'+mn-lt',valAxisLabelFontFace:'+mn-lt',catAxisTitleFontFace:'+mn-lt',valAxisTitleFontFace:'+mn-lt',catAxisLabelFontSize:12,valAxisLabelFontSize:12,catAxisLabelColor:T.colors.dk2,valAxisLabelColor:T.colors.dk2,catGridLine:{style:'none'},valGridLine:{color:'DCE5E7',size:.5},showValue:false,showMarker:false,lineSize:2,showCatName:false,...opt});}
 const f=(v,n=3)=>Number(v).toFixed(n),pct=v=>(100*Number(v)).toFixed(1)+'%';
 const pooled=(m,k,o=3)=>Number(D.pooled.find(r=>r.model===m&&Number(r.origin)===o)[k]);
 const E=D.example;
@@ -35,10 +41,11 @@ function weeklyTable(s,x,y,w){table(s,[['周龄','平台评分','评分人数','
 // 01: A concrete question, not a technical cover page.
 {
  const s=slide('早期评分能看准后续口碑吗？','数据：[1] Bangumi官方历史归档；任务定义与所有实证结果：本项目实验004。');
- tx(s,'Bangumi 评分预测与模型稳定性分析',.8,1.55,11.8,.6,28,{color:C.text2});
- [['已知：开播3／4周','评分、人数、投票分歧'],['方法：学习评分修正','延续基线 · Ridge · TF · DDPM'],['目标：第12周','平台评分与预测区间']].forEach((a,i)=>{box(s,...a,.8+i*4.2,2.65,3.35,1.8,{dark:true,size:18});if(i<2)arr(s,4.32+i*4.2,3.28,.5,true);});
- tx(s,'现实意义：判断早期评分的参考价值，也检验复杂模型是否值得使用。',.8,5.18,11.7,.6,25,{color:C.text1,bold:true});
- tx(s,'研究对象是第12周的平台评分；它仍可能变化，也不等于客观作品质量。',.8,6.02,11.7,.5,18,{color:C.text2});
+ tx(s,'Bangumi 评分预测与模型稳定性分析',.8,1.55,11.8,.55,29,{color:C.text1,bold:true});
+ tx(s,'从早期评分出发，比较统计参照、注意力模型与生成式概率预测。',.8,2.2,11.8,.42,20,{color:C.text2});
+ [['01  读取早期历史','开播第3周／第4周\n平台评分 · 人数 · 分歧'],['02  学习评分修正','评分延续 / Ridge\nTransformer / DDPM'],['03  核对后续表现','第12周平台评分\n点预测 + 不确定性']].forEach((a,i)=>{box(s,...a,.8+i*4.2,3.0,3.35,2.0,{color:[C.accent3,C.accent1,C.accent2][i],size:20});if(i<2)arr(s,4.32+i*4.2,3.85,.5);});
+ takeaway(s,'现实意义：早期评分有多大参考价值？复杂模型的修正是否值得用？',5.6);
+ tx(s,'研究终点固定为第12周；平台评分会继续变化，也不等于客观作品质量。',.8,6.36,11.7,.35,17,{color:C.text2});
  note(s,'研究问题与现实意义','我的项目想回答：一部动画开播三四周时，能否预测它第十二周的平台评分？早期评分会影响观众选片，但少量评分也可能带来波动。我先保留评分直接延续，再比较岭回归、Transformer和DDPM。这里预测的是固定时点的平台评分，不能把它当成永远不变的最终评分或作品的客观质量。我的重点是比较方法为什么有效，以及复杂度是否值得。',45,[1,2],'从左向右指：已知信息、预测方法、固定目标。');
 }
 // 02: A real, deterministically selected work.
@@ -59,8 +66,10 @@ function weeklyTable(s,x,y,w){table(s,[['周龄','平台评分','评分人数','
  chart(s,p.ChartType.bar,[{name:'作品数',labels:D.histogram.labels,values:D.histogram.counts}],.65,2.02,6.1,3.55,{showLegend:false,barDir:'col',gapSize:15,chartColors:['087F8C'],catAxisLabelFontSize:10,catAxisLabelRotate:0,showCatName:false,valAxisTitle:'作品数',showValAxisTitle:true});
  tx(s,'第3周与第12周评分',7.15,1.45,5.4,.45,23,{bold:true});
  chart(s,p.ChartType.scatter,[{name:'第3周',values:D.scatter.x},{name:'作品',values:D.scatter.y}],7.05,2.02,5.6,3.55,{showLegend:false,lineSize:0,lineDataSymbol:'circle',lineDataSymbolSize:3,chartColors:['087F8C'],catAxisMinVal:1,catAxisMaxVal:10,valAxisMinVal:1,valAxisMaxVal:10,catAxisTitle:'第3周评分',valAxisTitle:'第12周评分',showCatAxisTitle:true,showValAxisTitle:true});
- tx(s,'82.7%',.95,5.72,2.1,.65,38,{bold:true,color:C.accent1});tx(s,'评分变化在 ±0.5 分内',3.1,5.89,3.7,.5,18);
- tx(s,'r = 0.887',7.3,5.72,3.3,.65,36,{bold:true,color:C.accent1});
+ s.addShape(p.ShapeType.rect,{x:.7,y:5.72,w:6.0,h:.65,fill:{color:'EDF7F6'},line:{color:C.accent1,width:.8}});
+ s.addShape(p.ShapeType.rect,{x:7.1,y:5.72,w:5.5,h:.65,fill:{color:'F0F5FA'},line:{color:C.accent3,width:.8}});
+ tx(s,'82.7%',.95,5.73,2.1,.62,35,{bold:true,color:C.accent1});tx(s,'评分变化在 ±0.5 分内',3.1,5.91,3.5,.36,17);
+ tx(s,'r = 0.887',7.4,5.76,3.6,.59,33,{bold:true,color:C.accent3});
  tx(s,'所以先建立强基线：保持当前评分，再检验模型的修正是否有用。',.8,6.43,11.8,.35,19,{bold:true});
  note(s,'统计规律与基线动机','我先把评分变化定义为第十二周减第三周。左边直方图显示多数作品变化接近零，但也有少数明显变动；第三周到第十二周，82.7%的作品变化没有超过半分。右边每个点是一部作品，两个时点评分的Pearson相关约为0.887。这是不同作品之间的相关，不是单部作品的自相关。统计特征解释了为什么直接延续会很强，也提醒我保留尾部，不能只挑几个好看的预测例子。',65,[1,2],'先指出直方图中心与尾部，再解释右图一个点代表一部作品。');
 }
@@ -86,10 +95,13 @@ next('三个模型：输入与输出');
 // 06 Transformer input.
 {
  const s=slide('Transformer 输入：保留“哪一周、什么变量”','[3] Vaswani et al., 2017；相对评分参照受[5]启发；本项目是短历史标量预测，不是长序列原论文复现。');
- weeklyTable(s,.8,1.85,6.05);
- tx(s,'显示4个字段；实际原始输入含10个变量',.8,4.9,6.1,.5,17,{color:C.text2});
- box(s,'序列表示','每一行是一周\n位置编码说明先后顺序\n第3周预测时，屏蔽第4周',7.5,1.85,5.0,2.2,{size:20});
- box(s,'本轮组合改进','评分减当前值，保留当前评分\n10个原变量 → 11个输入通道\n让模型从“变化”出发学习',7.5,4.35,5.0,1.98,{size:19});
+ tx(s,'输入矩阵｜行对应周，列对应变量',.8,1.5,6.0,.4,22,{bold:true,color:C.accent1});
+ weeklyTable(s,.8,2.08,5.65);
+ tx(s,'显示4列；原始实际输入为10变量',.8,5.05,5.65,.4,17,{color:C.text2});
+ tx(s,'第3周起点：',.8,5.65,1.7,.4,18,{bold:true});
+ ['第1周','第2周','第3周','第4周'].forEach((v,i)=>{s.addShape(p.ShapeType.rect,{x:2.55+i*.98,y:5.53,w:.85,h:.53,fill:{color:i===3?'E7EBF0':'D8EFED'},line:{color:i===3?C.accent6:C.accent1,width:.8,dashType:i===3?'dash':'solid'}});tx(s,i===3?'屏蔽':v,2.6+i*.98,5.66,.75,.3,15,{align:'center',color:i===3?C.text2:C.accent1,bold:true});});
+ box(s,'位置编码 + 掩码','保留每周先后顺序\n屏蔽尚未出现的第4周\n只组合预测时已知的信息',7.15,1.75,5.35,2.05,{size:20});
+ box(s,'相对评分：围绕当前状态学习',`当前评分 ${f(E.current_score,1)}，前4周评分改写为\n[+0.6, +0.1, +0.1, 0.0]\n额外保留当前评分，得到11通道`,7.15,4.0,5.35,2.05,{size:19});
  takeaway(s,'为什么用它：尝试学习不同周、不同变量之间的非线性关系。',6.36);
  note(s,'Transformer输入','Transformer没有把每周历史直接压成一串摘要，而是保留每周各变量的位置。位置编码告诉它先后顺序，第三周预测时屏蔽尚未发生的第四周。本轮组合配方把评分改成相对当前评分的差，同时额外保留当前评分，因此变成十一通道。这样模型尝试学习的是变化，而不是从头猜一个绝对分数。',30,[3,5],'左边指一行是一周，再指右边相对评分与掩码。');
 }
@@ -105,12 +117,13 @@ next('三个模型：输入与输出');
 // 08 DDPM input/process, editable semantic diagram.
 {
  const s=slide('DDPM 输入：历史条件与噪声，共同生成评分变化','[4] Ho et al., 2020；[6] Salimans & Ho, 2022；下图为过程教学示意，不是实际去噪中间轨迹。');
- box(s,'固定的历史条件','同样的前3／4周多变量历史\n由 Transformer 编码',.8,1.65,4.0,1.65,{size:20});
- box(s,'每次重新抽取的噪声','z₅₀ ~ N(0, 1)\n使多次生成具有差异',.8,3.7,4.0,1.65,{color:C.accent2,size:20});
- arr(s,5.05,3.08,.6);
- [['噪声状态','第50步'],['反复去噪','共50步'],['评分修正','一个可能值']].forEach((a,i)=>{box(s,...a,5.95+i*2.32,2.45,2.0,1.95,{size:18});if(i<2)arr(s,7.98+i*2.32,3.09,.27);});
- tx(s,'训练：历史答案上加噪，学会还原\n预测：未来答案未知，只给历史和随机噪声',5.95,5.05,6.55,1.05,22,{bold:true,color:C.accent1});
- tx(s,'为什么用它：同样的早期信息，后续评分也可能有多种结果。',.8,6.35,11.8,.4,20);
+ box(s,'固定：历史条件','前3／4周多变量序列\n经 Transformer 编码',.8,1.8,3.35,1.75,{color:C.accent1,size:19});
+ box(s,'随机：噪声状态','初始噪声 z₅₀ ~ N(0,1)\n每次抽样重新生成',.8,4.0,3.35,1.75,{color:C.accent3,size:19});
+ arr(s,4.22,2.5,.48);arr(s,4.22,4.65,.48);
+ box(s,'条件去噪网络','读取：历史 + 噪声 + 步数t\n\n预测噪声／v，再更新状态\n\n50轮反复去噪',4.9,2.1,4.05,3.65,{color:C.accent1,size:20});
+ arr(s,9.1,3.58,.5);
+ box(s,'生成结果','一次：一个修正值\n\n多次：多个可能值\n\n加回当前评分',9.85,2.1,2.65,3.65,{color:C.accent2,size:18});
+ takeaway(s,'训练时对历史答案加噪学习；预测时只给历史与噪声，不输入未来答案。',6.24);
  note(s,'DDPM输入与去噪过程','Transformer给出一个中心值，但同样的历史可能对应不同后续结果，所以再尝试DDPM。它一边接收固定的历史条件，一边接收新抽取的噪声，重复五十次去噪，得到一个可能的评分变化。训练时能对已有答案加噪来学习，预测时不能看到未来答案。这里的图只解释流程，不是网络真实中间轨迹。DDPM内部也使用了Transformer作为历史编码器。',40,[3,4,6],'分清固定历史和每次重抽噪声，再从50步读到输出。');
 }
 // 09 DDPM output uses stored real mixture samples.
@@ -130,8 +143,9 @@ next('评价与证据');
  const rr=[['预测起点队列','训练作品','验证作品','测试作品'],['2026 Q1','125','48','105'],['2026 Q2','239','48','117'],['2026 Q3','353','48','124']];
  table(s,rr,.8,2.35,7.15,[2.45,1.55,1.55,1.6],21,{rowH:.6});
  box(s,'保持三件事一致','同一作品不跨同轮分组\n两个起点按作品配对\n标准化只在训练集拟合',8.45,2.35,4.05,2.85,{size:20});
- tx(s,'三个测试队列互不重复：105 + 117 + 124 = 346 部',.8,5.36,11.8,.5,24,{bold:true});
- tx(s,'这是回顾性、探索性的时间外稳健性分析；旧48部测试与Q3重叠，未再计入总样本。',.8,6.23,11.8,.45,17,{color:C.text2});
+ [['训练','学习参数',C.accent3],['验证','选配方与校准',C.accent1],['测试','核对未来误差',C.accent2]].forEach((r,i)=>{s.addShape(p.ShapeType.rect,{x:.8+i*2.5,y:5.45,w:2.1,h:.65,fill:{color:r[2]},line:{color:r[2]}});tx(s,r[0],.95+i*2.5,5.58,1.8,.3,18,{bold:true,color:C.background1,align:'center'});if(i<2)arr(s,2.95+i*2.5,5.51,.25);});
+ tx(s,'105 + 117 + 124 = 346部\n三个测试队列互不重复',8.5,5.48,4,.65,18,{bold:true,color:C.accent3});
+ tx(s,'回顾性探索评价；旧48部测试与Q3重叠，未再次计数。上图只表示流程顺序。',.8,6.4,11.8,.32,17,{color:C.text2});
  note(s,'时间外回测','我没有随机打乱所有周记录做普通八折，而是按时间向后回测。更早的作品用于训练，验证集用来选配方和校准，再预测后来作品。训练和验证的第十二周答案都必须在相应阶段之前已经出现。同一作品不能在同一轮跨组，两个预测起点按作品配对统计。三个季度测试合计346部，没有把重叠的旧48部再次计数。因为这些历史结果已经被看过，结论属于回顾性探索，而不是全新盲测。',40,[2],'从左读训练、验证、测试，最后指346部与探索性限制。');
 }
 // 11 Metrics with mathematical definitions and meaning.
@@ -167,8 +181,9 @@ next('评价与证据');
 // 14 Honest personal reasoning.
 {
  const s=slide('我的思考：先证明需要修正，再讨论模型复杂度','实证依据：实验004统计、容量对照、时间外评价和配对区间；实现与资料核查使用AI工具协助。');
- [['我提出并推动的检验','证据让我改变的判断'],['先保留评分延续，检查变化分布','多数评分稳定；简单基线必须保留'],['比较容量、组合配方与同等集成','更大的模型未更好\n新配方的准确收益尚未证实'],['跨季度、跨指标，保留失败结果','平均误差改善\n不代表命中率或全部模型获胜']].forEach((r,i)=>{const y=1.6+i*1.03;tx(s,r[0],.85,y,5.45,.78,i?22:20,{bold:!i,color:i?C.text1:C.accent1});tx(s,r[1],6.8,y,5.65,.78,i?22:20,{bold:!i,color:i?C.text1:C.accent1});});
- tx(s,'局限：历史队列已查看、完整记录筛选有偏差；下一步用新季度做前瞻验证。',.85,6.1,11.6,.6,20,{color:C.text2});
+ table(s,[['我推动的行动','得到的证据','我的判断'],['保留评分延续\n检查评分变化分布','82.7%的变化在半分内\n早期评分已有很强信息','先检验是否需要修正\n再讨论模型复杂度'],['比较小／中／大容量\n补同等三种子集成对照','大模型验证误差未更好\n新配方额外增益未证实','参数更少是实际收获\n不能把组合改进逐项归因'],['跨季度、跨指标评价\n保留失败结果和区间','MAE改善\n命中优势没有稳定证据','报告总体稳定性\n不用最好一次代表全部'] ],.8,1.65,11.7,[3.9,3.9,3.9],19,{rowH:.95});
+ takeaway(s,'下一步：用新季度做前瞻验证，检查这些判断能否在新作品上成立。',5.95);
+ tx(s,'当前边界：历史队列已查看，完整记录筛选有偏差。',.8,6.55,11.7,.25,15,{color:C.accent5});
  note(s,'个人思考与结论','我想体现的个人行为，是把看起来合理的想法变成可检查的对照：先保留强基线，再做容量和同集成比较，最后按时间和多个指标检验。数据告诉我多数评分本来稳定，Transformer的平均修正有一定价值，但新增配方和DDPM都不能被夸大。代码执行和资料核查有AI协助，我需要能解释这些取舍和关键算例。下一步应使用新的季度前瞻验证，而不是继续在已看过的历史上追求最好分数。',35,[2,5,7,8],'每行对应一个动作、一条证据和一个判断；说完停在此页。');
 }
 next('备份：数据、推导与文献');

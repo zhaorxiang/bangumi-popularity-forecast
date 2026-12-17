@@ -46,6 +46,6 @@ with zipfile.ZipFile(DECK) as z:
 assert sum(D['histogram']['counts'])==346
 assert sum(D['example']['distribution']['counts'])==600
 assert abs(D['example']['models']['Ensemble_DDPM']['prediction']-D['example']['distribution']['q50'])<1e-12
-result={'all_passed':True,'source_hashes_checked':len(D['source_sha256']),'point_metric_groups_recomputed':groups,'native_chart_numbers_checked':cache_values,'slides':20,'speaker_notes':20,'main_slides':14,'talk_seconds':555,'deck_sha256':sha(DECK),'source_experiment_audit':D['experiment_audit'],'template_style':'Native PowerPoint re-layout inspired by Pascal Michaillat minimalist academic template; original source and MIT license retained locally.'}
+result={'all_passed':True,'source_hashes_checked':len(D['source_sha256']),'point_metric_groups_recomputed':groups,'native_chart_numbers_checked':cache_values,'slides':20,'speaker_notes':20,'main_slides':14,'talk_seconds':555,'deck_sha256':sha(DECK),'source_experiment_audit':D['experiment_audit'],'template_style':M['design_revision'],'design_references':M['design_references']}
 (ROOT/'data/delivery_audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(result,ensure_ascii=False))
