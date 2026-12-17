@@ -1,0 +1,8 @@
+{
+  "created_at_utc": "2026-12-17T00:17:17.829295+00:00",
+  "radius": 0.5,
+  "code_sha256": "54a13e0fafe26f5a422347723b3e1c69ec6eaae3c582b3a9c6e7034a11234b45",
+  "TF": "Select correction alpha and recipe using validation hit rate; tie by validation MAE then fewer parameters. Threshold and alpha grid unchanged.",
+  "DDPM": "Use existing validation-CRPS-selected density; choose the point maximizing posterior mass within +/-0.5, tie toward current rating.",
+  "scope": "Secondary decision-loss analysis added during the capacity study, not part of original MAE recipe selection. No model retraining and no new test-based hyperparameter choices."
+}

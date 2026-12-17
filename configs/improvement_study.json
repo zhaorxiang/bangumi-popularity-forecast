@@ -1,0 +1,33 @@
+{
+  "task": "rating_forecast",
+  "target": "platform_score_at_week12",
+  "study": "capacity_loss_anchor_and_temporal_robustness",
+  "seeds": [17, 42, 101],
+  "recipes": [
+    {"name": "small8", "width": 8, "dropout": 0.1, "weight_decay": 0.01, "point_loss": "huber", "zero_head": false, "relative_score": false, "parameterization": "epsilon"},
+    {"name": "original32", "width": 32, "dropout": 0.1, "weight_decay": 0.01, "point_loss": "huber", "zero_head": false, "relative_score": false, "parameterization": "epsilon"},
+    {"name": "large64", "width": 64, "dropout": 0.1, "weight_decay": 0.01, "point_loss": "huber", "zero_head": false, "relative_score": false, "parameterization": "epsilon"},
+    {"name": "anchored16", "width": 16, "dropout": 0.2, "weight_decay": 0.05, "point_loss": "mae", "zero_head": true, "relative_score": true, "parameterization": "v"}
+  ],
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "transformer_epochs": 120,
+  "point_patience": 20,
+  "diffusion_epochs": 160,
+  "diffusion_steps": 50,
+  "diffusion_validation_every": 10,
+  "diffusion_patience": 4,
+  "validation_samples": 50,
+  "test_samples": 200,
+  "alpha_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "spread_grid": [0.75, 1.0, 1.25, 1.5, 2.0],
+  "hit_tolerance": 0.5,
+  "validation_works": 48,
+  "temporal_tests": [
+    {"name": "2026Q1", "premiere_start": "2026-01-01", "premiere_end": "2026-03-31"},
+    {"name": "2026Q2", "premiere_start": "2026-04-01", "premiere_end": "2026-06-30"},
+    {"name": "2026Q3", "premiere_start": "2026-07-01", "premiere_end": "2026-09-16"}
+  ],
+  "selection": "Select recipes and correction shrinkage using only each fold's validation MAE; DDPM spread and recipe use validation CRPS after center selection. Evaluate all prespecified recipes only after selection is saved. No test-based reruns.",
+  "interpretation": "Exploratory capacity and robustness study on previously examined archives. Q1/Q2/Q3 are disjoint test cohorts; the separate 48-work primary test overlaps Q3 and must not be pooled as a fourth independent fold."
+}

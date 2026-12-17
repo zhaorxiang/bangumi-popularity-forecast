@@ -1,0 +1,149 @@
+{
+  "created_at_utc": "2026-12-17T00:08:05.769160+00:00",
+  "config": {
+    "task": "rating_forecast",
+    "target": "platform_score_at_week12",
+    "study": "capacity_loss_anchor_and_temporal_robustness",
+    "seeds": [
+      17,
+      42,
+      101
+    ],
+    "recipes": [
+      {
+        "name": "small8",
+        "width": 8,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "point_loss": "huber",
+        "zero_head": false,
+        "relative_score": false,
+        "parameterization": "epsilon"
+      },
+      {
+        "name": "original32",
+        "width": 32,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "point_loss": "huber",
+        "zero_head": false,
+        "relative_score": false,
+        "parameterization": "epsilon"
+      },
+      {
+        "name": "large64",
+        "width": 64,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "point_loss": "huber",
+        "zero_head": false,
+        "relative_score": false,
+        "parameterization": "epsilon"
+      },
+      {
+        "name": "anchored16",
+        "width": 16,
+        "dropout": 0.2,
+        "weight_decay": 0.05,
+        "point_loss": "mae",
+        "zero_head": true,
+        "relative_score": true,
+        "parameterization": "v"
+      }
+    ],
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "transformer_epochs": 120,
+    "point_patience": 20,
+    "diffusion_epochs": 160,
+    "diffusion_steps": 50,
+    "diffusion_validation_every": 10,
+    "diffusion_patience": 4,
+    "validation_samples": 50,
+    "test_samples": 200,
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "spread_grid": [
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "hit_tolerance": 0.5,
+    "validation_works": 48,
+    "temporal_tests": [
+      {
+        "name": "2026Q1",
+        "premiere_start": "2026-01-01",
+        "premiere_end": "2026-03-31"
+      },
+      {
+        "name": "2026Q2",
+        "premiere_start": "2026-04-01",
+        "premiere_end": "2026-06-30"
+      },
+      {
+        "name": "2026Q3",
+        "premiere_start": "2026-07-01",
+        "premiere_end": "2026-09-16"
+      }
+    ],
+    "selection": "Select recipes and correction shrinkage using only each fold's validation MAE; DDPM spread and recipe use validation CRPS after center selection. Evaluate all prespecified recipes only after selection is saved. No test-based reruns.",
+    "interpretation": "Exploratory capacity and robustness study on previously examined archives. Q1/Q2/Q3 are disjoint test cohorts; the separate 48-work primary test overlaps Q3 and must not be pooled as a fourth independent fold."
+  },
+  "config_sha256": "81e6b85f8229ef4949fb95e3508900b6fce843f419e8dada863328c83682b11c",
+  "pool_works": 616,
+  "folds": {
+    "primary48": {
+      "counts": {
+        "train": 154,
+        "validation": 48,
+        "test": 48
+      },
+      "panel_sha256": "2aac172d6ef5563f6a7b98544424a6d3f4b1f91a63563af7d9e2b4aab49ad5c4"
+    },
+    "2026Q1": {
+      "counts": {
+        "train": 125,
+        "validation": 48,
+        "test": 105
+      },
+      "panel_sha256": "a7af101cecaf1dba11c52d11b2bdd46ea0f44594e9f0faba469bd2c5473bec94"
+    },
+    "2026Q2": {
+      "counts": {
+        "train": 239,
+        "validation": 48,
+        "test": 117
+      },
+      "panel_sha256": "5d8adc0898f64a40a9eb0dd932eba4096173c89034473ea65b75037facbc2415"
+    },
+    "2026Q3": {
+      "counts": {
+        "train": 353,
+        "validation": 48,
+        "test": 124
+      },
+      "panel_sha256": "058743545ad2acc59e4bc54e0ddccf16b9dc39fa4621a73fe241fda978c1c22f"
+    }
+  },
+  "source_hashes": {
+    "/mnt/f/时间序列分析结课报告/bangumi_forecast/experiments/003_eighth_holdout/data/panel.jsonl": "2aac172d6ef5563f6a7b98544424a6d3f4b1f91a63563af7d9e2b4aab49ad5c4",
+    "/mnt/f/时间序列分析结课报告/bangumi_forecast/experiments/003_eighth_holdout/data/protocol.json": "a4d60dfd803b1e4bded0b951edb180f01697b99df9d5f87a69206ed2764c01a6",
+    "/home/hewenyi/projects/bangumi-popularity-forecast/data/rating_experiments/panel.jsonl": "ed6508ac8a47d5a2afbcb478e005e1127ff6b4ad52044fd97d804f2a9c6d4328",
+    "/home/hewenyi/projects/bangumi-popularity-forecast/configs/experiment.json": "03dc210bc5e0080ff16a65b8acb3f62f8a3f016438c3bab9a9c1145f3100e55a"
+  },
+  "code_hashes": {
+    "scripts/build_experiment_data.py": "5b7a4f3a973aef0ce0274d1b1bd36f38d2dab8d8524cd589d7b762119b3aed78",
+    "scripts/prepare_improvement_study.py": "f7c5a4053996ef291404ba9a998efee2eb53d3c85f153254c49ac82d04ae8396",
+    "scripts/improvement_models.py": "08d5196dd5123b7639e3f3e4b31cecdceac1157122f2725247f7ac9d2e28a6a5",
+    "scripts/run_improvement_study.py": "aae24e23e604538c49e27751af2c1e481285cc92528c57015c17a214b47b9c00"
+  },
+  "selection_policy": "Fit candidates using only train and validation, save selection.json before evaluating any test predictions; report every prespecified capacity."
+}

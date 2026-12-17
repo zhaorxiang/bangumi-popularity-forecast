@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "folds": [
+    "primary48",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "unique_quarterly_test_works": 346,
+  "point_metric_checks": 280,
+  "interval_checks": 128,
+  "independent_CRPS_checks": 128,
+  "training_only_normalization_checks": 96,
+  "original_point_control_max_difference": 2.926046160922624e-08,
+  "protocol_sha256": "69a526f7ce46dc5185f9f5018366afd9a6960ae7cdc4a8429e622979c87ff120",
+  "source_hashes_unchanged": true
+}
