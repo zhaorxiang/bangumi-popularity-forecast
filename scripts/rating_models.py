@@ -38,6 +38,7 @@ def fit_neural(groups,cfg,seed,out):
     tensors=[]
     for g in groups:
         x=scale.transform(g['seq'].reshape(-1,g['seq'].shape[-1])).reshape(-1,4,g['seq'].shape[-1]);x[g['mask']]=0
+        if cfg.get('drop_constant_inputs',False):x[...,scale.var_<1e-12]=0
         tensors.append((torch.tensor(x,dtype=torch.float32,device=device),torch.tensor(g['mask'],device=device)))
     xt,mt=tensors[0];xv,mv=tensors[1];xe,me=tensors[2]
     target=torch.tensor((train['delta']-mean)/std,dtype=torch.float32,device=device)[:,None]
@@ -57,6 +58,7 @@ def fit_neural(groups,cfg,seed,out):
     model.load_state_dict(best[1]);model.eval()
     with torch.no_grad():point=np.clip(test['current']+model(xe,me)[:,0].cpu().numpy()*std+mean,1,10)
     common={'input_mean':scale.mean_,'input_scale':scale.scale_,'delta_mean':mean,'delta_scale':std,'seed':seed,'target':'score_week12'}
+    if cfg.get('drop_constant_inputs',False):common['constant_input_mask']=scale.var_<1e-12
     torch.save(dict(common,state=model.state_dict()),out/f'rating_transformer_{seed}.pt')
     detail={'seed':seed,'device':str(device),'transformer_best_epoch':best[2],'transformer_val_MAE':best[0]}
     torch.manual_seed(seed+1000)

@@ -7,6 +7,7 @@
 ## 当前结果入口
 
 - **本分支背景消融**：[DeepSeek背景信息实验](docs/experiments/003_background/README.md)及[处理说明](docs/背景信息实验说明.md)。公司身份、历史口碑均保留时间证据；本轮完整背景模型表现变差，原评分结果保留。
+- **公司历史补齐后的继续尝试**：[004正式职务与4925部历史作品](docs/experiments/004_company_history/README.md)、[005保留原模型的偏差修正](docs/experiments/005_company_fusion/README.md)、[来源与复现](docs/公司历史补齐实验说明.md)。没有将缺乏历史证据的当前网页风评混入回测；公司背景仍未显示稳定增量收益。
 - [评分专版实验报告](docs/experiments/002_rating/README.md)：评分MAE、RMSE、CRPS、区间覆盖及评分分类。
 - [评分预测方案](docs/评分预测方案.md)：目标、时间对齐、输入与评价。
 - [数据与模型说明](docs/数据与模型说明.md)：样本口径、实际模型及输出。

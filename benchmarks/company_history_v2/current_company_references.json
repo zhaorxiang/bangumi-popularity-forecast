@@ -1,0 +1,1167 @@
+{
+  "records": [
+    {
+      "subject_id": 434797,
+      "animation_studios": [],
+      "producers": [
+        "爱奇艺"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E6%88%91%E4%B8%BA%E5%88%80%E5%AE%97",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "017f1ce5d8203a07c8f35e02c798234478364d3c2944b7735c01b5d11b876fee"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "仅确认爱奇艺出品；公开百科未列动画制作公司，备案申报主体为上海爱奇艺文化传媒有限公司，未将其等同于制作工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 458985,
+      "animation_studios": [
+        "小明太极（武汉）网络科技有限公司"
+      ],
+      "producers": [
+        "优酷"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BC%BA%E7%82%BC%E4%BD%93%E8%80%81%E7%A5%96",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "b8eeba14ccf1cee641f3a1e31dda6ee1a566dd09cc6f9f5dc4bcd1e362709cd1"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "制作公司明确为小明太极；优酷为出品/平台方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 466759,
+      "animation_studios": [
+        "杭州每周科技有限公司"
+      ],
+      "producers": [],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E5%A4%AA%E5%8F%A4%E7%A5%9E%E5%B0%8A%E7%AC%AC%E4%B8%80%E5%AD%A3%EF%BC%88%E4%B8%8B%EF%BC%89/66967464",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "db801b08210284d63fb1d5bd184083ebdcf354814deb726714cd3246110b1dde"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "以广电备案信息中的制作/申报单位记录为杭州每周科技有限公司；未见独立官网STAFF页，具体动画制作职务待核。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Filing entity is not sufficient proof of animation-production role."
+    },
+    {
+      "subject_id": 467711,
+      "animation_studios": [
+        "小疯映画"
+      ],
+      "producers": [
+        "啊哈娱乐（上海）有限公司"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E4%B9%90%E4%B9%90%E4%BE%BF%E5%88%A9%E5%BA%97",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "c9fe353c2c38eb942cc347aa2c37033150cd3ccc9b155c73a58bd2d1654962c1"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "小疯映画为动画制作/联合出品方，啊哈娱乐为申报与出品方；未把平台列入动画制作。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Joint producer credit alone does not establish animation-production role."
+    },
+    {
+      "subject_id": 470037,
+      "animation_studios": [
+        "Marvel Animation",
+        "Axis Studios"
+      ],
+      "producers": [
+        "Marvel Studios",
+        "Proximity Media",
+        "Disney+"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/eyes-of-wakanda/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "a19ae33607243d316ebef6b319c2f20ab2a1af05e0d3e7faa2c8f2c9b1fa2ada"
+        },
+        {
+          "url": "https://www.cartoonbrew.com/business/scottish-axis-studios-enters-bankruptcy-255404.html",
+          "publisher": "Cartoon Brew",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "2a71d8ceaf2e4c5c9e66b562124e1895defd918f8567d7aa6dea961b6863f4f1"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Marvel Animation为主导制作方，Proximity Media为制作方；Axis Studios为参与动画制作的苏格兰工作室（据Cartoon Brew报道）。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 481295,
+      "animation_studios": [
+        "Marvel Animation"
+      ],
+      "producers": [
+        "Marvel Animation",
+        "Marvel Studios",
+        "Disney+"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://newsroom.disney.fr/actualites/x-men-97-la-saison-2-de-x-men-97-de-marvel-animation-desormais-disponible-en-exclusivite-sur-disney-9ac9c-dc71f.html",
+          "publisher": "The Walt Disney Company France Newsroom",
+          "published_at": "2026-07-03",
+          "source_level": "official",
+          "private_evidence_sha256": "06ae20410c26e484d601d19c73f42ac30ce5c83508424814ac06363325f32eac"
+        },
+        {
+          "url": "http://thefutoncritic.com/showatch/x-men-97/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "5cf4666596cf3a3dd64b4de0a895155a1ed127a5c00b5739defa31628ecae807"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "第2季由Marvel Animation制作；Disney+为发行平台。未使用前季推定，官方新闻直接对应第2季。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 496973,
+      "animation_studios": [
+        "PRA"
+      ],
+      "producers": [
+        "Balus",
+        "ABC Animation",
+        "Marvelous",
+        "Bushiroad"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://anilist.co/anime/177761/",
+          "publisher": "AniList",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "585655c7cdc698b9350ef6e4c4287c7f1598721918ab0aed68eabc1973c98595"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "AniList列PRA为动画制作，其余为制作/出资方；以当前数据库为参考。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 501732,
+      "animation_studios": [
+        "Warner Bros. Animation"
+      ],
+      "producers": [
+        "DC Studios",
+        "Warner Bros. Animation",
+        "Bad Robot Productions",
+        "6th & Idaho",
+        "Amazon Prime Video"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/batman-caped-crusader/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "4ea77eeddb79bd0353b3f986018a429cf9cdf7a7a1f404e679406885e8ed6c1e"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Warner Bros. Animation为动画制作；DC Studios、Bad Robot、6th & Idaho等为出品/制作方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 505401,
+      "animation_studios": [
+        "Skybound Entertainment"
+      ],
+      "producers": [
+        "Skybound Entertainment",
+        "Amazon MGM Studios",
+        "Prime Video"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/invincible/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "66bb03a7eae2bbbba5b7ded7e964cc36275f4239ecf58a72fc4cd185b68f0e92"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "第4季继续由Skybound Entertainment制作（Skybound Animation），Amazon MGM联合制作/发行；按系列当前资料记录。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Series-level credit is not specific to the requested season."
+    },
+    {
+      "subject_id": 513137,
+      "animation_studios": [
+        "Disney Television Animation"
+      ],
+      "producers": [
+        "Disney Television Animation",
+        "Disney Channel",
+        "Disney+"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/phineas-and-ferb/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "99c82a3608bd4cfec0f809aa44e3169a8a27e0350f722f732ce5b6eedbf580c2"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "第5季为系列续季；数据库为系列级工作室信息，未单列第5季STAFF。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Series-level credit is not specific to season 5."
+    },
+    {
+      "subject_id": 535076,
+      "animation_studios": [
+        "上海福煦影视文化投资有限公司"
+      ],
+      "producers": [
+        "腾讯视频",
+        "哔哩哔哩"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E5%85%A8%E8%81%8C%E9%AB%98%E6%89%8B%E8%8D%A3%E8%80%80%E5%B0%8F%E5%89%A7%E5%9C%BA/65360791",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "725e9ae231183d3bb922c589376ef5eabdd1e9b6082e081b38495dc829922274"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "属于短剧/迷你动画企划；制作公司为福煦影视，平台仅为播出/出品渠道。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Source does not establish the requested second season."
+    },
+    {
+      "subject_id": 535633,
+      "animation_studios": [
+        "ShadowMachine"
+      ],
+      "producers": [
+        "Netflix",
+        "Tornante Company",
+        "ShadowMachine"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/long-story-short/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "239959ba6f11c24c13ac3ca50057ee3647b63798dce5b9269723188c41b5abbf"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "输入标题为Long Story Shory，资料对应Netflix动画Long Story Short；ShadowMachine为动画制作方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 541285,
+      "animation_studios": [
+        "ROLL2"
+      ],
+      "producers": [
+        "KADOKAWA",
+        "infinite",
+        "Ichijinsha",
+        "Movic",
+        "newgin",
+        "WOWOW",
+        "AT-X",
+        "Kadokawa Media House",
+        "EVOLROAR"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://anilist.co/anime/187260/",
+          "publisher": "AniList",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "60ae913ee5a6efecda4e02a54dbc13c64eb3f6d8ace08114f4834be30c2ca865"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "ROLL2为动画制作；其余为制作委员会/出资方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 545328,
+      "animation_studios": [
+        "亀山陽平"
+      ],
+      "producers": [
+        "タイタン工業",
+        "バンダイナムコフィルムワークス",
+        "シンエイ動画"
+      ],
+      "status": "independent_creator",
+      "sources": [
+        {
+          "url": "https://www.sunrise-world.net/news/news.php?id=25601",
+          "publisher": "サンライズワールド",
+          "published_at": "2026-07-30",
+          "source_level": "official",
+          "private_evidence_sha256": "f84c2230a0890b54e581a0942b0102768f4ace90cbd84ed9cdae5290819f161d"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "个人作者亀山陽平主导原作、监督、脚本、角色设计、音响监督与制作；企画制作シンエイ動画，製作タイタン工業，配給バンダイナムコフィルムワークス。按独立作者性质标注。",
+      "deepseek_status": "independent_creator",
+      "review_status": "independent_creator",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 559967,
+      "animation_studios": [
+        "小学館集英社プロダクション",
+        "インフィニティビジョン"
+      ],
+      "producers": [
+        "タカラトミー",
+        "テレビ東京"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://www.takaratomy.co.jp/release/product/2025/15174.html",
+          "publisher": "タカラトミー",
+          "published_at": "2025-05-16",
+          "source_level": "official",
+          "private_evidence_sha256": "1996e5af1118645a4a4ea00fdcf38fccb79b174adeb678911a7f7f059428c185"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "动画制作两社为小学館集英社プロダクション、インフィニティビジョン；CG制作另列SMDE、QwaQQa；タカラトミー为原作/玩具方。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Production and CG credits require separate role review."
+    },
+    {
+      "subject_id": 561133,
+      "animation_studios": [
+        "Hanna-Barbera Studios Europe"
+      ],
+      "producers": [
+        "Hulu",
+        "Hanna-Barbera Studios Europe"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/wonderfully-weird-world-of-gumball/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "466dca665f1e8de3a4f76756257bbc7ce45de74604ca4822d2e5cd51b9b4454c"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Hanna-Barbera Studios Europe为制作方；Hulu为发行平台。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 562654,
+      "animation_studios": [
+        "Titmouse"
+      ],
+      "producers": [
+        "Netflix",
+        "Titmouse"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/news/2026/10/30/netflix-announces-haunted-hotel-will-reopen-its-doors-for-a-third-season-814110/20261030netflix01/",
+          "publisher": "TheFutonCritic / Netflix",
+          "published_at": "2026-10-30",
+          "source_level": "official",
+          "private_evidence_sha256": "e42487ca43dbc50391e3659a2aaf7f756a80e2f1356e7fa5e3d476ea4463d220"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Netflix官方新闻明确Titmouse为动画工作室；Netflix为发行平台。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Later season announcement does not independently establish first-season studio."
+    },
+    {
+      "subject_id": 563152,
+      "animation_studios": [
+        "Felix Film"
+      ],
+      "producers": [
+        "ハピネット",
+        "追放された白魔導師の製作委員会"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://tsuiho-shiromadoshi.com/staffcast/",
+          "publisher": "TVアニメ『勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる』公式サイト",
+          "published_at": null,
+          "source_level": "official",
+          "private_evidence_sha256": "40eae1387e45b303b881e36b4529e343f3d57178c1f0ed25acf5687581b08a8f"
+        },
+        {
+          "url": "https://animebox.jp/446208/",
+          "publisher": "アニメボックス（ハピネット・メディアマーケティング発表）",
+          "published_at": "2025-06-07",
+          "source_level": "official",
+          "private_evidence_sha256": "f5ac326f012b88cdeb4862113ef2976e0d961e979bbda55fe32a86b4006e3adf"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "本编动画制作为Felix Film；迷你动画发布稿未另列制作公司，故以同作制作方记录，迷你独立STAFF未确认。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Main-series studio was inferred for a mini-animation."
+    },
+    {
+      "subject_id": 564314,
+      "animation_studios": [
+        "Ziine Studio"
+      ],
+      "producers": [],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://anilist.co/anime/198745/",
+          "publisher": "AniList",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "92b841a84dde677c7b349c3faf5e9b779140fe959d4edd4ebf87a78e85f97d54"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "全CG短篇合集；AniList列Ziine Studio，未列Producer/制作委员会。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 564419,
+      "animation_studios": [
+        "Disney Television Animation"
+      ],
+      "producers": [
+        "Disney Television Animation",
+        "Disney Junior",
+        "Disney+"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/mickey-mouse-clubhouse-plus/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "99c82a3608bd4cfec0f809aa44e3169a8a27e0350f722f732ce5b6eedbf580c2"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Disney Television Animation为动画制作；Disney Junior/Disney+为播出平台。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 564900,
+      "animation_studios": [
+        "WildBrain Studios"
+      ],
+      "producers": [
+        "The Lego Group",
+        "WildBrain Studios"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://sf-encyclopedia.com/entry/ninjago",
+          "publisher": "The Encyclopedia of Science Fiction",
+          "published_at": "2026-06-02",
+          "source_level": "secondary",
+          "private_evidence_sha256": "e9c90c1ffa811dca45cd733a403bb4047fbc7c57f04bafc2f01d6cb635accd23"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "据系列资料WildBrain Studios为长期制作方；该2025短篇系列未单独列出STAFF，按系列制作方记录，未作历史推断。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Earlier series seasons were used to infer this separate short series."
+    },
+    {
+      "subject_id": 566169,
+      "animation_studios": [],
+      "producers": [
+        "Sharinsha"
+      ],
+      "status": "independent_creator",
+      "sources": [
+        {
+          "url": "https://anilist.co/anime/198560/",
+          "publisher": "AniList",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "445a896298e3efe4dee6361b1831eb2443fd8f46b04ab2fe893c06c5c9062f73"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "AniList未列Studio，仅列Production: Sharinsha；导演Bonta主导的原创短片企划，按独立创作性质标注。",
+      "deepseek_status": "independent_creator",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Director credit alone does not prove an independent-creator production arrangement."
+    },
+    {
+      "subject_id": 568136,
+      "animation_studios": [
+        "studio daisy"
+      ],
+      "producers": [
+        "GeeXPlus"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://anilist.co/anime/195494/",
+          "publisher": "AniList",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "cc8d0ad32a39822deade1d03fdaabc9957f5669f258995a6ffe0048968843933"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "studio daisy为动画制作；GeeXPlus为制作/出资方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 568790,
+      "animation_studios": [
+        "animate Film"
+      ],
+      "producers": [],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://theanimelist.net/anime/nyan-dere",
+          "publisher": "TheAnimeList",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "1784b056722e519402c2b2b7888600d72ca7dcacaa663db0eb12bf48b6c05b9d"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "ONA短片；数据库列animate Film为制作，未列Producer。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Low-authority database only; independent source needed."
+    },
+    {
+      "subject_id": 569138,
+      "animation_studios": [
+        "動画工房"
+      ],
+      "producers": [
+        "フジテレビ",
+        "動画工房"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://www.anime-chiikawa.jp/index.html",
+          "publisher": "アニメ「ちいかわ」公式サイト",
+          "published_at": null,
+          "source_level": "official",
+          "private_evidence_sha256": "86c0caca0d290701a682b9451c1b3e147d466ad6a0169cc879440190c31aa362"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "官方站点列动画制作为動画工房；第2期为系列续季，未见单独第2期STAFF页。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Series page does not independently establish the requested season."
+    },
+    {
+      "subject_id": 569579,
+      "animation_studios": [
+        "ufotable"
+      ],
+      "producers": [
+        "アニプレックス",
+        "集英社",
+        "ufotable"
+      ],
+      "status": "compilation",
+      "sources": [
+        {
+          "url": "https://kimetsu.com/anime/hashirageikohen/staffcast/",
+          "publisher": "テレビアニメ「鬼滅の刃」柱稽古編 公式サイト",
+          "published_at": null,
+          "source_level": "official",
+          "private_evidence_sha256": "8adaff95c4a0f262cf8908593aaabfe1da5596d4862228d9d1cf809eb7da97f9"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "特别编集版，系《柱稽古編》TV动画的再编辑版；ufotable为原TV动画制作公司，非特别编集版新作制作。",
+      "deepseek_status": "compilation",
+      "review_status": "compilation",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 569671,
+      "animation_studios": [
+        "CUE"
+      ],
+      "producers": [
+        "エイベックス・ピクチャーズ",
+        "TOKYO MX",
+        "MBS",
+        "BS11"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://s.animeanime.jp/article/2026/03/28/97238.html",
+          "publisher": "アニメ！アニメ！",
+          "published_at": "2026-03-28",
+          "source_level": "secondary",
+          "private_evidence_sha256": "56bba74d0baf46f6f701e7e329de7dc2ec0cd169d126f97aed9f7747e0dd84bd"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "CUE为动画制作；Avex Pictures为发行/出品方，各电视台为播出方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 573786,
+      "animation_studios": [],
+      "producers": [],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://afans.zone/anime/573786?tab=staff",
+          "publisher": "爱饭Zone（Bangumi Archive）",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "96e5e4673855aa40d1afffe6085a3b31cc677fa7fec9ff5f79f45d2a42c73fae"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "アイドルマスター20周年相关WEB短片；公开制作人员仅列主题歌演出，未列动画制作公司，不将播出平台当作工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 574007,
+      "animation_studios": [
+        "Cinesite"
+      ],
+      "producers": [
+        "Amazon Studios",
+        "Annapurna Television",
+        "Point Grey Pictures",
+        "Sony Pictures Television"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://www.animationworld.net/news/7789",
+          "publisher": "Animation World",
+          "published_at": "2025-07-11",
+          "source_level": "secondary",
+          "private_evidence_sha256": "8d70f463e23ce3b1876d47d189ff84c4213b93c279e591f812b02328aea2c81a"
+        },
+        {
+          "url": "http://thefutoncritic.com/showatch/sausage-party-foodtopia/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "f9c2e10abba51b5afd36e3317ed5c26f0c8e85750a944c1d8ab1362150c1131b"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "第2季动画由Cinesite制作；Amazon Studios、Annapurna Television、Point Grey、Sony Pictures Television为制作/出资方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 574041,
+      "animation_studios": [],
+      "producers": [
+        "Adult Swim",
+        "HBO Max"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/president-curtis/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "ee89ea4e13478b362e030b59eea1e469678a9a3946511290f7b54c569db3fe81"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Adult Swim公布但数据库未列动画制作公司；Adult Swim/HBO Max仅为播出平台，未将其填为动画工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 617004,
+      "animation_studios": [
+        "ダンデライオンアニメーションスタジオ",
+        "スタジオエイトカラーズ",
+        "maxilla",
+        "PlusbokuDesign"
+      ],
+      "producers": [
+        "東映アニメーション",
+        "フジテレビ",
+        "CHOPPER's Friends"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://www.animatetimes.com/news/details.php?id=1796532266",
+          "publisher": "アニメイトタイムズ",
+          "published_at": "2026-12-06",
+          "source_level": "secondary",
+          "private_evidence_sha256": "518e14cb59acd5aa21c14a9b52c37e767d925a1625ca0a0e529a2b5f96e51af7"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "迷你动画按段落分属不同制作公司：Days为ダンデライオン＋スタジオエイトカラーズ，Journey为maxilla＋PlusbokuDesign；东映动画为主办/版权方。第2季已宣布但制作公司未详。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 619058,
+      "animation_studios": [],
+      "producers": [
+        "Laftel"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://help.laftel.net/hc/ko/articles/17131988011535",
+          "publisher": "Laftel",
+          "published_at": null,
+          "source_level": "official",
+          "private_evidence_sha256": "bc834ff66e6be40256a115f2759290ae79d655537a9edd5a944e0c628e0cd9bb"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Laftel原创作品；公开公告未列动画制作公司，Laftel仅为平台/出品方，未当作工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 623248,
+      "animation_studios": [
+        "WildBrain Studios"
+      ],
+      "producers": [
+        "The Lego Group",
+        "WildBrain Studios"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://sf-encyclopedia.com/entry/ninjago",
+          "publisher": "The Encyclopedia of Science Fiction",
+          "published_at": "2026-06-02",
+          "source_level": "secondary",
+          "private_evidence_sha256": "bb4daad2e7df928d3f12f4a814f2e2cd2ab3b87f1361c45127b0de257649dad6"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "系列长期由WildBrain Studios制作；第4季未单独列STAFF，按系列资料记录，未作历史推断。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Earlier series credit was used to infer this sequel season."
+    },
+    {
+      "subject_id": 630665,
+      "animation_studios": [
+        "Bibury Animation Studios"
+      ],
+      "producers": [],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E5%B0%BC%E5%8F%A4%E5%96%B5%E5%96%B5/68100570",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "8a4daea08113c30812940f4637d17d8e376139aef4cd3c72c57d5019a30d63fc"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "TV动画制作公司为Bibury Animation Studios；迷你动画单独制作班底未在百科列明，制作公司按同作资料记录。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Main-series studio was inferred for a mini-animation."
+    },
+    {
+      "subject_id": 653508,
+      "animation_studios": [
+        "South Park Studios"
+      ],
+      "producers": [
+        "Comedy Central",
+        "Paramount+",
+        "South Park Studios"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://wapbaike.baidu.com/item/%E5%8D%97%E6%96%B9%E5%85%AC%E5%9B%AD%E5%B7%A5%E4%BD%9C%E5%AE%A4/69196797",
+          "publisher": "百度百科",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "cb0d5e0d06779391790f21c19926ccb087ab41b67398f86364d288d78750969c"
+        },
+        {
+          "url": "http://thefutoncritic.com/showatch/south-park/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "32b63f9c53d63567771f2f913e31662f8214a1aa143981ff47fd0fb1e2fc0e47"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "South Park Studios为系列动画制作方；第29季为续作，制作体制延续系列。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Series-level credit does not independently establish season 29."
+    },
+    {
+      "subject_id": 658254,
+      "animation_studios": [
+        "スタジオぷYUKAI"
+      ],
+      "producers": [
+        "KADOKAWA",
+        "幼女戦記2製作委員会"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://puyukai.com/archives/827",
+          "publisher": "スタジオぷYUKAI",
+          "published_at": "2026-07-16",
+          "source_level": "official",
+          "private_evidence_sha256": "a5e2f2b26506f4b52fae2910b2b27db18e701b41b1f8e87b9bcb1697c35525f0"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "迷你动画アニメーション制作明确为スタジオぷYUKAI；KADOKAWA为原作/制作委员会成员。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 662006,
+      "animation_studios": [
+        "ILCA"
+      ],
+      "producers": [
+        "テレビ東京",
+        "「闇芝居」製作委員会"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://www.tv-tokyo.co.jp/information/202606/5653.html",
+          "publisher": "テレビ東京",
+          "published_at": "2026-06-19",
+          "source_level": "official",
+          "private_evidence_sha256": "c57776a1c6189632d17c2154c26b6d63daca4ba92516be6a92849aee37cb50d9"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "第17期制作公司为ILCA，制作協力ILCASHIPS、LEON STUDIO；テレビ東京为播出方。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 663444,
+      "animation_studios": [
+        "20th Television Animation"
+      ],
+      "producers": [
+        "Hulu",
+        "20th Television Animation",
+        "Bandera Entertainment"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/king-of-the-hill/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "6aed292abdaf33438b9ea21a3ba3655083c591707a83b7801f7df7d044ed349c"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "复兴版由20th Television Animation制作；第15季为Hulu续季，制作班底按系列资料记录。",
+      "deepseek_status": "found",
+      "review_status": "requires_role_or_season_verification",
+      "independently_verified": false,
+      "review_reason": "Revival/series credit was used to infer the requested season."
+    },
+    {
+      "subject_id": 665747,
+      "animation_studios": [],
+      "producers": [
+        "Yoshitaka Amano Inc.",
+        "TWIN PLANET"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://animebox.jp/490001/",
+          "publisher": "アニメボックス（Yoshitaka Amano Inc.発表）",
+          "published_at": "2026-07-02",
+          "source_level": "official",
+          "private_evidence_sha256": "d16681c416144593e5ee877cb278bf1ae3455aae6af7a552e973be35e4f4d526"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "试播片企划；发布稿仅列TWIN PLANET为动画制作伙伴，未具名实际动画制作公司，故未将其直接作为工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 668407,
+      "animation_studios": [],
+      "producers": [
+        "マガジンハウス"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://animebox.jp/491401/",
+          "publisher": "アニメボックス（マガジンハウス発表）",
+          "published_at": "2026-07-14",
+          "source_level": "official",
+          "private_evidence_sha256": "58b9dc8ec8657cd9b7f4a20f4597ab9ab22ef6c2a563d35ad7bca799c6aeffff"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "日本版为韩国制作影像的再编辑版；发布稿未列韩国动画制作公司，故未查明制作工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 695326,
+      "animation_studios": [
+        "Titmouse"
+      ],
+      "producers": [
+        "Netflix",
+        "Universal Television",
+        "3 Arts Entertainment",
+        "Titmouse"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "http://thefutoncritic.com/showatch/Dang/",
+          "publisher": "TheFutonCritic",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "009de47cbf1e83f2284bd3018f2a50e7a86ef452aecd1ae244151d4232cfeaaf"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "Titmouse为动画制作；Universal Television、3 Arts为制作/出品方，Netflix为平台。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 695684,
+      "animation_studios": [],
+      "producers": [
+        "NHK"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://afans.zone/anime/695684?tab=staff",
+          "publisher": "爱饭Zone（Bangumi Archive）",
+          "published_at": null,
+          "source_level": "secondary",
+          "private_evidence_sha256": "c27db2251e48ca831418dd179d2a928f9610ff0abf1f5cb38fc7965f1d9c9213"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "NHKスペシャル相关动画特别节目；公开制作人员表未列动画制作公司，未将NHK直接填为制作工作室。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 696670,
+      "animation_studios": [],
+      "producers": [
+        "アニプレックス"
+      ],
+      "status": "unresolved",
+      "sources": [
+        {
+          "url": "https://news.aniplex.co.jp/detail.html?id=71047",
+          "publisher": "ANIPLEX NEWS BOX",
+          "published_at": "2026-08-23",
+          "source_level": "official",
+          "private_evidence_sha256": "85ab217908426a7020158788e45492988663b2da8ae3187f03abc15e5c899ef8"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "与《〈物語〉シリーズ》《まどか☆マギカ》联动的短篇系列；Aniplex公告未列动画制作公司，未因联动推定Shaft，故未查明。",
+      "deepseek_status": "unresolved",
+      "review_status": "unresolved",
+      "independently_verified": false
+    },
+    {
+      "subject_id": 698130,
+      "animation_studios": [
+        "Studio Deen"
+      ],
+      "producers": [
+        "日丸屋秀和／集英社・ヘタリアW★S製作委員会"
+      ],
+      "status": "found",
+      "sources": [
+        {
+          "url": "https://hetalia-ws.com/staffcast/",
+          "publisher": "アニメ「ヘタリア World★Stars」公式サイト",
+          "published_at": null,
+          "source_level": "official",
+          "private_evidence_sha256": "ba7114f90cf62c99d5df381900ff0e3067d225ea905c569c34dad7715316fe13"
+        },
+        {
+          "url": "https://hetalia-ws.com/news/1850/",
+          "publisher": "アニメ「ヘタリア World★Stars」公式サイト",
+          "published_at": "2026-08-28",
+          "source_level": "official",
+          "private_evidence_sha256": "c452ecee1e2c61cd5c1772d56f28db9252327cf2bfcec93349b5ab66d4ca67d8"
+        }
+      ],
+      "historical_feature_eligible": false,
+      "note": "新作追加集为#16-19；官网STAFF页列动画制作スタジオディーン，官方新闻确认追加集配信。",
+      "deepseek_status": "found",
+      "review_status": "candidate_reference_only",
+      "independently_verified": false
+    }
+  ],
+  "raw_model_counts": {
+    "unresolved": 8,
+    "found": 33,
+    "independent_creator": 2,
+    "compilation": 1
+  },
+  "review_counts": {
+    "unresolved": 8,
+    "candidate_reference_only": 18,
+    "requires_role_or_season_verification": 16,
+    "independent_creator": 1,
+    "compilation": 1
+  },
+  "usage": "Current metadata candidates only; none promoted to historical features; flags prevent treating series inference or filing/producer credits as verified animation studios."
+}

@@ -1,0 +1,9 @@
+{
+  "all_passed": true,
+  "history_works_checked": 4925,
+  "unchanged_origins_checked": 766,
+  "point_metric_checks": 18,
+  "distribution_checks": 6,
+  "checkpoint_prediction_checks": 3,
+  "panel_sha256": "a0bf0cf5ea32f996375562ca4c5e7a6d97146aac74b85e6b66603a62d7a9ab89"
+}

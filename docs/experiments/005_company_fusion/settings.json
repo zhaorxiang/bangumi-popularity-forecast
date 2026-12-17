@@ -1,0 +1,157 @@
+{
+  "experiment": "exploratory frozen backbone residual correction",
+  "alpha_grid": [
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "weight_grid": [
+    0,
+    0.25,
+    0.5,
+    1
+  ],
+  "training_residuals": "in-sample backbone residuals; not out-of-fold",
+  "settings": [
+    {
+      "seed": 17,
+      "model": "Fusion_Transformer_control",
+      "alpha": 100,
+      "weight": 1,
+      "validation_loss": 0.3023674753075107
+    },
+    {
+      "seed": 17,
+      "model": "Fusion_Transformer_history",
+      "alpha": 0.1,
+      "weight": 0.25,
+      "validation_loss": 0.30227120604355223
+    },
+    {
+      "seed": 17,
+      "model": "Fusion_Transformer_full",
+      "alpha": 10,
+      "weight": 0.25,
+      "validation_loss": 0.30038171289976423
+    },
+    {
+      "seed": 17,
+      "model": "Fusion_DDPM_control",
+      "alpha": 100,
+      "weight": 1,
+      "validation_loss": 0.22743848887050078
+    },
+    {
+      "seed": 17,
+      "model": "Fusion_DDPM_history",
+      "alpha": 100,
+      "weight": 1,
+      "validation_loss": 0.22777214598319098
+    },
+    {
+      "seed": 17,
+      "model": "Fusion_DDPM_full",
+      "alpha": 1000,
+      "weight": 1,
+      "validation_loss": 0.22750032766449593
+    },
+    {
+      "seed": 42,
+      "model": "Fusion_Transformer_control",
+      "alpha": 10,
+      "weight": 0.5,
+      "validation_loss": 0.30059913100101765
+    },
+    {
+      "seed": 42,
+      "model": "Fusion_Transformer_history",
+      "alpha": 10,
+      "weight": 0.5,
+      "validation_loss": 0.297515563065842
+    },
+    {
+      "seed": 42,
+      "model": "Fusion_Transformer_full",
+      "alpha": 10,
+      "weight": 0.25,
+      "validation_loss": 0.2986572645365389
+    },
+    {
+      "seed": 42,
+      "model": "Fusion_DDPM_control",
+      "alpha": 1,
+      "weight": 1,
+      "validation_loss": 0.23141568388301195
+    },
+    {
+      "seed": 42,
+      "model": "Fusion_DDPM_history",
+      "alpha": 10,
+      "weight": 0.5,
+      "validation_loss": 0.23210344429962768
+    },
+    {
+      "seed": 42,
+      "model": "Fusion_DDPM_full",
+      "alpha": 1000,
+      "weight": 1,
+      "validation_loss": 0.22991780585258972
+    },
+    {
+      "seed": 101,
+      "model": "Fusion_Transformer_control",
+      "alpha": 1,
+      "weight": 0.5,
+      "validation_loss": 0.29815254634385285
+    },
+    {
+      "seed": 101,
+      "model": "Fusion_Transformer_history",
+      "alpha": 10,
+      "weight": 0.5,
+      "validation_loss": 0.2955961476196293
+    },
+    {
+      "seed": 101,
+      "model": "Fusion_Transformer_full",
+      "alpha": 10,
+      "weight": 0.25,
+      "validation_loss": 0.29737767945347243
+    },
+    {
+      "seed": 101,
+      "model": "Fusion_DDPM_control",
+      "alpha": 1,
+      "weight": 0.5,
+      "validation_loss": 0.22745330362645183
+    },
+    {
+      "seed": 101,
+      "model": "Fusion_DDPM_history",
+      "alpha": 10,
+      "weight": 0.5,
+      "validation_loss": 0.22691275214699536
+    },
+    {
+      "seed": 101,
+      "model": "Fusion_DDPM_full",
+      "alpha": 1000,
+      "weight": 1,
+      "validation_loss": 0.22574587889761755
+    }
+  ],
+  "data_panel_sha256": "a0bf0cf5ea32f996375562ca4c5e7a6d97146aac74b85e6b66603a62d7a9ab89",
+  "backbone_sha256": {
+    "rating_transformer_17.pt": "a97595657bd3c363ac2d47677a6725f96c83360f58294b6c27a9242b617f164a",
+    "rating_ddpm_17.pt": "c1a5af9ccb34a42e75d63475c39760a317cfe05a42f476a91df7eec4c562b4ad",
+    "rating_ddpm_samples_17.npz": "38bea78358f2c16a17efc1a8e6bf49d270aa9c8981d012f8fe97032521b78cc0",
+    "rating_transformer_42.pt": "fb9a96bf6292d918c1f9fde0ab82cb7ecdec4dd602743508badab9242e9c83b5",
+    "rating_ddpm_42.pt": "7f6d8b0a9f93c79a89d7d9969b9408df2f49a2155353c5d10b972c983001ec38",
+    "rating_ddpm_samples_42.npz": "7f4df59a6ae64e04e82363b75433ac47fec1ac56b08b84fa9885de1be4e0610a",
+    "rating_transformer_101.pt": "06a84854c253138458c0d801be2bb51836f81eb109d9fd4b35b8be08a3c70abc",
+    "rating_ddpm_101.pt": "de2e734a700ff9e0c56744d4564a85f1a0131065e8492714981b644a830fa59c",
+    "rating_ddpm_samples_101.npz": "4ab6f33df68fc490d6f777141a3ffb15ff8d8ed9fcfed05d3df5b152954959ab"
+  }
+}
