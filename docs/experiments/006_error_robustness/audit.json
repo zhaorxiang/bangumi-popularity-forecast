@@ -1,0 +1,8 @@
+{
+  "source": "docs/experiments/002_rating/rating_predictions.csv",
+  "groups": 32,
+  "rows": 3968,
+  "unit": "Bangumi rating points",
+  "quantile": "nearest rank",
+  "notes": "Seeds are reported separately; repeated seeds are not independent subjects. Diagnostic only; no tuning on these results."
+}
