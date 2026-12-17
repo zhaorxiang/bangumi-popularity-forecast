@@ -1,0 +1,29 @@
+{
+  "all_passed": true,
+  "source_hashes_checked": 13,
+  "point_metric_groups_recomputed": 8,
+  "native_chart_numbers_checked": 808,
+  "slides": 20,
+  "speaker_notes": 20,
+  "main_slides": 14,
+  "talk_seconds": 555,
+  "deck_sha256": "4cd25b8ae854fa3339ca3c096e6c195682058a41174956f7a73cfef922dd5e64",
+  "source_experiment_audit": {
+    "all_passed": true,
+    "folds": [
+      "primary48",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ],
+    "unique_quarterly_test_works": 346,
+    "point_metric_checks": 280,
+    "interval_checks": 128,
+    "independent_CRPS_checks": 128,
+    "training_only_normalization_checks": 96,
+    "original_point_control_max_difference": 2.926046160922624e-08,
+    "protocol_sha256": "69a526f7ce46dc5185f9f5018366afd9a6960ae7cdc4a8429e622979c87ff120",
+    "source_hashes_unchanged": true
+  },
+  "template_style": "Native PowerPoint re-layout inspired by Pascal Michaillat minimalist academic template; original source and MIT license retained locally."
+}

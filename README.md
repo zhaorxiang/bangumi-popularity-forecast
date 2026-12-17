@@ -43,7 +43,7 @@
 
 ## 文件位置
 
-代码与实验文件在WSL现有工程目录/home/hewenyi/projects/bangumi-popularity-forecast；该磁盘目录名是历史路径，代码不依赖它作为任务名称。公开仓库现名为[bangumi-rating-forecast](https://github.com/zhaorxiang/bangumi-rating-forecast)。已有原始资料位于/home/hewenyi/data_look/bangumi。PPT与讲稿输出目录为F盘的时间序列分析结课汇报，当前尚未生成新版PPT。
+代码与实验文件在WSL现有工程目录/home/hewenyi/projects/bangumi-popularity-forecast；该磁盘目录名是历史路径，代码不依赖它作为任务名称。公开仓库现名为[bangumi-rating-forecast](https://github.com/zhaorxiang/bangumi-rating-forecast)。已有原始资料位于/home/hewenyi/data_look/bangumi。新版PPT、14页主讲PDF、讲稿与模板参考已输出到F:/时间序列分析结课报告/bangumi_presentation；[汇报速记](docs/presentation/明日汇报速记.md)与[版式参考](docs/presentation/模板与版式参考.md)随当前实验分支保存。PPT为14页主讲、6页隐藏备份，编排8—10分钟。
 
 ## 历史归档
 
