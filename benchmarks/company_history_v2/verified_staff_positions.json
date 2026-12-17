@@ -1,0 +1,60 @@
+{
+  "animation_production": {
+    "position": 67,
+    "label": "动画制作",
+    "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+    "evidence": "67:\n        en: \"Animation Work\"\n        cn: \"动画制作\""
+  },
+  "other_positions": [
+    {
+      "position": 2,
+      "label": "导演",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "2:\n        en: \"Director/Direction\"\n        cn: \"导演\""
+    },
+    {
+      "position": 74,
+      "label": "总导演",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "74:\n        en: \"Chief Director\"\n        cn: \"总导演\""
+    },
+    {
+      "position": 42,
+      "label": "製作",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "42:\n        en: \"Production\"\n        cn: \"製作\""
+    },
+    {
+      "position": 63,
+      "label": "制作",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "63:\n        en: \"Production\"\n        cn: \"制作\""
+    },
+    {
+      "position": 76,
+      "label": "制作协力",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "76:\n        en: \"Work Assistance\"\n        cn: \"制作协力\""
+    },
+    {
+      "position": 176,
+      "label": "製作协力",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "176:\n        en: \"Production Cooperation\"\n        cn: \"製作协力\""
+    },
+    {
+      "position": 87,
+      "label": "动画制片人",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "87:\n        en: \"Animation Producer\"\n        cn: \"动画制片人\""
+    },
+    {
+      "position": 179,
+      "label": "OP・ED 动画制作",
+      "source_url": "https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml",
+      "evidence": "179:\n        en: \"OP・ED Animation Production\"\n        cn: \"OP・ED 动画制作\""
+    }
+  ],
+  "company_person_type": 2,
+  "notes": "官方 subject_staffs.yml 中，anime 职务 67 的 cn 为“动画制作”（en: Animation Work，jp 含 アニメーション制作/アニメ制作），即动画制作公司；67 位于 presentation 的 animation_production 分组。需区分：42“製作”、63“制作”为制作/出品相关；76“制作协力”与 176“製作协力”为协力；87“动画制片人”是制片人；179 仅指 OP・ED 动画制作。company_person_type=2 依据 bangumi/Archive README：人物 type“1表示个人，2表示公司，3表示组合”。来源原文见 staff_source.txt，来源 URL：https://github.com/bangumi/common/blob/master/subject_staffs.yml 与 https://github.com/bangumi/Archive/blob/master/README.md 。"
+}

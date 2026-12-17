@@ -1,0 +1,23 @@
+{
+  "provider": "DeepSeek Harness official route",
+  "model_selection": "deepseek-flash",
+  "reasoning_effort": "low",
+  "workspace": "F:/DeepSeekWorkspaces/bangumi-background",
+  "verified_position": 67,
+  "independently_checked_url": "https://github.com/bangumi/common/blob/master/subject_staffs.yml",
+  "files": {
+    "verified_staff_positions.json": "ded2d1ce89e1806b96d4be9a7169bd1a5e26768259ecd5cb4623aa3b84860af3",
+    "staff_prompt.txt": "aa6e7da9dc46072086fee02ea0f7893c966959d14bcfbce0eeb741ab76b9c5aa",
+    "staff_source.txt": "5645bf47303ac28a213c2cb1495a74fdc6d59bed0d63c40b2b53dcf69f579388"
+  },
+  "private_run_log": "staff_run.jsonl (kept in F workspace; not published)",
+  "supplement_raw_sha256": "b51307f36f289b0db953f9c9d125d09faf4a38bfe54e0a0200c2d79ba46b9967",
+  "supplement_reviewed_sha256": "76d52f33ba687ed5a59f9f5323e52dfb27ebf116307844c21ab902fb23746764",
+  "supplement_counts": {
+    "unresolved": 8,
+    "candidate_reference_only": 18,
+    "requires_role_or_season_verification": 16,
+    "independent_creator": 1,
+    "compilation": 1
+  }
+}

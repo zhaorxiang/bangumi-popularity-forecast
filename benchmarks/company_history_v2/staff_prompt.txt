@@ -1,0 +1,3 @@
+任务：为番剧评分预测核对Bangumi官方数据中动画制作公司的职务。只在F:\DeepSeekWorkspaces\bangumi-background工作区写文件，不读任何密钥或应用配置，不启动子代理。
+请使用web_search/web_fetch或对公开GitHub内容的普通HTTP读取，查阅 https://github.com/bangumi/Archive 的README和 https://github.com/bangumi/common 官方仓库中staff职务常量的YAML。找出动画作品中“动画制作”（动画制作公司，不是製作出资委员会、制作协力、动画制片人）的准确position数值，同时找出导演、製作、制作协力的编码以便防止混淆。
+输出到 verified_staff_positions.json，结构 {"animation_production":{"position":整数,"label":"原始职务名","source_url":"直接支持该编码的官方文件URL","evidence":"不超过100字符的原始片段"},"other_positions":[同样结构],"company_person_type":2,"notes":"简要说明"}。任何编码无法查证则填写null，不凭记忆编造。抓到的来源原文保存为 staff_source.txt，提供来源URL。不得修改旧实验或标注文件。完成后只报告文件位置和找到的动画制作position。

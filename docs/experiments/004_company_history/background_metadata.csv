@@ -1,0 +1,767 @@
+subject_id,origin,split,asof_company_names,asof_mode,asof_observed_at,current_reference_studios,current_reference_review_status,current_reference_sources,current_reference_historical_eligible
+250224,3,validation,"[""震雷动画""]",archived_name_proxy,2026-03-18T16:38:15+00:00,[],not_requested,[],False
+250224,4,validation,"[""震雷动画""]",archived_name_proxy,2026-03-24T21:04:22+00:00,[],not_requested,[],False
+325767,3,test,"[""diomedéa""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+325767,4,test,"[""diomedéa""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+339515,3,test,"[""NUT""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+339515,4,test,"[""NUT""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+345824,3,train,"[""视美影业""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+345824,4,train,"[""视美影业""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+345835,3,train,"[""腾麟影视""]",archived_name_proxy,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+345835,4,train,"[""腾麟影视""]",archived_name_proxy,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+358568,3,test,"[""摔跤社"", ""火药方糖""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+358568,4,test,"[""摔跤社"", ""火药方糖""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+390555,3,train,"[""TRIGGER""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+390555,4,train,"[""TRIGGER""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+395186,3,train,"[""原力动画"", ""万维猫动画""]",official_position_67,2025-09-09T21:03:18+00:00,[],not_requested,[],False
+395186,4,train,"[""原力动画"", ""万维猫动画""]",official_position_67,2025-09-16T21:03:12+00:00,[],not_requested,[],False
+398951,3,train,"[""CloverWorks""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+398951,4,train,"[""CloverWorks""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+403739,3,validation,"[""若鸿文化""]",official_position_67,2026-03-03T21:03:19+00:00,[],not_requested,[],False
+403739,4,validation,"[""若鸿文化""]",official_position_67,2026-03-10T21:03:25+00:00,[],not_requested,[],False
+403747,3,train,"[""晴祥文化""]",official_position_67,2025-06-24T21:03:45+00:00,[],not_requested,[],False
+403747,4,train,"[""晴祥文化""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+404909,3,train,"[""創通"", ""スタジオクラッチ""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+404909,4,train,"[""創通"", ""スタジオクラッチ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+405233,3,train,"[""STUDIO.LAN！"", ""铅元素动画"", ""Sunflowers""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+405233,4,train,"[""STUDIO.LAN！"", ""铅元素动画"", ""Sunflowers""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+406857,3,train,"[""SILVER LINK.""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+406857,4,train,"[""SILVER LINK.""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+408467,3,train,"[""E&amp;H production""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+408467,4,train,"[""E&amp;H production""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+408897,3,train,"[""洛水花原""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+408897,4,train,"[""洛水花原""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+412144,3,test,"[""ENGI""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+412144,4,test,"[""ENGI""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+413567,3,train,"[""BAKKEN RECORD""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+413567,4,train,"[""BAKKEN RECORD""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+423036,3,validation,"[""上海美术电影制片厂""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+423036,4,validation,"[""上海美术电影制片厂""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+423976,3,train,"[""洛水花原""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+423976,4,train,"[""洛水花原""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+424288,3,validation,"[""DR Movie"", ""STUDIO BAZOOKA""]",archived_name_proxy,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+424288,4,validation,"[""DR Movie"", ""STUDIO BAZOOKA""]",archived_name_proxy,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+426100,3,validation,"[""オレンジ""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+426100,4,validation,"[""オレンジ""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+432776,3,train,"[""三三而川"", ""更三动画""]",archived_name_proxy,2025-10-07T21:03:14+00:00,[],not_requested,[],False
+432776,4,train,"[""三三而川"", ""更三动画""]",archived_name_proxy,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+432932,3,train,"[""两点十分动漫""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+432932,4,train,"[""两点十分动漫""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+434759,3,validation,"[""中影年年""]",official_position_67,2026-04-07T21:04:16+00:00,[],not_requested,[],False
+434759,4,validation,"[""中影年年""]",official_position_67,2026-04-14T21:04:30+00:00,[],not_requested,[],False
+434797,3,train,[],missing,2025-07-29T21:03:07+00:00,[],unresolved,"[""https://wapbaike.baidu.com/item/%E6%88%91%E4%B8%BA%E5%88%80%E5%AE%97""]",False
+434797,4,train,[],missing,2025-08-05T21:03:26+00:00,[],unresolved,"[""https://wapbaike.baidu.com/item/%E6%88%91%E4%B8%BA%E5%88%80%E5%AE%97""]",False
+434803,3,train,"[""万维猫动画"", ""勾线文化""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+434803,4,train,"[""万维猫动画"", ""勾线文化""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+434807,3,train,"[""彩色铅笔动画""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+434807,4,train,"[""彩色铅笔动画""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+434809,3,train,"[""震雷动画""]",archived_name_proxy,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+434809,4,train,"[""震雷动画""]",archived_name_proxy,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+434813,3,test,"[""彩色铅笔动画""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+434813,4,test,"[""彩色铅笔动画""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+434814,3,train,"[""黑岩网络""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+434814,4,train,"[""黑岩网络""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+434954,3,train,"[""不可能的世界""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+434954,4,train,"[""不可能的世界""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+440881,3,train,"[""KINEMA CITRUS"", ""ぎふとアニメーション""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+440881,4,train,"[""KINEMA CITRUS"", ""ぎふとアニメーション""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+441670,3,train,"[""寿門堂""]",archived_name_proxy,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+441670,4,train,"[""寿門堂""]",archived_name_proxy,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+443106,3,validation,"[""Brain's Base""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+443106,4,validation,"[""Brain's Base""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+443446,3,validation,"[""MAPPA""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+443446,4,validation,"[""MAPPA""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+443831,3,validation,"[""A-1 Pictures""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+443831,4,validation,"[""A-1 Pictures""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+445905,3,validation,"[""スタジオKAI""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+445905,4,validation,"[""スタジオKAI""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+448677,3,train,"[""分子互动""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+448677,4,train,"[""分子互动""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+449338,3,train,"[""铸梦动画""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+449338,4,train,"[""铸梦动画""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+449354,3,test,"[""娃娃鱼动画""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+449354,4,test,"[""娃娃鱼动画""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+449361,3,train,"[""索以文化""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+449361,4,train,"[""索以文化""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+454083,3,test,"[""studio CANDYBOX""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+454083,4,test,"[""studio CANDYBOX""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+455454,3,train,"[""Staple Entertainment""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+455454,4,train,"[""Staple Entertainment""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+455617,3,train,"[""Studio五組"", ""AXsiZ""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+455617,4,train,"[""Studio五組"", ""AXsiZ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+456080,3,test,"[""project No.9""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+456080,4,test,"[""project No.9""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+456081,3,test,"[""MAHO FILM""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+456081,4,test,"[""MAHO FILM""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+456167,3,train,"[""CMC MEDIA""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+456167,4,train,"[""CMC MEDIA""]",official_position_67,2025-09-02T21:03:28+00:00,[],not_requested,[],False
+456169,3,validation,"[""知行合一动漫""]",official_position_67,2026-03-17T21:03:23+00:00,[],not_requested,[],False
+456169,4,validation,"[""知行合一动漫""]",official_position_67,2026-03-24T21:04:22+00:00,[],not_requested,[],False
+456171,3,train,"[""绘之刃"", ""笔酷文化""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+456171,4,train,"[""绘之刃"", ""笔酷文化""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+456336,3,train,"[""声影动漫""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+456336,4,train,"[""声影动漫""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+458937,3,train,"[""伊恩动漫"", ""万维猫动画""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+458937,4,train,"[""伊恩动漫"", ""万维猫动画""]",official_position_67,2025-09-02T21:03:28+00:00,[],not_requested,[],False
+458985,3,validation,[],missing,2026-02-10T21:03:14+00:00,"[""小明太极（武汉）网络科技有限公司""]",candidate_reference_only,"[""https://wapbaike.baidu.com/item/%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BC%BA%E7%82%BC%E4%BD%93%E8%80%81%E7%A5%96""]",False
+458985,4,validation,[],missing,2026-02-17T21:03:23+00:00,"[""小明太极（武汉）网络科技有限公司""]",candidate_reference_only,"[""https://wapbaike.baidu.com/item/%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BC%BA%E7%82%BC%E4%BD%93%E8%80%81%E7%A5%96""]",False
+459601,3,validation,"[""millepensee""]",archived_name_proxy,2026-04-14T21:04:30+00:00,[],not_requested,[],False
+459601,4,validation,"[""millepensee""]",archived_name_proxy,2026-04-21T21:04:19+00:00,[],not_requested,[],False
+459616,3,train,"[""Studio Blanc.""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+459616,4,train,"[""Studio Blanc.""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+463365,3,train,"[""索以文化""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+463365,4,train,"[""索以文化""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+466759,3,test,[],missing,2026-08-18T21:03:43+00:00,"[""杭州每周科技有限公司""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%A4%AA%E5%8F%A4%E7%A5%9E%E5%B0%8A%E7%AC%AC%E4%B8%80%E5%AD%A3%EF%BC%88%E4%B8%8B%EF%BC%89/66967464""]",False
+466759,4,test,[],missing,2026-08-25T21:03:36+00:00,"[""杭州每周科技有限公司""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%A4%AA%E5%8F%A4%E7%A5%9E%E5%B0%8A%E7%AC%AC%E4%B8%80%E5%AD%A3%EF%BC%88%E4%B8%8B%EF%BC%89/66967464""]",False
+466763,3,train,"[""索以文化""]",official_position_67,2025-09-02T21:03:28+00:00,[],not_requested,[],False
+466763,4,train,"[""索以文化""]",official_position_67,2025-09-09T21:03:18+00:00,[],not_requested,[],False
+467711,3,validation,[],missing,2026-02-17T21:03:23+00:00,"[""小疯映画""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E4%B9%90%E4%B9%90%E4%BE%BF%E5%88%A9%E5%BA%97""]",False
+467711,4,validation,"[""小疯映画""]",official_position_67,2026-02-24T21:03:20+00:00,"[""小疯映画""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E4%B9%90%E4%B9%90%E4%BE%BF%E5%88%A9%E5%BA%97""]",False
+467930,3,train,"[""CloverWorks""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+467930,4,train,"[""CloverWorks""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+470037,3,train,[],missing,2025-08-19T21:03:29+00:00,"[""Marvel Animation"", ""Axis Studios""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/eyes-of-wakanda/"", ""https://www.cartoonbrew.com/business/scottish-axis-studios-enters-bankruptcy-255404.html""]",False
+470037,4,train,[],missing,2025-08-26T21:03:18+00:00,"[""Marvel Animation"", ""Axis Studios""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/eyes-of-wakanda/"", ""https://www.cartoonbrew.com/business/scottish-axis-studios-enters-bankruptcy-255404.html""]",False
+472741,3,validation,"[""MAPPA""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+472741,4,validation,"[""MAPPA""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+475032,3,train,"[""小学館ミュージック&デジタルエンタテイメント""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+475032,4,train,"[""小学館ミュージック&デジタルエンタテイメント""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+476542,3,train,"[""KINEMA CITRUS""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+476542,4,train,"[""KINEMA CITRUS""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+477825,3,train,"[""パッショーネ""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+477825,4,train,"[""パッショーネ""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+481295,3,test,[],missing,2026-07-14T21:04:43+00:00,"[""Marvel Animation""]",candidate_reference_only,"[""https://newsroom.disney.fr/actualites/x-men-97-la-saison-2-de-x-men-97-de-marvel-animation-desormais-disponible-en-exclusivite-sur-disney-9ac9c-dc71f.html"", ""http://thefutoncritic.com/showatch/x-men-97/""]",False
+481295,4,test,[],missing,2026-07-21T21:04:41+00:00,"[""Marvel Animation""]",candidate_reference_only,"[""https://newsroom.disney.fr/actualites/x-men-97-la-saison-2-de-x-men-97-de-marvel-animation-desormais-disponible-en-exclusivite-sur-disney-9ac9c-dc71f.html"", ""http://thefutoncritic.com/showatch/x-men-97/""]",False
+481530,3,train,"[""dwarf studios""]",official_position_67,2025-09-23T21:03:11+00:00,[],not_requested,[],False
+481530,4,train,"[""dwarf studios""]",official_position_67,2025-09-30T21:03:09+00:00,[],not_requested,[],False
+481745,3,train,"[""OLM""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+481745,4,train,"[""OLM""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+483866,3,train,"[""Sony Pictures Animation""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+483866,4,train,"[""Sony Pictures Animation""]",official_position_67,2025-09-02T21:03:28+00:00,[],not_requested,[],False
+484623,3,train,"[""ライデンフィルム""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+484623,4,train,"[""ライデンフィルム""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+485990,3,validation,"[""オレンジ""]",official_position_67,2026-03-24T21:04:22+00:00,[],not_requested,[],False
+485990,4,validation,"[""オレンジ""]",official_position_67,2026-03-31T21:04:21+00:00,[],not_requested,[],False
+486054,3,validation,"[""パッショーネ"", ""ハヤブサフィルム""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+486054,4,validation,"[""パッショーネ"", ""ハヤブサフィルム""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+486763,3,validation,"[""PINE JAM""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+486763,4,validation,"[""PINE JAM""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+491578,3,test,"[""中影年年""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+491578,4,test,"[""中影年年""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+491586,3,train,"[""中影年年""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+491586,4,train,"[""中影年年""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+491775,3,validation,"[""幻维数码""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+491775,4,validation,"[""幻维数码""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+492199,3,train,"[""Yostar Pictures""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+492199,4,train,"[""Yostar Pictures""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+493016,3,validation,"[""朱夏""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+493016,4,validation,"[""朱夏""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+493546,3,train,"[""スタジオ雲雀""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+493546,4,train,"[""スタジオ雲雀""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+493777,3,validation,"[""幻维数码""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+493777,4,validation,"[""幻维数码""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+494564,3,validation,"[""SIGNAL.MD""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+494564,4,validation,"[""SIGNAL.MD""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+495291,3,test,"[""KINEMA CITRUS""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+495291,4,test,"[""KINEMA CITRUS""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+495531,3,validation,"[""BELLNOX FILMS""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+495531,4,validation,"[""BELLNOX FILMS""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+496086,3,train,"[""サイピク""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+496086,4,train,"[""サイピク""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+496276,3,validation,"[""サイエンスSARU""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+496276,4,validation,"[""サイエンスSARU""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+496973,3,train,[],missing,2025-07-22T21:03:07+00:00,"[""PRA""]",candidate_reference_only,"[""https://anilist.co/anime/177761/""]",False
+496973,4,train,[],missing,2025-07-29T21:03:07+00:00,"[""PRA""]",candidate_reference_only,"[""https://anilist.co/anime/177761/""]",False
+497881,3,train,"[""PIERROT FILMS""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+497881,4,train,"[""PIERROT FILMS""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+497923,3,train,"[""オレンジ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+497923,4,train,"[""オレンジ""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+498791,3,validation,"[""J.C.STAFF""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+498791,4,validation,"[""J.C.STAFF""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+498947,3,train,"[""ボンズフィルム"", ""BONES""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+498947,4,train,"[""ボンズフィルム"", ""BONES""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+499656,3,train,"[""つむぎ秋田アニメLab""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+499656,4,train,"[""つむぎ秋田アニメLab""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+500458,3,test,"[""铅元素动画"", ""画枚动画"", ""枫糖动画"", ""八爪鱼网络科技""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+500458,4,test,"[""铅元素动画"", ""画枚动画"", ""枫糖动画"", ""八爪鱼网络科技""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+500825,3,train,"[""MAHO FILM""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+500825,4,train,"[""MAHO FILM""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+501614,3,train,"[""ブリッジ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+501614,4,train,"[""ブリッジ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+501732,3,test,[],missing,2026-08-18T21:03:43+00:00,"[""Warner Bros. Animation""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/batman-caped-crusader/""]",False
+501732,4,test,[],missing,2026-08-25T21:03:36+00:00,"[""Warner Bros. Animation""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/batman-caped-crusader/""]",False
+501844,3,train,"[""Production I.G""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+501844,4,train,"[""Production I.G""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+501963,3,test,"[""スタジオバインド""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+501963,4,test,"[""スタジオバインド""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+502142,3,train,"[""Lay-duce""]",archived_name_proxy,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+502142,4,train,"[""Lay-duce""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+502272,3,train,"[""P.A.WORKS""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+502272,4,train,"[""P.A.WORKS""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+502408,3,train,"[""亜細亜堂""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+502408,4,train,"[""亜細亜堂""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+502876,3,validation,"[""david production""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+502876,4,validation,"[""david production""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+503450,3,train,"[""トムス・エンタテインメント""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+503450,4,train,"[""トムス・エンタテインメント""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+504054,3,train,"[""スタジオコメット""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+504054,4,train,"[""スタジオコメット""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+504524,3,train,"[""スタジオKAI""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+504524,4,train,"[""スタジオKAI""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+505303,3,train,"[""オクルトノボル""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+505303,4,train,"[""オクルトノボル""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+505397,3,train,"[""玄机科技""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+505397,4,train,"[""玄机科技""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+505401,3,validation,[],missing,2026-03-31T21:04:21+00:00,"[""Skybound Entertainment""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/showatch/invincible/""]",False
+505401,4,validation,[],missing,2026-04-07T21:04:16+00:00,"[""Skybound Entertainment""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/showatch/invincible/""]",False
+505782,3,train,"[""ランドック・スタジオ""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+505782,4,train,"[""ランドック・スタジオ""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+505793,3,train,"[""FelixFilm""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+505793,4,train,"[""FelixFilm""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+506325,3,train,"[""云图动漫""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+506325,4,train,"[""云图动漫""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+506677,3,train,"[""Studio五組""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+506677,4,train,"[""Studio五組""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+506836,3,test,"[""可悦学字""]",official_position_67,2026-09-29T21:03:36+00:00,[],not_requested,[],False
+506836,4,test,"[""可悦学字""]",official_position_67,2026-10-06T21:03:59+00:00,[],not_requested,[],False
+507530,3,test,"[""幻维数码""]",official_position_67,2026-09-22T21:03:41+00:00,[],not_requested,[],False
+507530,4,test,"[""幻维数码""]",official_position_67,2026-09-29T21:03:36+00:00,[],not_requested,[],False
+507531,3,train,"[""索以文化""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+507531,4,train,"[""索以文化""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+507780,3,test,"[""寇司猫动画工作室""]",archived_name_proxy,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+507780,4,test,"[""寇司猫动画工作室""]",archived_name_proxy,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+507819,3,validation,"[""一魁夺动漫""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+507819,4,validation,"[""一魁夺动漫""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+508003,3,train,"[""トムス・エンタテインメント""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+508003,4,train,"[""トムス・エンタテインメント""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+509062,3,train,"[""レスプリ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+509062,4,train,"[""レスプリ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+509216,3,train,"[""ライデンフィルム""]",archived_name_proxy,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+509216,4,train,"[""ライデンフィルム""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+510256,3,train,"[""ノーマッド""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+510256,4,train,"[""ノーマッド""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+510753,3,validation,"[""スタジオディーン""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+510753,4,validation,"[""スタジオディーン""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+511177,3,test,"[""GoHands""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+511177,4,test,"[""GoHands""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+512190,3,train,"[""スタジオバインド""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+512190,4,train,"[""スタジオバインド""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+513137,3,train,[],missing,2025-06-24T21:03:45+00:00,"[""Disney Television Animation""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/showatch/phineas-and-ferb/""]",False
+513137,4,train,[],missing,2025-07-01T21:03:06+00:00,"[""Disney Television Animation""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/showatch/phineas-and-ferb/""]",False
+513345,3,train,"[""CloverWorks""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+513345,4,train,"[""CloverWorks""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+513361,3,validation,"[""TROYCA""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+513361,4,validation,"[""TROYCA""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+514358,3,train,"[""京都アニメーション""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+514358,4,train,"[""京都アニメーション""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+515759,3,validation,"[""MADHOUSE""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+515759,4,validation,"[""MADHOUSE""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+515880,3,train,"[""ゼロジー""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+515880,4,train,"[""ゼロジー""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+516413,3,train,"[""神漫文化""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+516413,4,train,"[""神漫文化""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+516416,3,train,"[""玄机科技""]",official_position_67,2025-06-24T21:03:45+00:00,[],not_requested,[],False
+516416,4,train,"[""玄机科技""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+516423,3,train,"[""伊恩动漫""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+516423,4,train,"[""伊恩动漫""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+516426,3,test,"[""神漫文化""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+516426,4,test,"[""神漫文化""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+517057,3,validation,"[""動画工房""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+517057,4,validation,"[""動画工房""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+517106,3,test,"[""CloverWorks""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+517106,4,test,"[""CloverWorks""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+517561,3,validation,"[""SynergySP""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+517561,4,validation,"[""SynergySP""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+519956,3,train,"[""動画工房""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+519956,4,train,"[""動画工房""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+519958,3,train,"[""動画工房""]",official_position_67,2025-09-09T21:03:18+00:00,[],not_requested,[],False
+519958,4,train,"[""動画工房""]",official_position_67,2025-09-16T21:03:12+00:00,[],not_requested,[],False
+520642,3,validation,"[""葦プロダクション""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+520642,4,validation,"[""葦プロダクション""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+521431,3,validation,"[""声影动漫""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+521431,4,validation,"[""声影动漫""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+522370,3,validation,"[""スタジオディーン""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+522370,4,validation,"[""スタジオディーン""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+522414,3,validation,"[""イーストフィッシュスタジオ""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+522414,4,validation,"[""イーストフィッシュスタジオ""]",archived_name_proxy,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+523141,3,validation,"[""SILVER LINK.""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+523141,4,validation,"[""SILVER LINK.""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+523426,3,train,"[""ブリッジ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+523426,4,train,"[""ブリッジ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+524005,3,train,"[""トムス・エンタテインメント""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+524005,4,train,"[""トムス・エンタテインメント""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+524289,3,train,"[""Brain's Base""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+524289,4,train,"[""Brain's Base""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+524593,3,train,"[""WHITE FOX""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+524593,4,train,"[""WHITE FOX""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+524707,3,train,"[""studio MOTHER""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+524707,4,train,"[""studio MOTHER""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+524986,3,train,"[""ライデンフィルム""]",archived_name_proxy,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+524986,4,train,"[""ライデンフィルム""]",archived_name_proxy,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+525565,3,validation,"[""ラパントラック""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+525565,4,validation,"[""ラパントラック""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+525816,3,validation,"[""月虹""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+525816,4,validation,"[""月虹""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+526973,3,train,"[""萌想文化""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+526973,4,train,"[""萌想文化""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+526975,3,validation,"[""神漫文化""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+526975,4,validation,"[""神漫文化""]",official_position_67,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+526979,3,validation,"[""横浜アニメーションラボ""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+526979,4,validation,"[""横浜アニメーションラボ""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+527620,3,train,"[""ENISHIYA""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+527620,4,train,"[""ENISHIYA""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+528147,3,train,"[""Studio五組""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+528147,4,train,"[""Studio五組""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+528434,3,validation,"[""颱風グラフィックス""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+528434,4,validation,"[""颱風グラフィックス""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+528438,3,train,"[""Atelier Pontdarc""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+528438,4,train,"[""Atelier Pontdarc""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+528828,3,test,"[""オーラスタジオ""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+528828,4,test,"[""オーラスタジオ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+528831,3,train,"[""OLM""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+528831,4,train,"[""OLM""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+529431,3,train,"[""サイエンスSARU""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+529431,4,train,"[""サイエンスSARU""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+529723,3,test,"[""J.C.STAFF""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+529723,4,test,"[""J.C.STAFF""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+530110,3,validation,"[""FelixFilm""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+530110,4,validation,"[""FelixFilm""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+530115,3,train,"[""TOHO animation STUDIO""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+530115,4,train,"[""TOHO animation STUDIO""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+530725,3,test,"[""PIERROT FILMS"", ""ぴえろ""]",archived_name_proxy,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+530725,4,test,"[""PIERROT FILMS"", ""ぴえろ""]",archived_name_proxy,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+530729,3,test,"[""Seven Arcs""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+530729,4,test,"[""Seven Arcs""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+531344,3,train,"[""SynergySP""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+531344,4,train,"[""SynergySP""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+531724,3,validation,"[""CompTown""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+531724,4,validation,"[""CompTown""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+531945,3,train,"[""ドメリカ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+531945,4,train,"[""ドメリカ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+532378,3,train,"[""WIT STUDIO""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+532378,4,train,"[""WIT STUDIO""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+532403,3,train,"[""颱風グラフィックス""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+532403,4,train,"[""颱風グラフィックス""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+534674,3,validation,"[""プラチナビジョン""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+534674,4,validation,"[""プラチナビジョン""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+535076,3,train,[],missing,2025-07-15T21:03:07+00:00,"[""上海福煦影视文化投资有限公司""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%85%A8%E8%81%8C%E9%AB%98%E6%89%8B%E8%8D%A3%E8%80%80%E5%B0%8F%E5%89%A7%E5%9C%BA/65360791""]",False
+535076,4,train,[],missing,2025-07-22T21:03:07+00:00,"[""上海福煦影视文化投资有限公司""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%85%A8%E8%81%8C%E9%AB%98%E6%89%8B%E8%8D%A3%E8%80%80%E5%B0%8F%E5%89%A7%E5%9C%BA/65360791""]",False
+535633,3,train,[],missing,2025-09-09T21:03:18+00:00,"[""ShadowMachine""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/long-story-short/""]",False
+535633,4,train,[],missing,2025-09-16T21:03:12+00:00,"[""ShadowMachine""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/long-story-short/""]",False
+536363,3,train,"[""CONNECT""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+536363,4,train,"[""CONNECT""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+537894,3,train,"[""raiose""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+537894,4,train,"[""raiose""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+538760,3,test,"[""OLM""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+538760,4,test,"[""OLM""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+540031,3,validation,"[""SynergySP""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+540031,4,validation,"[""SynergySP""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+541285,3,test,[],missing,2026-07-21T21:04:41+00:00,"[""ROLL2""]",candidate_reference_only,"[""https://anilist.co/anime/187260/""]",False
+541285,4,test,[],missing,2026-07-28T21:04:49+00:00,"[""ROLL2""]",candidate_reference_only,"[""https://anilist.co/anime/187260/""]",False
+541336,3,validation,"[""animation studio42""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+541336,4,validation,"[""animation studio42""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+541945,3,train,"[""david production""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+541945,4,train,"[""david production""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+542046,3,test,"[""福煦影视""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+542046,4,test,"[""福煦影视""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+542324,3,validation,"[""唐麟文化""]",official_position_67,2026-03-10T21:03:25+00:00,[],not_requested,[],False
+542324,4,validation,"[""唐麟文化""]",official_position_67,2026-03-18T16:38:15+00:00,[],not_requested,[],False
+542325,3,train,"[""锦卡动漫"", ""灵鼠动漫"", ""幻维数码""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+542325,4,train,"[""锦卡动漫"", ""灵鼠动漫"", ""幻维数码""]",archived_name_proxy,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+542603,3,test,"[""100studio""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+542603,4,test,"[""100studio""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+543772,3,validation,"[""SynergySP""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+543772,4,validation,"[""SynergySP""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+544106,3,validation,"[""FelixFilm""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+544106,4,validation,"[""FelixFilm""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+544109,3,validation,"[""月虹""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+544109,4,validation,"[""月虹""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+544372,3,validation,"[""OLM""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+544372,4,validation,"[""OLM""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+544967,3,train,"[""スタジオディーン""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+544967,4,train,"[""スタジオディーン""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+545008,3,test,"[""動画工房""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+545008,4,test,"[""動画工房""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+545328,3,train,[],missing,2025-07-22T21:03:07+00:00,"[""亀山陽平""]",independent_creator,"[""https://www.sunrise-world.net/news/news.php?id=25601""]",False
+545328,4,train,[],missing,2025-07-29T21:03:07+00:00,"[""亀山陽平""]",independent_creator,"[""https://www.sunrise-world.net/news/news.php?id=25601""]",False
+545917,3,test,"[""シンエイ動画""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+545917,4,test,"[""シンエイ動画""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+545938,3,train,"[""原创动力""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+545938,4,train,"[""原创动力""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+545972,3,validation,"[""原创动力""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+545972,4,validation,"[""原创动力""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+546442,3,train,"[""OLM""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+546442,4,train,"[""OLM""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+548189,3,validation,"[""スタジオ レオ"", ""彗星社""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+548189,4,validation,"[""スタジオ レオ"", ""彗星社""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+548195,3,validation,"[""颱風グラフィックス""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+548195,4,validation,"[""颱風グラフィックス""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+548818,3,validation,"[""ENGI""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+548818,4,validation,"[""ENGI""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+548940,3,train,"[""スタジオ雲雀"", ""ラルケ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+548940,4,train,"[""スタジオ雲雀"", ""ラルケ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+549506,3,validation,"[""分子互动""]",official_position_67,2026-03-10T21:03:25+00:00,[],not_requested,[],False
+549506,4,validation,"[""分子互动""]",official_position_67,2026-03-18T16:38:15+00:00,[],not_requested,[],False
+549654,3,validation,"[""手塚プロダクション""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+549654,4,validation,"[""手塚プロダクション""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+551455,3,validation,"[""WIT STUDIO""]",official_position_67,2026-04-14T21:04:30+00:00,[],not_requested,[],False
+551455,4,validation,"[""WIT STUDIO""]",official_position_67,2026-04-21T21:04:19+00:00,[],not_requested,[],False
+551567,3,train,"[""The Third Floor""]",archived_name_proxy,2025-06-24T21:03:45+00:00,[],not_requested,[],False
+551567,4,train,"[""The Third Floor""]",archived_name_proxy,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+551918,3,validation,"[""david production""]",official_position_67,2026-04-07T21:04:16+00:00,[],not_requested,[],False
+551918,4,validation,"[""david production""]",official_position_67,2026-04-14T21:04:30+00:00,[],not_requested,[],False
+552533,3,test,"[""サイエンスSARU""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+552533,4,test,"[""サイエンスSARU""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+552778,3,test,"[""中影年年""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+552778,4,test,"[""中影年年""]",official_position_67,2026-09-08T21:03:36+00:00,[],not_requested,[],False
+553904,3,test,"[""Production I.G""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+553904,4,test,"[""Production I.G""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+554013,3,validation,"[""NAZ""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+554013,4,validation,"[""NAZ""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+555445,3,validation,"[""A・C・G・T""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+555445,4,validation,"[""A・C・G・T""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+555710,3,test,"[""CMC MEDIA"", ""后生动画""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+555710,4,test,"[""CMC MEDIA"", ""后生动画""]",official_position_67,2026-09-08T21:03:36+00:00,[],not_requested,[],False
+555772,3,validation,"[""スタジオKAI""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+555772,4,validation,"[""スタジオKAI""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+555830,3,train,"[""Telecom Animation Film""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+555830,4,train,"[""Telecom Animation Film""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+556874,3,validation,"[""HORNETS""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+556874,4,validation,"[""HORNETS""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+557531,3,validation,"[""アトリエププリエ""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+557531,4,validation,"[""アトリエププリエ""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+558064,3,test,"[""EMTスクエアード""]",official_position_67,2026-07-14T21:04:43+00:00,[],not_requested,[],False
+558064,4,test,"[""EMTスクエアード""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+558296,3,validation,"[""Nyan Pollution-ω-""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+558296,4,validation,"[""Nyan Pollution-ω-""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+559631,3,train,"[""绘梦想动漫""]",official_position_67,2025-09-23T21:03:11+00:00,[],not_requested,[],False
+559631,4,train,"[""绘梦想动漫""]",official_position_67,2025-09-30T21:03:09+00:00,[],not_requested,[],False
+559674,3,train,"[""Imageworks Studio""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+559674,4,train,"[""Imageworks Studio""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+559967,3,train,[],missing,2025-07-22T21:03:07+00:00,"[""小学館集英社プロダクション"", ""インフィニティビジョン""]",requires_role_or_season_verification,"[""https://www.takaratomy.co.jp/release/product/2025/15174.html""]",False
+559967,4,train,[],missing,2025-07-29T21:03:07+00:00,"[""小学館集英社プロダクション"", ""インフィニティビジョン""]",requires_role_or_season_verification,"[""https://www.takaratomy.co.jp/release/product/2025/15174.html""]",False
+560190,3,train,"[""Sony Pictures Animation""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+560190,4,train,"[""Sony Pictures Animation""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+560988,3,train,"[""スタジオ レオ"", ""彗星社""]",archived_name_proxy,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+560988,4,train,"[""スタジオ レオ"", ""彗星社""]",archived_name_proxy,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+561133,3,train,[],missing,2025-08-12T21:03:19+00:00,"[""Hanna-Barbera Studios Europe""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/wonderfully-weird-world-of-gumball/""]",False
+561133,4,train,[],missing,2025-08-19T21:03:29+00:00,"[""Hanna-Barbera Studios Europe""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/wonderfully-weird-world-of-gumball/""]",False
+561670,3,train,"[""原力动画""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+561670,4,train,"[""原力动画""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+561787,3,train,"[""Pie in the sky""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+561787,4,train,"[""Pie in the sky""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+562145,3,train,"[""幻维数码""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+562145,4,train,"[""幻维数码""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+562430,3,validation,"[""オクルトノボル""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+562430,4,validation,"[""オクルトノボル""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+562654,3,train,[],missing,2025-10-07T21:03:14+00:00,"[""Titmouse""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/news/2026/10/30/netflix-announces-haunted-hotel-will-reopen-its-doors-for-a-third-season-814110/20261030netflix01/""]",False
+562654,4,train,[],missing,2025-10-14T21:03:24+00:00,"[""Titmouse""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/news/2026/10/30/netflix-announces-haunted-hotel-will-reopen-its-doors-for-a-third-season-814110/20261030netflix01/""]",False
+562793,3,train,"[""ILCA""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+562793,4,train,"[""ILCA""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+563095,3,train,"[""PEPPER CONPANNA""]",archived_name_proxy,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+563095,4,train,"[""PEPPER CONPANNA""]",archived_name_proxy,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+563152,3,train,[],missing,2025-07-29T21:03:07+00:00,"[""Felix Film""]",requires_role_or_season_verification,"[""https://tsuiho-shiromadoshi.com/staffcast/"", ""https://animebox.jp/446208/""]",False
+563152,4,train,[],missing,2025-08-05T21:03:26+00:00,"[""Felix Film""]",requires_role_or_season_verification,"[""https://tsuiho-shiromadoshi.com/staffcast/"", ""https://animebox.jp/446208/""]",False
+563745,3,test,"[""Colored Pencil Animation Japan""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+563745,4,test,"[""Colored Pencil Animation Japan""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+557430,3,train,"[""S.o.K""]",official_position_67,2025-07-15T21:03:07+00:00,[],not_requested,[],False
+557430,4,train,"[""S.o.K""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+564175,3,validation,"[""サンライズ""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+564175,4,validation,"[""サンライズ""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+564314,3,train,[],missing,2025-07-01T21:03:06+00:00,"[""Ziine Studio""]",candidate_reference_only,"[""https://anilist.co/anime/198745/""]",False
+564314,4,train,[],missing,2025-07-08T21:03:04+00:00,"[""Ziine Studio""]",candidate_reference_only,"[""https://anilist.co/anime/198745/""]",False
+564419,3,train,[],missing,2025-08-05T21:03:26+00:00,"[""Disney Television Animation""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/mickey-mouse-clubhouse-plus/""]",False
+564419,4,train,[],missing,2025-08-12T21:03:19+00:00,"[""Disney Television Animation""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/mickey-mouse-clubhouse-plus/""]",False
+564506,3,train,"[""くらたみゆう""]",archived_name_proxy,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+564506,4,train,"[""くらたみゆう""]",archived_name_proxy,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+564900,3,train,[],missing,2025-07-01T21:03:06+00:00,"[""WildBrain Studios""]",requires_role_or_season_verification,"[""https://sf-encyclopedia.com/entry/ninjago""]",False
+564900,4,train,[],missing,2025-07-08T21:03:04+00:00,"[""WildBrain Studios""]",requires_role_or_season_verification,"[""https://sf-encyclopedia.com/entry/ninjago""]",False
+564930,3,train,"[""WIT STUDIO""]",official_position_67,2025-07-01T21:03:06+00:00,[],not_requested,[],False
+564930,4,train,"[""WIT STUDIO""]",official_position_67,2025-07-08T21:03:04+00:00,[],not_requested,[],False
+565325,3,train,"[""勝鬨スタジオ""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+565325,4,train,"[""勝鬨スタジオ""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+565416,3,validation,"[""EMTスクエアード""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+565416,4,validation,"[""EMTスクエアード""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+565444,3,validation,"[""diomedéa""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+565444,4,validation,"[""diomedéa""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+565472,3,train,"[""DLE""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+565472,4,train,"[""DLE""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+565601,3,train,"[""若鸿文化""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+565601,4,train,"[""若鸿文化""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+565701,3,test,"[""パッショーネ"", ""ハヤブサフィルム""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+565701,4,test,"[""パッショーネ"", ""ハヤブサフィルム""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+566079,3,train,"[""灵叁伍动画""]",official_position_67,2025-08-12T21:03:19+00:00,[],not_requested,[],False
+566079,4,train,"[""灵叁伍动画""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+566169,3,train,[],missing,2025-08-26T21:03:18+00:00,[],requires_role_or_season_verification,"[""https://anilist.co/anime/198560/""]",False
+566169,4,train,[],missing,2025-09-02T21:03:28+00:00,[],requires_role_or_season_verification,"[""https://anilist.co/anime/198560/""]",False
+566600,3,train,"[""P.A.WORKS""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+566600,4,train,"[""P.A.WORKS""]",official_position_67,2025-10-21T21:03:09+00:00,[],not_requested,[],False
+567279,3,train,"[""方特动漫""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+567279,4,train,"[""方特动漫""]",official_position_67,2025-08-05T21:03:26+00:00,[],not_requested,[],False
+567417,3,validation,"[""ボンズフィルム"", ""BONES""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+567417,4,validation,"[""ボンズフィルム"", ""BONES""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+568136,3,train,[],missing,2025-09-09T21:03:18+00:00,"[""studio daisy""]",candidate_reference_only,"[""https://anilist.co/anime/195494/""]",False
+568136,4,train,[],missing,2025-09-16T21:03:12+00:00,"[""studio daisy""]",candidate_reference_only,"[""https://anilist.co/anime/195494/""]",False
+568174,3,validation,"[""スタジオディーン""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+568174,4,validation,"[""スタジオディーン""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+568245,3,train,"[""khara""]",official_position_67,2025-07-22T21:03:07+00:00,[],not_requested,[],False
+568245,4,train,"[""khara""]",official_position_67,2025-07-29T21:03:07+00:00,[],not_requested,[],False
+568790,3,train,[],missing,2025-08-12T21:03:19+00:00,"[""animate Film""]",requires_role_or_season_verification,"[""https://theanimelist.net/anime/nyan-dere""]",False
+568790,4,train,[],missing,2025-08-19T21:03:29+00:00,"[""animate Film""]",requires_role_or_season_verification,"[""https://theanimelist.net/anime/nyan-dere""]",False
+569116,3,test,"[""ゼロジー""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+569116,4,test,"[""ゼロジー""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+569138,3,train,[],missing,2025-07-29T21:03:07+00:00,"[""動画工房""]",requires_role_or_season_verification,"[""https://www.anime-chiikawa.jp/index.html""]",False
+569138,4,train,[],missing,2025-08-05T21:03:26+00:00,"[""動画工房""]",requires_role_or_season_verification,"[""https://www.anime-chiikawa.jp/index.html""]",False
+569579,3,train,[],missing,2025-07-29T21:03:07+00:00,"[""ufotable""]",compilation,"[""https://kimetsu.com/anime/hashirageikohen/staffcast/""]",False
+569579,4,train,"[""ufotable""]",archived_name_proxy,2025-08-05T21:03:26+00:00,"[""ufotable""]",compilation,"[""https://kimetsu.com/anime/hashirageikohen/staffcast/""]",False
+569671,3,test,[],missing,2026-07-21T21:04:41+00:00,"[""CUE""]",candidate_reference_only,"[""https://s.animeanime.jp/article/2026/03/28/97238.html""]",False
+569671,4,test,[],missing,2026-07-28T21:04:49+00:00,"[""CUE""]",candidate_reference_only,"[""https://s.animeanime.jp/article/2026/03/28/97238.html""]",False
+570583,3,test,"[""A-1 Pictures""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+570583,4,test,"[""A-1 Pictures""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+571784,3,test,"[""旭プロダクション""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+571784,4,test,"[""旭プロダクション""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+571895,3,test,"[""animation studio42""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+571895,4,test,"[""animation studio42""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+571896,3,test,"[""ARECT""]",archived_name_proxy,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+571896,4,test,"[""ARECT""]",archived_name_proxy,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+571909,3,train,"[""分子互动""]",official_position_67,2025-09-23T21:03:11+00:00,[],not_requested,[],False
+571909,4,train,"[""分子互动""]",official_position_67,2025-09-30T21:03:09+00:00,[],not_requested,[],False
+572613,3,test,"[""NEWON""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+572613,4,test,"[""NEWON""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+572768,3,test,"[""视美影业""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+572768,4,test,"[""视美影业""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+573586,3,train,"[""若鸿文化""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+573586,4,train,"[""若鸿文化""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+573587,3,train,"[""若鸿文化""]",official_position_67,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+573587,4,train,"[""若鸿文化""]",official_position_67,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+573786,3,train,[],missing,2025-08-12T21:03:19+00:00,[],unresolved,"[""https://afans.zone/anime/573786?tab=staff""]",False
+573786,4,train,[],missing,2025-08-19T21:03:29+00:00,[],unresolved,"[""https://afans.zone/anime/573786?tab=staff""]",False
+574007,3,train,[],missing,2025-08-26T21:03:18+00:00,"[""Cinesite""]",candidate_reference_only,"[""https://www.animationworld.net/news/7789"", ""http://thefutoncritic.com/showatch/sausage-party-foodtopia/""]",False
+574007,4,train,[],missing,2025-09-02T21:03:28+00:00,"[""Cinesite""]",candidate_reference_only,"[""https://www.animationworld.net/news/7789"", ""http://thefutoncritic.com/showatch/sausage-party-foodtopia/""]",False
+574041,3,test,[],missing,2026-08-11T21:03:43+00:00,[],unresolved,"[""http://thefutoncritic.com/showatch/president-curtis/""]",False
+574041,4,test,[],missing,2026-08-18T21:03:43+00:00,[],unresolved,"[""http://thefutoncritic.com/showatch/president-curtis/""]",False
+574794,3,test,"[""灵叁伍动画""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+574794,4,test,"[""灵叁伍动画""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+576071,3,train,"[""フリュー・ピクチャーズ""]",archived_name_proxy,2025-08-19T21:03:29+00:00,[],not_requested,[],False
+576071,4,train,"[""フリュー・ピクチャーズ""]",archived_name_proxy,2025-08-26T21:03:18+00:00,[],not_requested,[],False
+576343,3,validation,"[""トゥーンハーバーワークス""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+576343,4,validation,"[""トゥーンハーバーワークス""]",archived_name_proxy,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+576780,3,test,"[""索以文化""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+576780,4,test,"[""索以文化""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+577143,3,test,"[""云图动漫""]",official_position_67,2026-09-08T21:03:36+00:00,[],not_requested,[],False
+577143,4,test,"[""云图动漫""]",official_position_67,2026-09-15T21:03:36+00:00,[],not_requested,[],False
+577148,3,validation,"[""若鸿文化""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+577148,4,validation,"[""若鸿文化""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+578095,3,train,"[""东尧动漫""]",archived_name_proxy,2025-09-23T21:03:11+00:00,[],not_requested,[],False
+578095,4,train,"[""东尧动漫""]",archived_name_proxy,2025-09-30T21:03:09+00:00,[],not_requested,[],False
+579246,3,test,"[""スタジオコメット""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+579246,4,test,"[""スタジオコメット""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+579787,3,test,"[""Brain's Base""]",official_position_67,2026-07-14T21:04:43+00:00,[],not_requested,[],False
+579787,4,test,"[""Brain's Base""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+580615,3,train,"[""トラッシュスタジオ""]",archived_name_proxy,2025-09-16T21:03:12+00:00,[],not_requested,[],False
+580615,4,train,"[""トラッシュスタジオ""]",archived_name_proxy,2025-09-23T21:03:11+00:00,[],not_requested,[],False
+580872,3,train,"[""MAPPA""]",official_position_67,2025-09-23T21:03:11+00:00,[],not_requested,[],False
+580872,4,train,"[""MAPPA""]",official_position_67,2025-09-30T21:03:09+00:00,[],not_requested,[],False
+487716,3,validation,"[""トムス・エンタテインメント""]",official_position_67,2026-03-17T21:03:23+00:00,[],not_requested,[],False
+487716,4,validation,"[""トムス・エンタテインメント""]",official_position_67,2026-03-24T21:04:22+00:00,[],not_requested,[],False
+582920,3,test,"[""分子互动""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+582920,4,test,"[""分子互动""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+583313,3,validation,"[""studio HōKIBOSHI""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+583313,4,validation,"[""studio HōKIBOSHI""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+583728,3,validation,"[""アスリード""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+583728,4,validation,"[""アスリード""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+583729,3,test,"[""ニチカライン""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+583729,4,test,"[""ニチカライン""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+583862,3,test,"[""MAHO FILM""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+583862,4,test,"[""MAHO FILM""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+584641,3,test,"[""スタジオディーン""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+584641,4,test,"[""スタジオディーン""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+585820,3,test,"[""Lay-duce""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+585820,4,test,"[""Lay-duce""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+586878,3,train,"[""Glitch Productions""]",official_position_67,2025-10-07T21:03:14+00:00,[],not_requested,[],False
+586878,4,train,"[""Glitch Productions""]",official_position_67,2025-10-14T21:03:24+00:00,[],not_requested,[],False
+587109,3,test,"[""ライデンフィルム""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+587109,4,test,"[""ライデンフィルム""]",archived_name_proxy,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+587516,3,validation,"[""聚喵科技""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+587516,4,validation,"[""聚喵科技""]",official_position_67,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+589368,3,test,"[""萌想文化""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+589368,4,test,"[""萌想文化""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+590786,3,test,"[""月虹""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+590786,4,test,"[""月虹""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+591580,3,validation,"[""神漫文化""]",official_position_67,2026-03-31T21:04:21+00:00,[],not_requested,[],False
+591580,4,validation,"[""神漫文化""]",official_position_67,2026-04-07T21:04:16+00:00,[],not_requested,[],False
+591584,3,validation,"[""KINEMA CITRUS"", ""ぎふとアニメーション""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+591584,4,validation,"[""KINEMA CITRUS"", ""ぎふとアニメーション""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+592111,3,test,"[""晴祥文化""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+592111,4,test,"[""晴祥文化""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+595106,3,test,"[""C-Station""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+595106,4,test,"[""C-Station""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+597809,3,validation,"[""セブン""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+597809,4,validation,"[""セブン""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+598058,3,test,"[""バイブリーアニメーションスタジオ""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+598058,4,test,"[""バイブリーアニメーションスタジオ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+255209,3,test,"[""京都アニメーション""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+255209,4,test,"[""京都アニメーション""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+602733,3,test,"[""Brain's Base""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+602733,4,test,"[""Brain's Base""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+603352,3,test,"[""BONES"", ""ノーマッド""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+603352,4,test,"[""BONES"", ""ノーマッド""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+604826,3,validation,"[""スタジオコロリド"", ""STUDIO CHROMATO""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+604826,4,validation,"[""スタジオコロリド"", ""STUDIO CHROMATO""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+607340,3,test,"[""マカリア""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+607340,4,test,"[""マカリア""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+607929,3,test,"[""STUDIO.LAN！""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+607929,4,test,"[""STUDIO.LAN！""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+607933,3,test,"[""舞之动画""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+607933,4,test,"[""舞之动画""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+608049,3,validation,"[""索以文化""]",official_position_67,2026-03-18T16:38:15+00:00,[],not_requested,[],False
+608049,4,validation,"[""索以文化""]",official_position_67,2026-03-24T21:04:22+00:00,[],not_requested,[],False
+611077,3,validation,"[""東映アニメーション""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+611077,4,validation,"[""東映アニメーション""]",official_position_67,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+611089,3,validation,"[""WIT STUDIO""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+611089,4,validation,"[""WIT STUDIO""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+612697,3,test,"[""サンライズ""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+612697,4,test,"[""サンライズ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+613039,3,test,"[""凝羽动画""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+613039,4,test,"[""凝羽动画""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+613438,3,test,"[""Lay-duce""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+613438,4,test,"[""Lay-duce""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+614594,3,test,"[""旭プロダクション""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+614594,4,test,"[""旭プロダクション""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+615739,3,validation,"[""ILCA""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+615739,4,validation,"[""ILCA""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+615835,3,test,"[""TROYCA""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+615835,4,test,"[""TROYCA""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+587454,3,validation,"[""studio MOTHER""]",archived_name_proxy,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+587454,4,validation,"[""studio MOTHER""]",archived_name_proxy,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+616830,3,validation,"[""DLE""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+616830,4,validation,"[""DLE""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+617004,3,validation,[],missing,2026-01-20T21:03:10+00:00,"[""ダンデライオンアニメーションスタジオ"", ""スタジオエイトカラーズ"", ""maxilla"", ""PlusbokuDesign""]",candidate_reference_only,"[""https://www.animatetimes.com/news/details.php?id=1796532266""]",False
+617004,4,validation,[],missing,2026-01-27T21:03:20+00:00,"[""ダンデライオンアニメーションスタジオ"", ""スタジオエイトカラーズ"", ""maxilla"", ""PlusbokuDesign""]",candidate_reference_only,"[""https://www.animatetimes.com/news/details.php?id=1796532266""]",False
+617123,3,test,"[""ライデンフィルム""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+617123,4,test,"[""ライデンフィルム""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+617197,3,validation,"[""モンスターズエッグ""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+617197,4,validation,"[""モンスターズエッグ""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+618795,3,validation,"[""QualiArts""]",official_position_67,2026-01-20T21:03:10+00:00,[],not_requested,[],False
+618795,4,validation,"[""QualiArts""]",official_position_67,2026-01-27T21:03:20+00:00,[],not_requested,[],False
+619052,3,test,"[""Pie in the sky""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+619052,4,test,"[""Pie in the sky""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+619322,3,validation,"[""Zemyata""]",archived_name_proxy,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+619322,4,validation,"[""Zemyata""]",archived_name_proxy,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+619324,3,validation,"[""rapitus""]",archived_name_proxy,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+619324,4,validation,"[""rapitus""]",archived_name_proxy,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+619325,3,validation,"[""うぐいす工房""]",archived_name_proxy,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+619325,4,validation,"[""うぐいす工房""]",archived_name_proxy,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+524128,3,validation,"[""P.A.WORKS""]",official_position_67,2026-03-03T21:03:19+00:00,[],not_requested,[],False
+524128,4,validation,"[""P.A.WORKS""]",official_position_67,2026-03-10T21:03:25+00:00,[],not_requested,[],False
+621835,3,test,"[""STUDIO EEK""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+621835,4,test,"[""STUDIO EEK""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+621843,3,test,"[""スタジオディーン""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+621843,4,test,"[""スタジオディーン""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+621991,3,validation,"[""スタジオごはん""]",official_position_67,2026-02-17T21:03:23+00:00,[],not_requested,[],False
+621991,4,validation,"[""スタジオごはん""]",official_position_67,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+622293,3,validation,"[""彼岸天文化""]",official_position_67,2026-02-03T21:03:20+00:00,[],not_requested,[],False
+622293,4,validation,"[""彼岸天文化""]",official_position_67,2026-02-10T21:03:14+00:00,[],not_requested,[],False
+622633,3,test,"[""サイピク""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+622633,4,test,"[""サイピク""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+623248,3,validation,[],missing,2026-04-14T21:04:30+00:00,"[""WildBrain Studios""]",requires_role_or_season_verification,"[""https://sf-encyclopedia.com/entry/ninjago""]",False
+623248,4,validation,[],missing,2026-04-21T21:04:19+00:00,"[""WildBrain Studios""]",requires_role_or_season_verification,"[""https://sf-encyclopedia.com/entry/ninjago""]",False
+622206,3,test,"[""バイブリーアニメーションスタジオ""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+622206,4,test,"[""バイブリーアニメーションスタジオ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+624691,3,test,"[""原创动力""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+624691,4,test,"[""原创动力""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+624695,3,validation,"[""原创动力""]",official_position_67,2026-02-24T21:03:20+00:00,[],not_requested,[],False
+624695,4,validation,"[""原创动力""]",official_position_67,2026-03-03T21:03:19+00:00,[],not_requested,[],False
+577191,3,test,"[""東映アニメーション""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+577191,4,test,"[""東映アニメーション""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+625215,3,test,"[""UNEND""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+625215,4,test,"[""UNEND""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+625221,3,test,"[""枫糖动画""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+625221,4,test,"[""枫糖动画""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+627136,3,test,"[""ゼロジー"", ""ZG-R""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+627136,4,test,"[""ゼロジー"", ""ZG-R""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+627556,3,validation,"[""四次方动画""]",official_position_67,2026-03-03T21:03:19+00:00,[],not_requested,[],False
+627556,4,validation,"[""四次方动画""]",official_position_67,2026-03-10T21:03:25+00:00,[],not_requested,[],False
+627648,3,test,"[""タツノコプロ""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+627648,4,test,"[""タツノコプロ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+630163,3,test,"[""EMTスクエアード""]",official_position_67,2026-07-14T21:04:43+00:00,[],not_requested,[],False
+630163,4,test,"[""EMTスクエアード""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+630164,3,test,"[""イマジカインフォス"", ""Imageworks Studio""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+630164,4,test,"[""イマジカインフォス"", ""Imageworks Studio""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+630665,3,validation,[],missing,2026-03-10T21:03:25+00:00,"[""Bibury Animation Studios""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%B0%BC%E5%8F%A4%E5%96%B5%E5%96%B5/68100570""]",False
+630665,4,validation,[],missing,2026-03-18T16:38:15+00:00,"[""Bibury Animation Studios""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%B0%BC%E5%8F%A4%E5%96%B5%E5%96%B5/68100570""]",False
+630676,3,validation,"[""铸梦动画""]",official_position_67,2026-03-10T21:03:25+00:00,[],not_requested,[],False
+630676,4,validation,"[""铸梦动画""]",official_position_67,2026-03-18T16:38:15+00:00,[],not_requested,[],False
+631018,3,test,"[""ゼロジー"", ""グラス""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+631018,4,test,"[""ゼロジー"", ""グラス""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+631843,3,validation,"[""ZEXCS""]",official_position_67,2026-03-17T21:03:23+00:00,[],not_requested,[],False
+631843,4,validation,"[""ZEXCS""]",official_position_67,2026-03-24T21:04:22+00:00,[],not_requested,[],False
+633354,3,test,"[""studio HōKIBOSHI"", ""彗星社""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+633354,4,test,"[""studio HōKIBOSHI"", ""彗星社""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+633711,3,test,"[""SMDE""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+633711,4,test,"[""SMDE""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+633836,3,test,"[""WHITE FOX""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+633836,4,test,"[""WHITE FOX""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+636067,3,test,"[""EMTスクエアード""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+636067,4,test,"[""EMTスクエアード""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+619058,3,test,[],missing,2026-09-15T21:03:36+00:00,[],unresolved,"[""https://help.laftel.net/hc/ko/articles/17131988011535""]",False
+619058,4,test,[],missing,2026-09-22T21:03:41+00:00,[],unresolved,"[""https://help.laftel.net/hc/ko/articles/17131988011535""]",False
+637124,3,test,"[""SIGNAL.MD""]",archived_name_proxy,2026-07-14T21:04:43+00:00,[],not_requested,[],False
+637124,4,test,"[""SIGNAL.MD""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+276787,3,test,"[""動画工房""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+276787,4,test,"[""動画工房""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+638151,3,test,"[""横浜アニメーションラボ""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+638151,4,test,"[""横浜アニメーションラボ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+638189,3,validation,"[""Big Owl""]",archived_name_proxy,2026-04-14T21:04:30+00:00,[],not_requested,[],False
+638189,4,validation,"[""Big Owl""]",archived_name_proxy,2026-04-21T21:04:19+00:00,[],not_requested,[],False
+638497,3,test,"[""ラパントラック""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+638497,4,test,"[""ラパントラック""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+638995,3,test,"[""イマジカインフォス"", ""Imageworks Studio""]",official_position_67,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+638995,4,test,"[""イマジカインフォス"", ""Imageworks Studio""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+637339,3,test,"[""動楽""]",archived_name_proxy,2026-07-21T21:04:41+00:00,[],not_requested,[],False
+637339,4,test,"[""動楽""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+641326,3,test,"[""若鸿文化""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+641326,4,test,"[""若鸿文化""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+642666,3,test,"[""洛水花原""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+642666,4,test,"[""洛水花原""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+643828,3,test,"[""OUTLINE""]",archived_name_proxy,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+643828,4,test,"[""OUTLINE""]",archived_name_proxy,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+653508,3,test,[],missing,2026-09-29T21:03:36+00:00,"[""South Park Studios""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%8D%97%E6%96%B9%E5%85%AC%E5%9B%AD%E5%B7%A5%E4%BD%9C%E5%AE%A4/69196797"", ""http://thefutoncritic.com/showatch/south-park/""]",False
+653508,4,test,[],missing,2026-10-06T21:03:59+00:00,"[""South Park Studios""]",requires_role_or_season_verification,"[""https://wapbaike.baidu.com/item/%E5%8D%97%E6%96%B9%E5%85%AC%E5%9B%AD%E5%B7%A5%E4%BD%9C%E5%AE%A4/69196797"", ""http://thefutoncritic.com/showatch/south-park/""]",False
+658254,3,test,[],missing,2026-07-21T21:04:41+00:00,"[""スタジオぷYUKAI""]",candidate_reference_only,"[""https://puyukai.com/archives/827""]",False
+658254,4,test,[],missing,2026-07-28T21:04:49+00:00,"[""スタジオぷYUKAI""]",candidate_reference_only,"[""https://puyukai.com/archives/827""]",False
+662006,3,test,[],missing,2026-07-28T21:04:49+00:00,"[""ILCA""]",candidate_reference_only,"[""https://www.tv-tokyo.co.jp/information/202606/5653.html""]",False
+662006,4,test,[],missing,2026-08-04T21:05:02+00:00,"[""ILCA""]",candidate_reference_only,"[""https://www.tv-tokyo.co.jp/information/202606/5653.html""]",False
+663444,3,test,[],missing,2026-08-04T21:05:02+00:00,"[""20th Television Animation""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/showatch/king-of-the-hill/""]",False
+663444,4,test,[],missing,2026-08-11T21:03:43+00:00,"[""20th Television Animation""]",requires_role_or_season_verification,"[""http://thefutoncritic.com/showatch/king-of-the-hill/""]",False
+664856,3,test,"[""トムス・エンタテインメント"", ""レスプリ""]",official_position_67,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+664856,4,test,"[""トムス・エンタテインメント"", ""レスプリ""]",official_position_67,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+665621,3,test,"[""九五万象""]",official_position_67,2026-09-29T21:03:36+00:00,[],not_requested,[],False
+665621,4,test,"[""九五万象""]",official_position_67,2026-10-06T21:03:59+00:00,[],not_requested,[],False
+665747,3,test,[],missing,2026-07-21T21:04:41+00:00,[],unresolved,"[""https://animebox.jp/490001/""]",False
+665747,4,test,[],missing,2026-07-28T21:04:49+00:00,[],unresolved,"[""https://animebox.jp/490001/""]",False
+668108,3,test,"[""ボンズフィルム"", ""BONES""]",archived_name_proxy,2026-07-28T21:04:49+00:00,[],not_requested,[],False
+668108,4,test,"[""ボンズフィルム"", ""BONES""]",archived_name_proxy,2026-08-04T21:05:02+00:00,[],not_requested,[],False
+668407,3,test,[],missing,2026-08-04T21:05:02+00:00,[],unresolved,"[""https://animebox.jp/491401/""]",False
+668407,4,test,[],missing,2026-08-11T21:03:43+00:00,[],unresolved,"[""https://animebox.jp/491401/""]",False
+679578,3,test,"[""原创动力""]",official_position_67,2026-08-11T21:03:43+00:00,[],not_requested,[],False
+679578,4,test,"[""原创动力""]",official_position_67,2026-08-18T21:03:43+00:00,[],not_requested,[],False
+684570,3,test,"[""Studio N""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+684570,4,test,"[""Studio N""]",official_position_67,2026-09-08T21:03:36+00:00,[],not_requested,[],False
+688838,3,test,"[""DLE""]",official_position_67,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+688838,4,test,"[""DLE""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+616694,3,test,"[""Production I.G""]",official_position_67,2026-09-22T21:03:41+00:00,[],not_requested,[],False
+616694,4,test,"[""Production I.G""]",official_position_67,2026-09-29T21:03:36+00:00,[],not_requested,[],False
+691159,3,test,"[""三界动画""]",archived_name_proxy,2026-08-25T21:03:36+00:00,[],not_requested,[],False
+691159,4,test,"[""三界动画""]",archived_name_proxy,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+695326,3,test,[],missing,2026-09-22T21:03:41+00:00,"[""Titmouse""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/Dang/""]",False
+695326,4,test,[],missing,2026-09-29T21:03:36+00:00,"[""Titmouse""]",candidate_reference_only,"[""http://thefutoncritic.com/showatch/Dang/""]",False
+695332,3,test,"[""上海美术电影制片厂""]",official_position_67,2026-09-01T21:03:29+00:00,[],not_requested,[],False
+695332,4,test,"[""上海美术电影制片厂""]",official_position_67,2026-09-08T21:03:36+00:00,[],not_requested,[],False
+695684,3,test,[],missing,2026-09-01T21:03:29+00:00,[],unresolved,"[""https://afans.zone/anime/695684?tab=staff""]",False
+695684,4,test,[],missing,2026-09-08T21:03:36+00:00,[],unresolved,"[""https://afans.zone/anime/695684?tab=staff""]",False
+696670,3,test,[],missing,2026-09-08T21:03:36+00:00,[],unresolved,"[""https://news.aniplex.co.jp/detail.html?id=71047""]",False
+696670,4,test,[],missing,2026-09-15T21:03:36+00:00,[],unresolved,"[""https://news.aniplex.co.jp/detail.html?id=71047""]",False
+696921,3,test,"[""TRIGGER""]",archived_name_proxy,2026-09-08T21:03:36+00:00,[],not_requested,[],False
+696921,4,test,"[""TRIGGER""]",archived_name_proxy,2026-09-15T21:03:36+00:00,[],not_requested,[],False
+698130,3,test,[],missing,2026-09-22T21:03:41+00:00,"[""Studio Deen""]",candidate_reference_only,"[""https://hetalia-ws.com/staffcast/"", ""https://hetalia-ws.com/news/1850/""]",False
+698130,4,test,[],missing,2026-09-29T21:03:36+00:00,"[""Studio Deen""]",candidate_reference_only,"[""https://hetalia-ws.com/staffcast/"", ""https://hetalia-ws.com/news/1850/""]",False

@@ -1,0 +1,129 @@
+来源 URL:
+1. https://raw.githubusercontent.com/bangumi/common/master/subject_staffs.yml
+   (官方仓库: https://github.com/bangumi/common ; 原始文件: subject_staffs.yml)
+2. https://raw.githubusercontent.com/bangumi/Archive/master/README.md
+   (官方仓库: https://github.com/bangumi/Archive)
+
+以下为抓取到的原文相关片段（逐字保留，未改写）。
+
+===== subject_staffs.yml : 类型与分类定义 =====
+define:
+  type:
+    book: &TYPE_BOOK 1
+    anime: &TYPE_ANIME 2
+    music: &TYPE_MUSIC 3
+    game: &TYPE_GAME 4
+    real: &TYPE_REAL 6
+
+  categories:
+    anime:
+      - &ANIME_DIRECTOR   { order: 1,  en: director,   cn: '导演类'    }
+      - &ANIME_STORYBOARD { order: 2,  en: storyboard, cn: '分镜/脚本类' }
+      - &ANIME_DIRECTION  { order: 3,  en: direction,  cn: '演出类'    }
+      - &ANIME_ANIMATION  { order: 4,  en: animation,  cn: '作画类'    }
+      - &ANIME_DESIGN     { order: 5,  en: design,     cn: '设定类'    }
+      - &ANIME_ART        { order: 6,  en: art,        cn: '美术类'    }
+      - &ANIME_MUSIC      { order: 7,  en: music,      cn: '声音类'    }
+      - &ANIME_PRODUCTION { order: 8,  en: production, cn: '制作类'    }
+      - &ANIME_PRODUCER   { order: 9,  en: producer,   cn: '制片类'    }
+      - &ANIME_COLOR      { order: 10, en: colorist,   cn: '色彩类'    }
+      - &ANIME_VISUAL     { order: 11, en: visual,     cn: '视觉类'    }
+      - &ANIME_ASSISTANT  { order: 12, en: assistant,  cn: '助理类'    }
+
+===== subject_staffs.yml : anime 职务常量 =====
+  types:
+    anime: &ANIME_STAFFS
+
+      74:
+        en: "Chief Director"
+        cn: "总导演"
+        jp: "総監督 / チーフディレクター"
+        categories:
+          - *ANIME_DIRECTOR
+      2:
+        en: "Director/Direction"
+        cn: "导演"
+        jp: "監督 シリーズ監督"
+        rdf: "directedBy"
+        categories:
+          - *ANIME_DIRECTOR
+
+      42:
+        en: "Production"
+        cn: "製作"
+        jp: ""
+        categories:
+          - *ANIME_PRODUCTION
+      63:
+        en: "Production"
+        cn: "制作"
+        jp: "製作 製作スタジオ"
+        categories:
+          - *ANIME_PRODUCTION
+
+      67:
+        en: "Animation Work"
+        cn: "动画制作"
+        jp: "アニメーション制作 アニメ制作 アニメーション"
+        categories:
+          - *ANIME_PRODUCTION
+
+      76:
+        en: "Work Assistance"
+        cn: "制作协力"
+        jp: "制作協力 / 作品協力"
+        categories:
+          - *ANIME_PRODUCTION
+          - *ANIME_ASSISTANT
+
+      87:
+        en: "Animation Producer"
+        cn: "动画制片人"
+        jp: "アニメプロデューサー  アニメーションプロデューサー"
+        categories:
+          - *ANIME_PRODUCER
+
+      176:
+        en: "Production Cooperation"
+        cn: "製作协力"
+        jp: "製作協力"
+        categories:
+          - *ANIME_PRODUCTION
+          - *ANIME_ASSISTANT
+
+      179:
+        en: "OP・ED Animation Production"
+        cn: "OP・ED 动画制作"
+        jp: "OP・ED アニメーション制作"
+        categories:
+          - *ANIME_PRODUCTION
+
+===== subject_staffs.yml : presentation 分组 =====
+    groups:
+      source: [1, 29, 175]
+      directors: [74, 2, 41, 49, 72, 173, 89]
+      ...
+      animation_production: [67, 76, 123, 87, 182, 124, 37, 167, 84, 168, 125, 24, 62, 178, 56, 83, 163, 162]
+      producers: [52, 58, 54, 59, 122, 23, 53, 121, 159, 38, 170, 64, 61, 36, 35, 127, 80, 63, 42, 177, 176, 174]
+      cooperation: [81, 66]
+
+===== Archive/README.md : 人物类型（公司=2） =====
+- 人物（Person）：
+  | **Key**           | **含义**                                                                 |
+  |-------------------|--------------------------------------------------------------------------|
+  | `id`              | 人物 ID                                                                  |
+  | `name`            | 人物名                                                                   |
+  | `type`            | 类型，1表示个人，2表示公司，3表示组合                                      |
+  | `career`          | 人物职业                                                                 |
+  | `infobox`         | 原始 **wiki** 字符串                                                      |
+  | `summary`         | 人物简介                                                                 |
+  | `comments`        | 评论/吐槽数                                                               |
+  | `collects`        | 收藏数                                                                    |
+
+===== Archive/README.md : subject-persons position =====
+- 条目与人物的关联（Subject-persons）：
+  | **Key**              | **含义**                                                                 |
+  |----------------------|--------------------------------------------------------------------------|
+  | `person_id`          | 人物 ID                                                                  |
+  | `subject_id`         | 条目 ID                                                                  |
+  | `position`           | 担任职位                                                                 |
